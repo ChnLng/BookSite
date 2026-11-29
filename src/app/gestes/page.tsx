@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import styles from "./gestes.module.css";
 
 export const metadata: Metadata = {
-  title: "Jeux de gestes · HSK 1",
-  description: "Deux jeux de lanterne pour lire et prononcer les sinogrammes et le vocabulaire du HSK 3.0 niveau 1.",
+  title: "Jeux de lanternes et de gestes",
+  description: "Deux lanternes pour jouer avec les gestes, les sinogrammes et les mots.",
   alternates: { canonical: "/gestes" },
 };
 
@@ -18,7 +18,6 @@ export default function GestesPage() {
       <div className={styles.content}>
         <header className={styles.heading}>
           <h1>Jouer avec les gestes</h1>
-          <p>HSK 3.0 · Niveau 1</p>
         </header>
         <div className={styles.games}>
           {games.map((game) => (
