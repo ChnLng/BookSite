@@ -44,6 +44,15 @@ const nextConfig: NextConfig = {
           { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
         ],
       },
+      ...["hanzi", "vocabulaire"].map((game) => ({
+        source: `/gestes/jeu/${game}.html`,
+        headers: [
+          {
+            key: "Permissions-Policy",
+            value: "camera=(self), microphone=(self), geolocation=(), browsing-topics=()",
+          },
+        ],
+      })),
       {
         source: "/collections/:path*",
         headers: [
