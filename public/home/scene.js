@@ -1,5 +1,3 @@
-import { startMascot } from './mascot.js';
-
 export function startHomeScene(root, { tools, books, activeIndex: initial, select }) {
   const controller = new AbortController();
   const byId = (id) => root.querySelector('#' + id);
@@ -68,6 +66,8 @@ export function startHomeScene(root, { tools, books, activeIndex: initial, selec
     wheel.style.setProperty('--card-height', cardHeight + 'px');
     wheel.style.setProperty('--wheel-space', Math.round(Math.max(54, Math.min(106, viewportHeight * .12))) + 'px');
     updateWheel(position);
+    wheel.dataset.initialized = 'true';
+    startWheel();
   }
 
   function updateWheel(nextPosition) {
@@ -380,13 +380,15 @@ export function startHomeScene(root, { tools, books, activeIndex: initial, selec
   if (wheel) {
     bindWheel();
     measureWheel();
-    wheel.dataset.initialized = 'true';
     resizeObserver.observe(wheel);
     intersectionObserver.observe(wheel);
     listen(window, 'resize', measureWheel);
     startWheel();
   }
-  const stopMascot = startMascot(root);
+  let stopMascot;
+  void import('./mascot.js').then(({ startMascot }) => {
+    if (!controller.signal.aborted) stopMascot = startMascot(root);
+  }).catch((error) => console.error('Mascotte Visd AR', error));
 
   return () => {
     controller.abort();
@@ -398,6 +400,6 @@ export function startHomeScene(root, { tools, books, activeIndex: initial, selec
     clearPointerLight();
     stage.replaceChildren();
     root.classList.remove('motion-paused');
-    stopMascot();
+    stopMascot?.();
   };
 }

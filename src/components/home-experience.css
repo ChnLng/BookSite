@@ -240,8 +240,15 @@
 .visd-home { min-height: 100dvh; position: relative; isolation: isolate; }
 .visd-home dialog { margin: auto; }
 .visd-home dialog button { float: right; }
-.visd-home .wheel:not([data-initialized]) .wheel-card { transform: translate(-50%, -50%); }
-.visd-home .wheel:not([data-initialized]) .wheel-card:not([data-front="true"]) { visibility: hidden; }
+.visd-home .wheel:not([data-initialized]) .wheel-card {
+  width: min(154px, 36%);
+  height: auto;
+  aspect-ratio: 1 / 1.36;
+  transform: translate(-50%, -50%) translateX(calc(var(--initial-offset) * 108%))
+    perspective(660px) rotateY(calc(var(--initial-offset) * -13deg));
+}
+.visd-home .wheel:not([data-initialized]) .wheel-card[data-front="true"] { z-index: 1; }
+.visd-home .wheel:not([data-initialized]) .wheel-card[data-initially-visible="false"] { visibility: hidden; }
 .visd-home .floating-book[hidden], .visd-home .partner-tooltip[hidden] { display: none; }
 .visd-home .empty-tools { margin: 24px 0; }
 .visd-home .empty-tools a { text-decoration: underline; }

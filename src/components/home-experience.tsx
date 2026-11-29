@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { MouseEvent, FocusEvent } from "react";
+import type { CSSProperties, MouseEvent, FocusEvent } from "react";
 import { Link2, Ticket } from "lucide-react";
 import { useAuth } from "@/components/auth-provider";
 import { AuthModal } from "@/components/auth-modal";
@@ -40,7 +40,7 @@ function productPrice(product: HomeProduct) {
   return product.id.startsWith("hub-bilingue") ? "Achats intégrés" : "Voir la fiche";
 }
 
-function Artwork({ image, ...props }: { image: string; className?: string; loading?: "lazy" }) {
+function Artwork({ image, ...props }: { image: string; className?: string; loading?: "lazy"; fetchPriority?: "high" }) {
   return (
     // Product images can come from admin-managed HTTPS URLs outside Next's optimization hosts.
     // eslint-disable-next-line @next/next/no-img-element
@@ -189,14 +189,22 @@ export function HomeExperience({ tools, books, latest, links }: HomeExperiencePr
             </div>
             {tools.length ? <>
               <div className="wheel" id="wheel" tabIndex={0} role="group" aria-label="Carrousel 3D des outils ludiques. Utilisez les flèches gauche et droite.">
-                {tools.map((tool, index) => (
-                  <a key={tool.id} className={`wheel-card${tool.contain ? " support" : ""}`} href={tool.href} data-front={index === initial}
-                    aria-label={`Afficher l’aperçu : ${tool.title}`} tabIndex={index === initial ? 0 : -1}>
-                    <Artwork image={tool.image} loading={index === initial ? undefined : "lazy"} />
-                    <span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                    <span className="card-name">{tool.title}</span>
-                  </a>
-                ))}
+                {tools.map((tool, index) => {
+                  const offset = (index - initial + Math.floor(tools.length / 2) + tools.length) % tools.length
+                    - Math.floor(tools.length / 2);
+                  const initiallyVisible = Math.abs(offset) <= 2;
+                  return (
+                    <a key={tool.id} className={`wheel-card${tool.contain ? " support" : ""}`} href={tool.href}
+                      data-front={offset === 0} data-initially-visible={initiallyVisible}
+                      style={{ "--initial-offset": offset } as CSSProperties}
+                      aria-label={`Afficher l’aperçu : ${tool.title}`} tabIndex={offset === 0 ? 0 : -1}>
+                      <Artwork image={tool.image} loading={initiallyVisible ? undefined : "lazy"}
+                        fetchPriority={offset === 0 ? "high" : undefined} />
+                      <span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+                      <span className="card-name">{tool.title}</span>
+                    </a>
+                  );
+                })}
               </div>
               <div className="wheel-caption">
                 <div><span id="wheel-count">{String(initial + 1).padStart(2, "0")} / {tools.length}</span><span aria-hidden="true" className="count-rule" /><span id="wheel-status">{tools[initial]?.title}</span></div>
