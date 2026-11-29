@@ -1,4 +1,4 @@
-const assetManifest = {"files":["aged-bamboo.jpg","assets/Scene-d0YOmmxa.js","assets/index-Cil078zl.js","assets/index-CoStYbqK.css","assets/vision_bundle-BzklevH3.js","assets/vosk-mZxxYCNS.js","cinnabar-weave.jpg","courtyard.jpg","hanzi.html","hsk-serif.woff2","index.html","ink-lantern-paper.jpg","ink-mountains.jpg","lantern.svg","lobby.hdr","microphone.js","rice-sack-lining.jpg","vocabulaire.html"],"version":"641722d83d0c"}
+const assetManifest = {"files":["aged-bamboo.jpg","assets/Scene-CYG0n0QS.js","assets/index-CoStYbqK.css","assets/index-CoaWWegI.js","assets/vision_bundle-BzklevH3.js","assets/vosk-C7evPsLw.js","cinnabar-weave.jpg","courtyard.jpg","hanzi.html","hsk-serif.woff2","index.html","ink-lantern-paper.jpg","ink-mountains.jpg","lantern.svg","lobby.hdr","microphone.js","rice-sack-lining.jpg","vocabulaire.html"],"version":"2e0b76f6d952"}
 const scope = self.registration.scope
 const prefix = 'lantern-offline-'
 const shell = prefix + assetManifest.version
