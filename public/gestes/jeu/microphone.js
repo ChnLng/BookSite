@@ -3,6 +3,7 @@ class LanternMicrophone extends AudioWorkletProcessor {
     super()
     this.samples = new Float32Array(2048)
     this.size = 0
+    this.port.onmessage = () => { this.size = 0 }
   }
 
   process(inputs) {
