@@ -3,12 +3,12 @@ import styles from "./gestes.module.css";
 
 export const metadata: Metadata = {
   title: "Jeux de gestes · HSK 1",
-  description: "Deux jeux de lanterne pour lire et prononcer les caractères et le vocabulaire du HSK 3.0 niveau 1.",
+  description: "Deux jeux de lanterne pour lire et prononcer les sinogrammes et le vocabulaire du HSK 3.0 niveau 1.",
   alternates: { canonical: "/gestes" },
 };
 
 const games = [
-  { name: "Lanterne aux caractères", symbol: "你", deck: "246 caractères", kind: "red", path: "/gestes/jeu/hanzi.html" },
+  { name: "Lanterne aux sinogrammes", symbol: "你", deck: "246 sinogrammes", kind: "red", path: "/gestes/jeu/hanzi.html" },
   { name: "Lanterne des mots", symbol: "你好", deck: "300 mots", kind: "ink", path: "/gestes/jeu/vocabulaire.html" },
 ] as const;
 
