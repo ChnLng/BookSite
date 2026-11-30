@@ -1,4 +1,4 @@
-const assetManifest = {"files":["aged-bamboo.jpg","assets/Scene-CQOpbhoa.js","assets/index-Det4gtIG.js","assets/index-RD_KJLtS.css","assets/vision_bundle-BzklevH3.js","assets/vosk-Bk__ql2p.js","cinnabar-weave.jpg","courtyard.jpg","hanzi.html","hsk-serif.woff2","index.html","ink-lantern-paper.jpg","ink-mountains.jpg","lantern.svg","lobby.hdr","microphone.js","red-silk-lining.jpg","rice-sack-lining.jpg","vocabulaire.html"],"version":"1b5e7f9fb607"}
+const assetManifest = {"files":["aged-bamboo.jpg","assets/Scene-Ce2hfQ1k.js","assets/index-CYOEnugV.js","assets/index-RD_KJLtS.css","assets/vision_bundle-BzklevH3.js","assets/vosk-C0xXOazi.js","cinnabar-weave.jpg","courtyard.jpg","folk-toys.webp","go-board-grain.webp","hanzi.html","hsk-serif.woff2","index.html","ink-lantern-paper.jpg","ink-mountains.jpg","jianzi.webp","lantern.svg","lion-dance.webp","lobby.hdr","microphone.js","red-silk-lining.jpg","rice-sack-lining.jpg","scholars-objects.webp","vocabulaire.html"],"version":"535daf266f4c"}
 const scope = self.registration.scope
 const prefix = 'lantern-offline-'
 const shell = prefix + assetManifest.version
