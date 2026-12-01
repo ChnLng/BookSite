@@ -48,6 +48,7 @@ var worker_code = (function (exports) {
     } (voskWasm));
 
     var LoadVosk = voskWasm.exports;
+const runtimeReady = LoadVosk(); runtimeReady.catch(() => {});
 
     var ClientMessage;
     (function (ClientMessage) {
@@ -220,7 +221,7 @@ var worker_code = (function (exports) {
             return __awaiter(this, void 0, void 0, function* () {
                 const storagePath = "/vosk";
                 const modelPath = storagePath + "/" + modelUrl.replace(/[\W]/g, "_");
-                return new Promise((resolve, reject) => LoadVosk()
+                return new Promise((resolve, reject) => runtimeReady
                     .then((loaded) => {
                     this.Vosk = loaded;
                     resolve(true);

@@ -3,13 +3,13 @@ import styles from "./gestes.module.css";
 
 export const metadata: Metadata = {
   title: "Jeux de lanternes et de gestes",
-  description: "Deux lanternes pour jouer avec les gestes, les sinogrammes et les mots.",
+  description: "Deux lanternes pour jouer avec les gestes, les sinogrammes, les mots et les expressions.",
   alternates: { canonical: "/gestes" },
 };
 
 const games = [
   { name: "Lanterne aux sinogrammes", symbol: "你", deck: "246 sinogrammes", kind: "red", path: "/gestes/jeu/hanzi.html" },
-  { name: "Lanterne des mots", symbol: "你好", deck: "300 mots", kind: "ink", path: "/gestes/jeu/vocabulaire.html" },
+  { name: "Lanterne du vocabulaire", symbol: "你好", deck: "300 mots et expressions", kind: "ink", path: "/gestes/jeu/vocabulaire.html" },
 ] as const;
 
 export default function GestesPage() {

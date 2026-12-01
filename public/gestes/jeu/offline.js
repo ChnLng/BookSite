@@ -1,4 +1,4 @@
-const assetManifest = {"files":["ARPHICPL.TXT","aged-bamboo.jpg","assets/Scene-qiUTKc68.js","assets/index-Bj1fbKn_.css","assets/index-Dd8X_w5k.js","assets/vision_bundle-BzklevH3.js","assets/vosk-C-w35nd9.js","cinnabar-weave.jpg","courtyard.jpg","folk-toys.webp","go-board-grain.webp","hanzi.html","hsk-kai.woff2","index.html","ink-lantern-paper.jpg","ink-mountains.jpg","jianzi.webp","lantern.svg","lion-dance.webp","lobby.hdr","microphone.js","red-silk-lining.jpg","rice-sack-lining.jpg","scholars-objects.webp","speech-worker-local.js","vocabulaire.html"],"version":"0877619bac15"}
+const assetManifest = {"files":["ARPHICPL.TXT","aged-bamboo.jpg","assets/Scene-pT1XYat5.js","assets/index-BBCXHoPS.js","assets/index-CYhRuXPS.css","assets/pack-0-Bpig6rk9.bin","assets/pack-1-CmqjYcDl.bin","assets/pack-10-DNLrh32a.bin","assets/pack-11-C5HA88_x.bin","assets/pack-2-Hh-V9diX.bin","assets/pack-3-D2GcHWXO.bin","assets/pack-4-BZ6NWtAv.bin","assets/pack-5-DbVzbvAS.bin","assets/pack-6-BhCcxKNp.bin","assets/pack-7-CJ9R36hm.bin","assets/pack-8-D0tJevf2.bin","assets/pack-9-B7Hjo5r9.bin","assets/vision_bundle-BzklevH3.js","assets/vosk-DCbPGxrS.js","cinnabar-weave.jpg","courtyard.jpg","folk-toys.webp","go-board-grain.webp","hanzi.html","hsk-kai.woff2","index.html","ink-lantern-paper.jpg","ink-mountains.jpg","jianzi.webp","lantern.svg","lion-dance.webp","lobby.hdr","microphone.js","red-silk-lining.jpg","rice-sack-lining.jpg","scholars-objects.webp","speech-worker-local.js","vocabulaire.html","voix-apache.txt","voix.txt"],"version":"687d98f090e1"}
 const scope = self.registration.scope
 const prefix = 'lantern-offline-'
 const shell = prefix + assetManifest.version
@@ -11,7 +11,16 @@ const entryPaths = new Set(['', 'index.html', 'hanzi.html', 'vocabulaire.html'].
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(shell)
-    await cache.addAll([...files].map((url) => new Request(url, { cache: 'reload' })))
+    const pending = [...files]
+    const fill = async () => {
+      for (let url; (url = pending.shift());) {
+        const hashed = new URL(url).pathname.includes('/assets/')
+        const previous = hashed ? await caches.match(url) : undefined
+        if (previous) await cache.put(url, previous)
+        else await cache.add(new Request(url, { cache: hashed ? 'force-cache' : 'no-cache', priority: 'low' }))
+      }
+    }
+    await Promise.all([fill(), fill(), fill()])
     await self.skipWaiting()
   })())
 })

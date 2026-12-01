@@ -1,0 +1,1924 @@
+Voix des deux lanternes
+
+Les syllabes sont prononcées par Chen Wang 王琛 (© 2013 Wang Chen, Hugo Lopez et Nicolas Vion).
+Les mots du projet Shtooka sont prononcés par Yue Tan (© 2009). Préparation audio-cmn par Hugo Lopez, PLIDAM, INALCO. Logiciel d’enregistrement de Nicolas Vion.
+Source : https://github.com/hugolpz/audio-cmn/tree/f759a0f18f27690742957619e1248ed91e9b3f2c
+Les prises complémentaires proviennent de Lingua Libre et du corpus AISHELL-3 (Beijing Shell Shell Technology Co., Ltd., Yao Shi, Hui Bu, Xin Xu, Shaoji Zhang et Ming Li ; https://www.openslr.org/93/).
+Pour ce jeu : sélection, découpe des extraits AISHELL-3, ajustement des silences et du volume, encodage MP3. Les courbes de hauteur utilisées pour l’évaluation sont dérivées de ces extraits et des quatre tons enregistrés par Chen Wang (https://github.com/hugolpz/audio-cmn/tree/f759a0f/64k/syllabs). Les extraits et leurs courbes sont proposés sous leurs licences d’origine.
+Apache License 2.0 : voir voix-apache.txt.
+
+一 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+一·yì · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+一·yí · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+一·yāo · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yao1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+一下 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-一下.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+一些 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-一些.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+一半 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-一半.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+一点儿 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-一点儿.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+七 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+三 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-san1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+上 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shang4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+上·shǎng · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shang3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+上午 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-上午.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+上学 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-上学.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+上班 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-上班.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+上课 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-上课.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+下 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xia4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+下午 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-下午.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+下班 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-下班.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+下课 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-下课.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+下雨 · Speaker: CanonNi Recorder: CanonNi · CC0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%B8%8B%E9%9B%A8.wav
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+不 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bu4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+不·bú · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bu2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+不客气 · Speaker: CanonNi Recorder: CanonNi · CC0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E4%B8%8D%E5%AE%A2%E6%B0%94.wav
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+不要 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-不要.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+东 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dong1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+东西 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-东西.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+两 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-liang3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+个 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ge4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+个·gě · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ge3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+中 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhong1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+中·zhòng · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhong4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+中午 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-中午.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+中国 · AISHELL-3 · SSB01490362 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0149/SSB01490362.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+中学 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-中学.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+中学生 · AISHELL-3 · SSB00570142 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0057/SSB00570142.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+中文 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-中文.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+么 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-那么.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+么·mó · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mo2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+么·yāo · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yao1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+九 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jiu3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+也 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ye3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+习 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xi2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+书 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shu1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+书店 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-书店.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+买 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mai3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+了 · AISHELL-3 · SSB09350259 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0935/SSB09350259.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+了·liǎo · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-liao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+事 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+二 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-er4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+五 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wu3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+些 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xie1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+亮 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-liang4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+人 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ren2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+什 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shen2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+什·shí · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+什么 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-什么.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+今 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jin1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+今天 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-今天.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+今年 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-今年.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+他 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ta1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+他们 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-他们.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+以 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+们 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-们.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+件 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+休 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xiu1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+休息 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-休息.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+会 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hui4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+会·kuài · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-kuai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+住 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhu4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+作 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zuo4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+作·zuō · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zuo1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+你 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ni3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+你们 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-你们.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+你好 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BD%A0%E5%A5%BD.wav
+https://creativecommons.org/licenses/by-sa/4.0
+
+便 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+便·pián · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-pian2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+便宜 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-便宜.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+候 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hou4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+做 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zuo4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+做饭 · AISHELL-3 · SSB03800041 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0380/SSB03800041.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+儿 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-er2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+儿子 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-儿子.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+元 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yuan2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+先 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xian1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+先生 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-先生.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+八 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ba1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+公 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-gong1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+公司 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-公司.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+六 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-liu4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+六·lù · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-lu4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+关 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-guan1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+兴 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xing1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+兴·xìng · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xing4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+再 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+再见 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-再见.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+写 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xie3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+冷 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-leng3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+几 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ji3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+几·jī · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ji1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+出 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-chu1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+出租车 · Speaker: CanonNi Recorder: CanonNi · CC0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%87%BA%E7%A7%9F%E8%BD%A6.wav
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+分 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-fen1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+分·fèn · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-fen4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+分钟 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-分钟.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+到 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+前 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qian2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+包 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bao1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+包子 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-包子.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+医 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+医生 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-医生.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+医院 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-医院.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+十 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+千 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qian1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+午 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wu3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+午饭 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-午饭.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+半 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ban4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+卖 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+去 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qu4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+去年 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-去年.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+友 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-you3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+口 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-kou3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+只 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+只·zhǐ · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhi3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+叫 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jiao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+可 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ke3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+可·kè · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ke4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+可以 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-可以.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+号 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+号·háo · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hao2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+司 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-si1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+吃 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-chi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+同 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-tong2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+同·tòng · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-tong4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+同学 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-同学.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+名 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ming2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+名字 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-名字.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+后 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hou4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+吗 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-吗.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+吗·má · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ma2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+吗·mǎ · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ma3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+吧 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-吧.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+吧·bā · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ba1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+听 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ting1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+听见 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-听见.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+呢 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-呢.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+呢·ní · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ni2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+和 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-he2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+和·huò · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-huo4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+和·huó · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-huo2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+和·hè · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-he4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+和·hú · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hu2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+哥 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ge1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+哥哥 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-哥哥.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+哪 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-na3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+哪·né · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ne2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+哪·něi · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-nei3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+哪个 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-哪个.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+哪些 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-哪些.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+哪儿 · Speaker: CanonNi Recorder: CanonNi · CC0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E5%93%AA%E5%84%BF.wav
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+哪里 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-哪里.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+唱 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-chang4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+商 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shang1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+商店 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-商店.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+喂 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wei4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+喜 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xi3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+喜欢 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-喜欢.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+喝 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-he1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+喝·hè · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-he4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+四 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-si4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+回 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hui2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+国 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-guo2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+在 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+坐 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zuo4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+块 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-kuai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+士 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+外 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+外边 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-外边.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+多 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-duo1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+多少 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-多少.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+大 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-大.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+大·dài · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+大学 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-大学.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+大学生 · AISHELL-3 · SSB00380286 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0038/SSB00380286.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+大家 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-大家.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+天 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-tian1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+天气 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-天气.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+太 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-tai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+女 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-nv3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+女儿 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-女儿.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+女士 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-女士.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+女朋友 · AISHELL-3 · SSB04070340 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0407/SSB04070340.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+奶 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-nai3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+她 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ta1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+她们 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-她们.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+好 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+好·hào · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+好吃 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-好吃.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+好听 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-好听.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+好玩儿 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-好玩儿.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+好看 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-好看.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+妈 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ma1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+妈妈 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-妈妈.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+妹 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mei4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+妹妹 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-妹妹.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+姐 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jie3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+姐姐 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-姐姐.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+子 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zi3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+字 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+学 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xue2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+学习 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-学习.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+学校 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-学校.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+学生 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-学生.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+孩 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hai2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+孩子 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-孩子.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+它 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ta1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+它们 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-它们.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+宜 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+客 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ke4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+家 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jia1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+家人 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%AE%B6%E4%BA%BA.wav
+https://creativecommons.org/licenses/by-sa/4.0
+
+对 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dui4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+对不起 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-对不起.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+小 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xiao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+小学 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-小学.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+小学生 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-小学生.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+小时 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-小时.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+小朋友 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-小朋友.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+少 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+少·shào · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+岁 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-sui4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+工 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-gong1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+工作 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-工作.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+市 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+师 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+常 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-chang2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+年 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-nian2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+床 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-chuang2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+店 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+开 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-kai1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+开车 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%BC%80%E8%BD%A6.wav
+https://creativecommons.org/licenses/by-sa/4.0
+
+弟 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-di4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+弟弟 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-弟弟.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+影 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ying3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+很 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hen3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+得 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-de2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+得·de · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-的.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+得·děi · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dei3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+忙 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mang2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+怎 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zen3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+怎么 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-怎么.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+怎么样 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-怎么样.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+息 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+您 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-nin2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+想 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xiang3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+我 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wo3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+我们 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-我们.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+房 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-fang2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+房间 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-房间.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+手 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shou3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+手机 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%89%8B%E6%9C%BA.wav
+https://creativecommons.org/licenses/by-sa/4.0
+
+打 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-da3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+打·dá · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-da2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+打电话 · Speaker: CanonNi Recorder: CanonNi · CC0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E6%89%93%E7%94%B5%E8%AF%9D.wav
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+找 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+文 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wen2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+新 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xin1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+日 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ri4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+早 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+早上 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%97%A9%E4%B8%8A.wav
+https://creativecommons.org/licenses/by-sa/4.0
+
+早饭 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-早饭.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+时 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+时候 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-时候.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+时间 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-时间.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+明 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ming2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+明天 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-明天.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+明年 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-明年.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+星 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xing1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+星期 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-星期.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+星期天 · Speaker: Jouketou Recorder: Jouketou · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Jouketou-%E6%98%9F%E6%9C%9F%E5%A4%A9.wav
+https://creativecommons.org/licenses/by-sa/4.0
+
+星期日 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-星期日.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+昨 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zuo2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+昨天 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-昨天.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+是 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+晚 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-晚.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+晚上 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-晚上.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+晚饭 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-晚饭.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+月 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yue4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+有 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-you3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+有些 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-有些.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+有点儿 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-有点儿.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+有的 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-有的.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+朋 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-peng2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+朋友 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-朋友.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+服 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-fu2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+服·fù · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-fu4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+期 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+期·jī · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ji1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+本 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ben3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+机 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ji1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+条 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-tiao2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+来 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-lai2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+杯 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bei1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+杯子 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-杯子.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+果 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-guo3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+校 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xiao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+校·jiào · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jiao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+样 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yang4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+桌 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhuo1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+桌子 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-桌子.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+椅 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+椅子 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-椅子.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+欢 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-huan1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+歌 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ge1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+正 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zheng4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+正·zhēng · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zheng1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+正在 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-正在.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+气 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+水 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shui3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+水果 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-水果.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+汉 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-han4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+汉字 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-汉字.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+汉语 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-汉语.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+没 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mei2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+没·mò · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mo4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+没事 · AISHELL-3 · SSB05880207 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0588/SSB05880207.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+没关系 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-没关系.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+没有 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-没有.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+漂 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-piao1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+漂·piào · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-piao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+漂·piǎo · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-piao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+漂亮 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-漂亮.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+火 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-huo3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+火车 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-火车.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+点 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dian3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+热 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-re4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+爱 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+爸 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ba4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+爸爸 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-爸爸.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+牛 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-niu2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+牛奶 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-牛奶.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+狗 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-gou3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+猫 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mao1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+猫·máo · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mao2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+玩 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wan2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+现 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+现在 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-现在.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+班 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ban1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+生 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-sheng1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+生病 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-生病.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+电 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+电影 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-电影.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+电影院 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-电影院.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+电脑 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-电脑.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+电视 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-电视.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+电话 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-电话.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+男 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-nan2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+男朋友 · AISHELL-3 · SSB04340448 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0434/SSB04340448.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+病 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bing4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+白 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bai2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+白天 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-白天.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+百 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bai3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+的 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-的.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+的·dì · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-di4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+的·dí · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-di2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+的·dī · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-di1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+看 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-kan4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+看·kān · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-kan1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+看病 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-看病.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+看见 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-看见.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+真 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhen1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+睡 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shui4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+睡觉 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-睡觉.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+知 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+知道 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-知道.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+租 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zu1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+穿 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-chuan1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+第 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-di4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+米 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mi3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+米饭 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-米饭.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+系 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+系·jì · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ji4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+给 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-gei3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+给·jǐ · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ji3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+老 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-lao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+老师 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-老师.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+能 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-neng2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+脑 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-nao3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+苹 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ping2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+苹果 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-苹果.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+茶 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-cha2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+菜 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-cai4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+蛋 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dan4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+衣 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+衣·yì · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+衣服 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-衣服.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+西 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xi1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+要 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+要·yāo · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yao1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+见 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+见·xiàn · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+视 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+觉 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jue2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+觉·jiào · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jiao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+觉得 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-觉得.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+认 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ren4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+认识 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-认识.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+识 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shi2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+识·zhì · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhi4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+话 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hua4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+语 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yu3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+语·yù · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yu4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+说 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shuo1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+说·shuì · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shui4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+说话 · Speaker: CanonNi Recorder: CanonNi · CC0
+https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-CanonNi-%E8%AF%B4%E8%AF%9D.wav
+http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+请 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qing3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+请问 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-请问.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+读 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-du2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+读·dòu · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dou4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+读书 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-读书.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+课 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ke4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+谁 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shei2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+谁·shuí · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shui2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+谢 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xie4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+谢谢 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-谢谢.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+贵 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-gui4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+起 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qi3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+起床 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-起床.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+超 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-chao1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+超市 · AISHELL-3 · SSB00160007 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0016/SSB00160007.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+车 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-che1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+车·jū · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ju1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+边 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bian1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+还 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hai2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+还·huán · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-huan2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+这 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhe4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+这·zhèi · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhei4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+这个 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-这个.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+这些 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-这些.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+这儿 · AISHELL-3 · SSB04700143 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0470/SSB04700143.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+这边 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-这边.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+这里 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-这里.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+道 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dao4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+那 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-na4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+那·nèi · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-nei4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+那个 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-那个.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+那些 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-那些.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+那儿 · AISHELL-3 · SSB07100266 · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0710/SSB07100266.mp3
+https://www.apache.org/licenses/LICENSE-2.0
+
+那边 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-那边.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+那里 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-那里.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+都 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dou1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+都·dū · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-du1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+里 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-li3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+钟 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhong1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+钱 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qian2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+问 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wen4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+问题 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-问题.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+间 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jian1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+间·jiàn · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+院 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yuan4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+雨 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yu3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+雨·yù · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yu4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+雪 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-xue3.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+零 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ling2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+非 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-fei1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+非常 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-非常.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+面 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mian4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+面包 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-面包.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+面条儿 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-面条儿.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+题 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ti2.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+飞 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-fei1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+飞机 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-飞机.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+饭 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-fan4.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+饭店 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-饭店.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+饺子 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-饺子.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+高 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-gao1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+高兴 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-高兴.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
+
+鸡 · Chen Wang · CC BY-SA 3.0
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-ji1.mp3
+https://creativecommons.org/licenses/by-sa/3.0/
+
+鸡蛋 · Yue Tan · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-鸡蛋.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
