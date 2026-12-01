@@ -175,6 +175,21 @@
           "value": "nosniff"
         }
       ]
+    },
+    {
+      "source": "/gestes/jeu/:entry(hanzi\\.html|vocabulaire\\.html|index\\.html|offline\\.js)?",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?visdar\\.fr"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src https://www.visdar.fr/gestes/jeu/ https://visdar.fr/gestes/jeu/ blob:; worker-src 'self' blob:"
+        }
+      ]
     }
   ]
 }

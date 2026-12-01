@@ -1,4 +1,4 @@
-const assetManifest = {"files":["ARPHICPL.TXT","aged-bamboo.jpg","assets/Scene-pT1XYat5.js","assets/index-BBCXHoPS.js","assets/index-CYhRuXPS.css","assets/pack-0-Bpig6rk9.bin","assets/pack-1-CmqjYcDl.bin","assets/pack-10-DNLrh32a.bin","assets/pack-11-C5HA88_x.bin","assets/pack-2-Hh-V9diX.bin","assets/pack-3-D2GcHWXO.bin","assets/pack-4-BZ6NWtAv.bin","assets/pack-5-DbVzbvAS.bin","assets/pack-6-BhCcxKNp.bin","assets/pack-7-CJ9R36hm.bin","assets/pack-8-D0tJevf2.bin","assets/pack-9-B7Hjo5r9.bin","assets/vision_bundle-BzklevH3.js","assets/vosk-DCbPGxrS.js","cinnabar-weave.jpg","courtyard.jpg","folk-toys.webp","go-board-grain.webp","hanzi.html","hsk-kai.woff2","index.html","ink-lantern-paper.jpg","ink-mountains.jpg","jianzi.webp","lantern.svg","lion-dance.webp","lobby.hdr","microphone.js","red-silk-lining.jpg","rice-sack-lining.jpg","scholars-objects.webp","speech-worker-local.js","vocabulaire.html","voix-apache.txt","voix.txt"],"version":"687d98f090e1"}
+const assetManifest = {"files":["ARPHICPL.TXT","aged-bamboo.jpg","assets/Scene-OvN3sIlD.js","assets/index-6FYFD6_W.css","assets/index-CmE_eIuU.js","assets/pack-0-Bpig6rk9.bin","assets/pack-1-CmqjYcDl.bin","assets/pack-10-DNLrh32a.bin","assets/pack-11-C5HA88_x.bin","assets/pack-2-Hh-V9diX.bin","assets/pack-3-D2GcHWXO.bin","assets/pack-4-BZ6NWtAv.bin","assets/pack-5-DbVzbvAS.bin","assets/pack-6-BhCcxKNp.bin","assets/pack-7-CJ9R36hm.bin","assets/pack-8-D0tJevf2.bin","assets/pack-9-B7Hjo5r9.bin","assets/vision_bundle-BzklevH3.js","assets/vosk-D002-Ikm.js","cinnabar-weave.jpg","courtyard.jpg","credits-audio.js","folk-toys.webp","go-board-grain.webp","hanzi.html","hsk-kai.woff2","index.html","ink-lantern-paper.jpg","ink-mountains.jpg","jianzi.webp","lantern.svg","lion-dance.webp","lobby.hdr","microphone.js","red-silk-lining.jpg","rice-sack-lining.jpg","scholars-objects.webp","speech-worker-local.js","vocabulaire.html","voix-apache.txt","voix.html","voix.txt"],"version":"ac9f711d710e"}
 const scope = self.registration.scope
 const prefix = 'lantern-offline-'
 const shell = prefix + assetManifest.version
@@ -46,6 +46,10 @@ async function cachedAsset(cacheName, request) {
 
 self.addEventListener('fetch', (event) => {
   const request = event.request
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    event.respondWith(new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } }))
+    return
+  }
   if (!request.url.startsWith(scope)) return
   if (request.method === 'HEAD' && request.url === modelUrl) {
     event.respondWith(new Response(null, { status: 204, headers: { 'X-Lantern-Model': '0.22' } }))
