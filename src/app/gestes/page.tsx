@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import deckTotals from "../../../public/gestes/jeu/deck-totals.json";
 import styles from "./gestes.module.css";
 
 export const metadata: Metadata = {
@@ -7,9 +8,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gestes" },
 };
 
+const numbers = new Intl.NumberFormat("fr-FR");
 const games = [
-  { name: "Lanterne aux sinogrammes", symbol: "你", deck: "246 sinogrammes", kind: "red", path: "/gestes/jeu/hanzi.html" },
-  { name: "Lanterne du vocabulaire", symbol: "你好", deck: "300 mots et expressions", kind: "ink", path: "/gestes/jeu/vocabulaire.html" },
+  { name: "Lanterne aux sinogrammes", symbol: "你", deck: `${numbers.format(deckTotals.hanzi)} sinogrammes`, kind: "red", path: "/gestes/jeu/hanzi.html" },
+  { name: "Lanterne du vocabulaire", symbol: "你好", deck: `${numbers.format(deckTotals.vocabulaire)} mots et expressions`, kind: "ink", path: "/gestes/jeu/vocabulaire.html" },
 ] as const;
 
 export default function GestesPage() {
