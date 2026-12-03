@@ -10,8 +10,8 @@ export const metadata: Metadata = {
 
 const numbers = new Intl.NumberFormat("fr-FR");
 const games = [
-  { name: "Lanterne aux sinogrammes", symbol: "你", deck: `${numbers.format(deckTotals.hanzi)} sinogrammes`, kind: "red", path: "/gestes/jeu/hanzi.html" },
-  { name: "Lanterne du vocabulaire", symbol: "你好", deck: `${numbers.format(deckTotals.vocabulaire)} mots et expressions`, kind: "ink", path: "/gestes/jeu/vocabulaire.html" },
+  { title: ["Lanterne aux", "sinogrammes"], symbol: "你", deck: `${numbers.format(deckTotals.hanzi)} sinogrammes`, kind: "red", path: "/gestes/jeu/hanzi.html" },
+  { title: ["Lanterne du", "vocabulaire"], symbol: "你好", deck: `${numbers.format(deckTotals.vocabulaire)} mots et expressions`, kind: "ink", path: "/gestes/jeu/vocabulaire.html" },
 ] as const;
 
 export default function GestesPage() {
@@ -23,10 +23,10 @@ export default function GestesPage() {
         </header>
         <div className={styles.games}>
           {games.map((game) => (
-            <a key={game.path} href={game.path} className={styles[game.kind]} aria-label={`Jouer · ${game.name}`}>
+            <a key={game.path} href={game.path} className={styles[game.kind]} aria-label={`Jouer · ${game.title.join(" ")}`}>
               <div className={styles.emblem} aria-hidden="true"><span lang="zh-CN">{game.symbol}</span></div>
               <div className={styles.detail}>
-                <h2>{game.name}</h2>
+                <h2>{game.title[0]} <span>{game.title[1]}</span></h2>
                 <p>{game.deck}</p>
                 <span className={styles.play}>Jouer</span>
               </div>
