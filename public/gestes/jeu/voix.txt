@@ -6,6 +6,7 @@ Source : https://github.com/hugolpz/audio-cmn/tree/f759a0f18f27690742957619e1248
 Les prises complémentaires proviennent de Lingua Libre et du corpus AISHELL-3 (Beijing Shell Shell Technology Co., Ltd., Shi Yao, Bu Hui, Xu Xin, Zhang Shaoji et Li Ming ; https://www.openslr.org/93/).
 Pour ce jeu : sélection, découpe des extraits AISHELL-3, ajustement des silences et du volume, encodage MP3. Les courbes de hauteur utilisées pour l’évaluation sont dérivées de ces extraits et des quatre tons enregistrés par Wang Chen (https://github.com/hugolpz/audio-cmn/tree/f759a0f/64k/syllabs). Les extraits et leurs courbes sont proposés sous leurs licences d’origine.
 Apache License 2.0 : voir voix-apache.txt.
+Le profil de la voyelle « ou » pour 走 est dérivé des syllabes zou 2, 3 et 4 de Wang Chen. Les comparaisons utilisent 早, 左, 有 et 九 du même corpus, sous CC BY-SA 3.0.
 
 一 · Wang Chen · CC BY-SA 3.0
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-yi1.mp3
