@@ -856,9 +856,9 @@ https://creativecommons.org/licenses/by-sa/3.0/us/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-学校.mp3
 https://creativecommons.org/licenses/by-sa/3.0/us/
 
-学生 · Tan Yue · CC BY-SA 3.0 US
-https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-学生.mp3
-https://creativecommons.org/licenses/by-sa/3.0/us/
+学生 · Gao Wei, Nicolas Vion · Shtooka · CC BY 2.0 FR (silences raccourcis, volume ajusté, encodage MP3)
+https://commons.wikimedia.org/wiki/File:Zh-xu%C3%A9sheng.ogg
+https://creativecommons.org/licenses/by/2.0/fr/
 
 孩 · Wang Chen · CC BY-SA 3.0
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-hai2.mp3
