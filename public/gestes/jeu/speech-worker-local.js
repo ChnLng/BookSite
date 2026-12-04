@@ -206,7 +206,7 @@ const runtimeReady = LoadVosk(); runtimeReady.catch(() => {});
             if (ClientMessage.isRecognizerRetrieveFinalResultMessage(message)) {
                 this.retrieveFinalResult(message.recognizerId)
                     .then((result) => {
-                    ctx.postMessage(result);
+                    ctx.postMessage({ ...result, lanternFinal: true });
                 })
                     .catch((error) => ctx.postMessage({ event: "error", recognizerId: message.recognizerId, error: error.message }));
                 return;

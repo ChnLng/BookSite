@@ -283,9 +283,9 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-kuai4.mp3
 https://creativecommons.org/licenses/by-sa/3.0/
 
-住 · Wang Chen · CC BY-SA 3.0
-https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zhu4.mp3
-https://creativecommons.org/licenses/by-sa/3.0/
+住 · Gao Wei, Nicolas Vion · Shtooka · CC BY 2.0 FR (volume ajusté, encodage MP3)
+https://commons.wikimedia.org/wiki/File:Zh-zh%C3%B9.ogg
+https://creativecommons.org/licenses/by/2.0/fr/
 
 作 · Wang Chen · CC BY-SA 3.0
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zuo4.mp3
@@ -303,9 +303,9 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-你们.mp3
 https://creativecommons.org/licenses/by-sa/3.0/us/
 
-你好 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
-https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E4%BD%A0%E5%A5%BD.wav
-https://creativecommons.org/licenses/by-sa/4.0
+你好 · Sjors Provoost · CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Zh_n%C7%90_h%C7%8Eo.ogg
+https://creativecommons.org/licenses/by-sa/3.0/
 
 便 · Wang Chen · CC BY-SA 3.0
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-bian4.mp3
@@ -887,9 +887,9 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-jia1.mp3
 https://creativecommons.org/licenses/by-sa/3.0/
 
-家人 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
-https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%AE%B6%E4%BA%BA.wav
-https://creativecommons.org/licenses/by-sa/4.0
+家人 · AISHELL-3 · SSB03930255 (extrait) · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0393/SSB03930255.mp3
+https://www.apache.org/licenses/LICENSE-2.0
 
 对 · Wang Chen · CC BY-SA 3.0
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-dui4.mp3
@@ -967,9 +967,9 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-kai1.mp3
 https://creativecommons.org/licenses/by-sa/3.0/
 
-开车 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
-https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E5%BC%80%E8%BD%A6.wav
-https://creativecommons.org/licenses/by-sa/4.0
+开车 · AISHELL-3 · SSB00160376 (extrait) · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0016/SSB00160376.mp3
+https://www.apache.org/licenses/LICENSE-2.0
 
 弟 · Wang Chen · CC BY-SA 3.0
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-di4.mp3
@@ -1047,9 +1047,9 @@ https://creativecommons.org/licenses/by-sa/3.0/us/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-shou3.mp3
 https://creativecommons.org/licenses/by-sa/3.0/
 
-手机 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
-https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%89%8B%E6%9C%BA.wav
-https://creativecommons.org/licenses/by-sa/4.0
+手机 · AISHELL-3 · SSB00160090 (extrait) · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0016/SSB00160090.mp3
+https://www.apache.org/licenses/LICENSE-2.0
 
 打 · Wang Chen · CC BY-SA 3.0
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-da3.mp3
@@ -1083,9 +1083,9 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-zao3.mp3
 https://creativecommons.org/licenses/by-sa/3.0/
 
-早上 · Speaker: Luilui6666 Recorder: Luilui6666 · CC BY-SA 4.0
-https://commons.wikimedia.org/wiki/File:LL-Q9192_(cmn)-Luilui6666-%E6%97%A9%E4%B8%8A.wav
-https://creativecommons.org/licenses/by-sa/4.0
+早上 · AISHELL-3 · SSB03540065 (extrait) · Apache-2.0
+https://github.com/fbngrm/mandarin-sentence-audio/blob/v1.1.0/audio/aishell3/SSB0354/SSB03540065.mp3
+https://www.apache.org/licenses/LICENSE-2.0
 
 早饭 · Tan Yue · CC BY-SA 3.0 US
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-早饭.mp3
@@ -1827,9 +1827,9 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-qian2.mp3
 https://creativecommons.org/licenses/by-sa/3.0/
 
-问 · Wang Chen · CC BY-SA 3.0
-https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-wen4.mp3
-https://creativecommons.org/licenses/by-sa/3.0/
+问 · Tan Yue · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-问.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
 
 问题 · Tan Yue · CC BY-SA 3.0 US
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-问题.mp3
@@ -1871,9 +1871,9 @@ https://creativecommons.org/licenses/by-sa/3.0/
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-非常.mp3
 https://creativecommons.org/licenses/by-sa/3.0/us/
 
-面 · Wang Chen · CC BY-SA 3.0
-https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/syllabs/cmn-mian4.mp3
-https://creativecommons.org/licenses/by-sa/3.0/
+面 · Tan Yue · CC BY-SA 3.0 US
+https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-面.mp3
+https://creativecommons.org/licenses/by-sa/3.0/us/
 
 面包 · Tan Yue · CC BY-SA 3.0 US
 https://github.com/hugolpz/audio-cmn/blob/f759a0f/64k/hsk/cmn-面包.mp3
