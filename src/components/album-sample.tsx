@@ -10,7 +10,7 @@ export function AlbumSample({ slug }: { slug: string }) {
   if (!["jiti", "lumi", "fulbert", "taogao"].includes(slug)) return null;
   return <section className="sample" aria-label={t("Extrait du livre", "Read a sample")}>
     <div className="sample-pages">
-      {[page+2,page+3].map(n => <img key={n} src={`/home/assets/${slug}-page-${n}.webp`} alt={`Extrait, page ${n}`} loading="lazy" />)}
+      {[page+2,page+3].map(n => <img key={n} src={`/home/assets/${slug}-page-${n}.webp`} alt={t(`Extrait, page ${n}`, `Sample, page ${n}`)} loading="lazy" />)}
     </div>
     <div className="sample-controls">
       <BookOpen size={17}/> <span aria-live="polite">{t("Extrait ·", "Sample ·")} {page/2+1} / 2</span>

@@ -27,3 +27,11 @@ it("preserves the cover titles independently of the storefront language", () => 
     lumi: "老好人鲁米", jiti: "软耳根小鹿季提", taogao: "忧郁的陶高", fulbert: "开小差的付贝",
   });
 });
+
+it("provides an English guide without replacing original book or app titles", async () => {
+  const { bookGuides, toolGuides, englishPublicationDate } = await import("../src/lib/english-catalogue");
+  for (const id of ["jiti", "lumi", "fulbert", "taogao"]) expect(bookGuides[id]?.story).toBeTruthy();
+  expect(toolGuides["trace-des-sinogrammes-android"]).toContain("stroke");
+  expect(englishPublicationDate("2 avril 2026")).toBe("2 April 2026");
+  expect(englishPublicationDate("2026")).toBe("2026");
+});

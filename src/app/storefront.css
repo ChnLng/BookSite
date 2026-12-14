@@ -218,3 +218,4 @@ body .page-shell {width:92%;max-width:1480px;padding:0 0 52px;margin:auto;line-h
 @media (max-width: 760px) {
   .visd-home .top-actions, .shop-user { flex-wrap: wrap; }
 }
+.original-copy { margin-top: 12px; font-size: 15px; } .original-copy summary { color: #60449c; cursor: pointer; font-weight: 700; } .original-copy[open] summary { margin-bottom: 8px; }

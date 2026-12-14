@@ -1,5 +1,6 @@
 "use client";
 
+import { toolGuides, bookGuides } from "@/lib/english-catalogue";
 import { useT } from "@/components/store-language";
 
 import Image from "next/image";
@@ -35,7 +36,9 @@ type CatalogueClientProps = {
 
 function matchesCatalogueSearch(product: CatalogueProduct, keyword: string) {
   const normalize = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-  const searchText = [product.titleFr, product.titleZh, product.kind === "book" ? "album illustré" : ""].join(" ").toLowerCase();
+  const category = product.kind === "book" ? "album illustré picture book ebook" : "";
+  const guide = product.kind === "book" ? bookGuides[product.id]?.story : toolGuides[product.id];
+  const searchText = [product.titleFr, product.titleZh, category, guide].join(" ").toLowerCase();
   return normalize(searchText).includes(normalize(keyword));
 }
 
@@ -158,7 +161,7 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
               <input
                 id="catalog-search"
                 className="input"
-                type="search" placeholder={t("Français ou chinois", "French or Chinese")}
+                type="search" placeholder={t("Français ou chinois", "Title or English keyword")}
                 value={searchTerm}
                 onChange={(event) => { setOtherOnly(false); setSearchTerm(event.target.value); }}
               />
@@ -193,7 +196,7 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
                     <Image src={book.image} alt={book.titleFr} width={320} height={420} sizes="(max-width: 700px) 44vw, 22vw" priority={index<4} />}
                 </Link>
                 <div className="edition-body">
-                  <div className="shop-kicker">{book.kind === "book" ? t("Livre numérique", "Ebook") : app ? "Android" : t("Outil ludique", "Learning tool")}</div>
+                  <div className="shop-kicker">{book.kind === "book" ? t("Livre numérique", "Ebook") : app ? t("Android", "Android · France") : t("Outil ludique", "Learning tool")}</div>
                   <h2><Link href={book.href}>{book.titleFr.replace(/\s*\(Android\)$/, "")}</Link></h2>
                   {book.titleZh && <p lang="zh-Hans">{book.titleZh}</p>}
                 </div>
@@ -206,7 +209,7 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
               </article>;
             })}
           </div>
-          {!results.length && <div className="shop-empty"><h2>{t("Aucun résultat", "No results")}</h2><p>{t("Essayez un autre titre en français ou en chinois.", "Try another title in French or Chinese.")}</p>
+          {!results.length && <div className="shop-empty"><h2>{t("Aucun résultat", "No results")}</h2><p>{t("Essayez un autre titre en français ou en chinois.", "Try a French or Chinese title, or an English keyword.")}</p>
             <button type="button" className="pill-button" onClick={reset}>{t("Tout le catalogue", "Full catalogue")}</button></div>}
         </section>
       </section>

@@ -22,6 +22,7 @@ type CheckoutProduct = {
 };
 
 function siteOrigin(request: Request) {
+  if (process.env.VERCEL_ENV === "preview") return new URL(request.url).origin;
   const configured = String(process.env.NEXT_PUBLIC_SITE_URL || "").trim().replace(/\/$/, "");
   if (configured) return configured.startsWith("http") ? configured : `https://${configured}`;
 
@@ -114,6 +115,7 @@ export async function POST(request: Request) {
     | null;
   const kind = payload?.kind || "book";
   const origin = siteOrigin(request);
+  const locale = await requestLanguage();
   const secretKey = process.env.STRIPE_SECRET_KEY;
 
   if (!secretKey) {
@@ -130,7 +132,7 @@ export async function POST(request: Request) {
     const amount = donation?.amount ?? 5;
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      locale: await requestLanguage(),
+      locale,
       success_url: `${origin}/account?success=1`,
       cancel_url: `${origin}/?cancel=1`,
       line_items: [
@@ -233,7 +235,7 @@ export async function POST(request: Request) {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      locale: await requestLanguage(),
+      locale,
       submit_type: "pay",
       client_reference_id: user.id,
       customer_email: user.email || undefined,
@@ -248,8 +250,9 @@ export async function POST(request: Request) {
             currency: "eur",
             product_data: {
               name: product.title,
-              description:
-                product.kind === "book"
+              description: locale === "en"
+                ? (product.kind === "book" ? "Chinese–French ebook · Access after payment" : "Digital resource · Download after payment")
+                : product.kind === "book"
                   ? "Livre numérique — accès immédiat après paiement"
                   : "Contenu numérique — téléchargement après paiement",
             },

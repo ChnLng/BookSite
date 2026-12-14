@@ -1,5 +1,6 @@
 "use client";
 
+import { bookGuides, englishPublicationDate } from "@/lib/english-catalogue";
 import { useT } from "@/components/store-language";
 
 import { euros } from "@/lib/euros";
@@ -176,6 +177,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
   const promoUnlocksFreeAccess = finalPrice <= 0;
   const promoError = promoMessageKind === "error" ? promoMessage : "";
   const promoSuccess = promoMessageKind === "success" ? promoMessage : "";
+  const guide = book && t("fr", "en") === "en" ? bookGuides[book.id] : undefined;
   const zeroPriceUnlockMessage =
     t("Ce contenu est gratuit ! Partagez notre site à l’aide des boutons situés en haut de la page pour déverrouiller le lien de téléchargement.", "This is free. Use the share buttons at the top to unlock the download.");
   const effectiveHasAccess = accessState.hasAccess;
@@ -863,7 +865,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                   {book.publishDate ? (
                     <div className="split-line">
                       <span>{t("Date de parution", "Publication date")}</span>
-                      <strong>{book.publishDate}</strong>
+                      <strong>{t(book.publishDate, englishPublicationDate(book.publishDate))}</strong>
                     </div>
                   ) : null}
                   {book.asin ? (
@@ -874,13 +876,13 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                   ) : null}
                 </div>
 
-                <div className="muted" style={moduleStyle("synopsis", 40)}><FormattedText text={book.synopsisRichFr || book.synopsisFr} /></div>
+                <div className="muted" style={moduleStyle("synopsis", 40)}>{guide ? <>{guide.story}<details className="original-copy"><summary>Original French description</summary><div lang="fr"><FormattedText text={book.synopsisRichFr || book.synopsisFr} /><p>{book.teachingPointFr}</p></div></details></> : <div lang="fr"><FormattedText text={book.synopsisRichFr || book.synopsisFr} /></div>}</div>
                 {book.synopsisZh ? <div className="muted" style={moduleStyle("synopsis", 40)}><FormattedText text={book.synopsisRichZh || book.synopsisZh} /></div> : null}
 
                 {book.teachingPointFr ? (
                   <div className="book-detail-note" style={moduleStyle("teaching_point", 50)}>
                     <strong>{t("Point fort", "Highlight")}</strong>
-                    <p className="muted">{book.teachingPointFr}</p>
+                    <p className="muted">{guide?.focus || book.teachingPointFr}</p>
                   </div>
                 ) : null}
               </div>

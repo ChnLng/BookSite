@@ -1,5 +1,6 @@
 "use client";
 
+import { toolGuides } from "@/lib/english-catalogue";
 import { useT } from "@/components/store-language";
 
 import { euros } from "@/lib/euros";
@@ -562,6 +563,7 @@ export default function ResourceDetailPage({
   const galleryImages = Array.from(new Set([resource.coverImageUrl, ...resource.galleryImages])).slice(0, 8);
   const selectedGalleryImage = galleryImages[galleryIndex] || resource.coverImageUrl;
 
+  const guide = t("fr", "en") === "en" ? toolGuides[resource.slug || resource.id] : undefined;
   return (
     <main className="page-shell product-page">
       <TopNav title="Visd AR" subtitle={t("Hub bilingue 🇨🇳 Chinois - Français 🇫🇷", "Bilingual hub 🇨🇳 Chinese – French 🇫🇷")} />
@@ -737,7 +739,7 @@ export default function ResourceDetailPage({
             <div className="resource-action-stack">
               <div className="resource-inline-price">
                 <span className="resource-price-tag">{resource.priceEur > 0 ? euros(resource.priceEur, t("fr", "en")) : t("Prix sur Google Play", "Price on Google Play")}</span>
-                <span className="tiny">{t("Paiement et installation sur Google Play", "Payment and installation via Google Play")}</span>
+                <span className="tiny">{t("Paiement et installation sur Google Play", "French price · Check Google Play for your local price")}</span>
               </div>
               <div className="resource-buy-row">
                 <a className="cta-button resource-buy-button" href={publicPlayStoreUrl} target="_blank" rel="noopener noreferrer">
@@ -747,8 +749,8 @@ export default function ResourceDetailPage({
             </div>
           ) : previewApp ? <div className="resource-action-stack">
             <div className="resource-inline-price">
-              <span className="resource-price-tag">{previewApp.priceEur === null ? t("Essai 14 jours", "14-day trial") : `${previewApp.priceEur.toFixed(2)} €`}</span>
-              <span className="tiny">{previewApp.priceEur === null ? t("Modules en achat intégré sur Google Play", "Modules sold via in-app purchases on Google Play") : t("Prix normal sur Google Play", "Regular Google Play price")}</span>
+              <span className="resource-price-tag">{previewApp.priceEur === null ? t("Essai 14 jours", "14-day trial") : euros(previewApp.priceEur, t("fr","en"))}</span>
+              <span className="tiny">{previewApp.priceEur === null ? t("Modules en achat intégré sur Google Play", "Modules sold via in-app purchases on Google Play") : t("Prix normal sur Google Play", "Regular Google Play price in France")}</span>
             </div>
             <div className="resource-buy-row">
               <a className="cta-button resource-buy-button" href={previewApp.externalUrl} target="_blank" rel="noopener noreferrer">{t("Voir sur Google Play", "View on Google Play")}</a>
@@ -832,7 +834,7 @@ export default function ResourceDetailPage({
               refresh={refreshAccess} onFree={() => {setShareUnlockPending(true); document.querySelector<HTMLDetailsElement>(".shop-share")?.setAttribute("open",""); document.querySelector<HTMLElement>(".shop-share summary")?.focus();setActionMessage(zeroPriceUnlockMessage);}} />
           </div>}
           {testingApp || publicPlayApp ? <AndroidDemoVideo packageName={(testingApp || publicPlayApp)!.packageName} title={resource.titleFr} /> : null}
-          <div className="section-caption" style={{ marginTop: 18 }}><FormattedText text={resource.summaryRichFr || resource.summaryFr} /></div>
+          <div className="section-caption" style={{ marginTop: 18 }}>{guide ? <>{guide}<details className="original-copy"><summary>Original French description</summary><div lang="fr"><FormattedText text={resource.summaryRichFr || resource.summaryFr} /></div></details></> : <div lang="fr"><FormattedText text={resource.summaryRichFr || resource.summaryFr} /></div>}</div>
 
           {promoSuccess ? <p className="tiny promo-message success">{promoSuccess}</p> : null}
 
