@@ -1,5 +1,6 @@
 "use client";
 
+import { useProductFilter } from "@/components/admin-product-filter";
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { AdminContentSectionsPanel } from "@/components/admin-content-sections-panel";
@@ -61,6 +62,12 @@ type CategoryRow = {
 };
 
 type DownloadRow = {
+  amount_paid?: number | null;
+  currency?: string | null;
+  payment_status?: string | null;
+  refunded_at?: string | null;
+  download_count?: number | null;
+  paid_at?: string | null;
   id: string;
   book_id: string | null;
   resource_id?: string | null;
@@ -496,7 +503,7 @@ function AdminPageContent() {
     let nextDownloads: DownloadRow[] = [];
     const downloadsQuery = await supabase
       .from("downloads")
-      .select("id, book_id, resource_id, download_kind, user_email, book_title, resource_title, download_url, created_at")
+      .select("id, book_id, resource_id, download_kind, user_email, book_title, resource_title, download_url, created_at, amount_paid, currency, payment_status, refunded_at, paid_at, download_count")
       .order("created_at", { ascending: false });
 
     if (downloadsQuery.error) {
@@ -601,12 +608,12 @@ function AdminPageContent() {
       resources: resourceCount,
       partners: partnerCount,
       promo: promoCodes.length,
-      downloads: downloads.length,
+      downloads: downloads.reduce((sum,row) => sum + Number(row.download_count || 0), 0),
       donations: donations.length,
       purchases: downloads.length,
       reviews: reviewCount ?? "—",
     }),
-    [books.length, categories.length, resourceCount, partnerCount, promoCodes.length, downloads.length, donations.length, reviewCount, messageCount, testingCount],
+    [books.length, categories.length, resourceCount, partnerCount, promoCodes.length, downloads, donations.length, reviewCount, messageCount, testingCount],
   );
 
   const downloadCounts = useMemo(() => {
@@ -1330,15 +1337,36 @@ function AdminPageContent() {
     if (result?.ok) await reload();
   };
 
+  const bookList = useProductFilter(books);
+  useEffect(() => {
+    const restore = () => {
+      const key = window.location.hash.slice(1);
+      setActiveSection(adminSections.find(item => item.key === key)?.key || "overview");
+    };
+    restore();
+    window.addEventListener("hashchange", restore);
+    return () => window.removeEventListener("hashchange", restore);
+  }, []);
+  const paid = downloads.filter(row => row.payment_status === "paid" && !row.refunded_at && Number(row.amount_paid) > 0);
+  const knownOrders = !loadWarnings.some(text => text.includes("下载"));
   const currentSection = adminSections.find((section) => section.key === activeSection)!;
   const matchingSections = adminSections.filter((section) => `${section.label} ${section.subtitle} ${section.description}`.toLowerCase().includes(navigationQuery.trim().toLowerCase()));
-  const navigateSection = (key: AdminSectionKey) => { setActiveSection(key); setStatusMessage(""); };
+  const navigateSection = (key: AdminSectionKey) => {
+    if (location.hash !== "#" + key) location.hash = key;
+    setActiveSection(key);
+    setStatusMessage("");
+    setNavigationQuery("");
+    window.scrollTo(0,0);
+  };
 
   return (
     <main className="page-shell admin-page">
       <TopNav subtitle="后台概览 Admin" title="Visd AR 管理台" showAdmin showLogout />
 
       <section className="dashboard-grid admin-dashboard-grid">
+        <select className="input admin-jump" aria-label="管理导航" value={activeSection} onChange={e=>navigateSection(e.target.value as AdminSectionKey)}>
+          {adminSections.map(item => <option key={item.key} value={item.key}>{item.group} · {item.label}</option>)}
+        </select>
         <aside className="admin-sidebar">
           <div className="admin-sidebar-header">
             <div className="admin-sidebar-title">
@@ -1384,10 +1412,24 @@ function AdminPageContent() {
 
           {activeSection === "overview" ? <div className="admin-overview">
             <div className="admin-summary-grid">
-              {(["books", "resources", "downloads", "donations"] as const).map((key) => <button key={key} type="button" className="admin-summary-card" onClick={() => navigateSection(key)}>
-                <span>{adminSections.find((section) => section.key === key)!.label}</span><strong>{loading ? "—" : sectionCounts[key]}</strong><small>查看管理 →</small>
+              {([
+                ["purchases","已付款订单",knownOrders ? paid.length : "—"],
+                ["downloads","下载次数",knownOrders ? sectionCounts.downloads : "—"],
+                ["books","上架图书",books.filter(b=>b.visible).length],
+                ["resources","工具与应用",sectionCounts.resources]
+              ] as const).map(([key,label,value]) => <button key={key} type="button" className="admin-summary-card" onClick={() => navigateSection(key)}>
+                <span>{label}</span><strong>{loading ? "—" : value}</strong><small>查看明细 →</small>
               </button>)}
             </div>
+            <section className="recent-sales">
+              <div><h2>近期付款</h2><button className="pill-button" onClick={()=>navigateSection("purchases")}>全部订单 →</button></div>
+              {loading || !knownOrders ? <p>{loading ? "正在读取…" : "订单数据暂不可用"}</p> : !paid.length ? <p>当前记录中暂无已付款订单。</p> :
+                paid.slice(0,5).map(row=><div key={row.id}><strong>{row.book_title || row.resource_title || "数字商品"}</strong>
+                  <span>{row.paid_at || row.created_at ? new Date((row.paid_at || row.created_at)!).toLocaleDateString("fr-FR") : "—"}</span>
+                  <span>下载 {row.download_count ?? 0} 次</span><strong>{Number(row.amount_paid).toFixed(2)} {row.currency}</strong>
+                </div>)}
+              <small>按已读取的站内记录统计，付款订单不含免费、已退款或 Google Play 交易。</small>
+            </section>
             <section className="admin-quick-section"><h2>常用操作</h2><div className="admin-quick-grid">
               <button className="admin-quick-card" type="button" onClick={() => { setBookAdminTab("create"); navigateSection("books"); }}><strong>新增图书</strong><span>填写介绍、价格并上传封面与文件</span></button>
               <button className="admin-quick-card" type="button" onClick={() => navigateSection("resources")}><strong>管理工具与应用</strong><span>编辑商品信息、图片和下载内容</span></button>
@@ -1671,12 +1713,13 @@ function AdminPageContent() {
                     </button>
                   </div>
                 ) : null}
+                {bookList.controls}
                 {loading ? (
                   <p className="muted">Chargement...</p>
-                ) : books.length === 0 ? (
-                  <p className="muted">暂无图书数据。</p>
+                ) : bookList.matches.length === 0 ? (
+                  <p className="muted">没有符合条件的图书。</p>
                 ) : (
-                  books.map((book) => {
+                  bookList.matches.map((book) => {
                     const edit = bookEdits[book.id];
                     const isEditing = editingBookId === book.id;
                     const downloadCount = downloadCounts[book.slug || book.id] || 0;
@@ -1702,6 +1745,7 @@ function AdminPageContent() {
                             </div>
                             <div className="tiny">Downloads 下载次数: {downloadCount}</div>
                             <div className="tiny">{book.visible ? "已上架 Visible" : "已隐藏 Hidden"}</div>
+                            {book.visible && <a className="manage-preview" href={"/livres/"+encodeURIComponent(book.slug || book.id)} target="_blank" rel="noopener noreferrer">查看商品页 ↗</a>}
                           </div>
                         </div>
 

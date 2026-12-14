@@ -4,7 +4,7 @@ import { bookPdfPath } from "@/lib/book-assets";
 import { getUserFromRequest } from "@/lib/auth-request";
 import { isUuid } from "@/lib/database-identifiers";
 import { paypalAccessToken, paypalBaseUrl } from "@/lib/paypal-server";
-import { applyDiscount } from "@/lib/promo";
+import { expectedPrice, matchesQuote } from "@/lib/order-price";
 import { getSupabaseServiceClient } from "@/lib/supabase-server";
 
 type ResolvedBook = {
@@ -101,37 +101,12 @@ async function resolveResource(resourceId: string): Promise<ResolvedResource | n
   };
 }
 
-async function expectedPrice(basePrice: number, promoCode: string) {
-  if (!promoCode) return basePrice;
-
-  const supabase = getSupabaseServiceClient();
-  if (!supabase) return basePrice;
-
-  const { data } = await supabase
-    .from("promo_codes")
-    .select("discount_type, discount_value, discount_percent, expires_at, valid_from, valid_until, is_active, active")
-    .eq("code", promoCode)
-    .maybeSingle();
-
-  if (!data || !Boolean(data.is_active ?? data.active)) return basePrice;
-
-  const now = Date.now();
-  const validFrom = data.valid_from ? new Date(data.valid_from).getTime() : null;
-  const validUntil = data.expires_at
-    ? new Date(data.expires_at).getTime()
-    : data.valid_until
-      ? new Date(data.valid_until).getTime()
-      : null;
-
-  if ((validFrom && now < validFrom) || (validUntil && now > validUntil)) return basePrice;
-
-  const discountType = String(data.discount_type || (data.discount_percent != null ? "percentage" : "free_share"));
-  if (discountType === "free_share") return 0;
-
-  return applyDiscount(basePrice, Number(data.discount_value ?? data.discount_percent ?? 0));
-}
-
 export async function POST(request: Request) {
+  if (process.env.VERCEL_ENV === "preview" && process.env.PAYPAL_ENVIRONMENT === "live") {
+    return NextResponse.json({ok:false, message:"Mode aperçu : les transactions réelles sont désactivées."}, {status:423});
+  }
+  const user = await getUserFromRequest(request);
+  if (!user) return NextResponse.json({ok:false, message:"Connexion requise."}, {status:401});
   const supabase = getSupabaseServiceClient();
 
   if (!supabase) {
@@ -174,6 +149,9 @@ export async function POST(request: Request) {
     );
   }
 
+  const requiredAmount = await expectedPrice(purchase.priceEur, promoCode);
+  const slug = purchase.kind === "resource" ? purchase.slug : purchase.id;
+  const reference = purchase.kind + "-" + user.id;
   let verifiedOrder: any;
   try {
     const accessToken = await paypalAccessToken();
@@ -186,12 +164,19 @@ export async function POST(request: Request) {
       throw new Error("Verification PayPal impossible.");
     }
 
+    const unit = verifiedOrder?.purchase_units?.[0];
+    if (verifiedOrder.id !== orderId || verifiedOrder.purchase_units?.length !== 1 ||
+        unit?.reference_id !== reference || unit.custom_id !== slug ||
+        unit.amount?.currency_code !== "EUR" || !matchesQuote(requiredAmount, Math.round(Number(unit.amount?.value) * 100))) {
+      return NextResponse.json({ok:false, message:"Vérifiez votre compte, le produit et le montant de la commande."}, {status:409});
+    }
+
     if (verifiedOrder?.status === "APPROVED") {
       const captureResponse = await fetch(
         `${paypalBaseUrl()}/v2/checkout/orders/${encodeURIComponent(orderId)}/capture`,
         {
           method: "POST",
-          headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
+          headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json", "PayPal-Request-Id": "capture-" + orderId, Prefer: "return=representation" },
           cache: "no-store",
         },
       );
@@ -199,7 +184,8 @@ export async function POST(request: Request) {
       if (!captureResponse.ok || captured?.status !== "COMPLETED") {
         throw new Error("Paiement PayPal non confirme.");
       }
-      verifiedOrder = captured;
+      // A capture response can omit custom_id, which was verified on the order.
+      verifiedOrder = { ...verifiedOrder, ...captured, purchase_units: [{ ...unit, ...captured.purchase_units?.[0] }] };
     }
 
     if (verifiedOrder?.status !== "COMPLETED") {
@@ -217,51 +203,26 @@ export async function POST(request: Request) {
   const amountPaid = Number(capture?.amount?.value ?? unit?.amount?.value ?? NaN);
   const currency = String(capture?.amount?.currency_code ?? unit?.amount?.currency_code ?? "");
   const paidProductId = String(unit?.custom_id || "");
-  const validProductIds = purchase.kind === "book" ? [purchase.id, bookId] : [purchase.id, purchase.slug, resourceId];
-  const requiredAmount = await expectedPrice(purchase.priceEur, promoCode);
-
   if (
     capture?.status !== "COMPLETED" ||
     currency !== "EUR" ||
-    !Number.isFinite(amountPaid) ||
+    !capture.id || requiredAmount === null || !Number.isFinite(amountPaid) ||
     Math.abs(amountPaid - requiredAmount) > 0.001 ||
-    !validProductIds.includes(paidProductId)
+    paidProductId !== slug || unit.reference_id !== reference
   ) {
     return NextResponse.json({ ok: false, message: "Les details du paiement PayPal ne correspondent pas au produit." }, { status: 400 });
   }
 
   const payerEmail = String(verifiedOrder.payer?.email_address || "").trim();
   const captureId = String(capture?.id || "").trim() || null;
-  const user = await getUserFromRequest(request);
-
-  const { data: existing } = await supabase
-    .from("downloads")
-    .select("id, user_id, user_email")
-    .eq("paypal_order_id", orderId)
-    .maybeSingle();
-
-  if (existing?.id) {
-    const accountEmail = String(user?.email || "").trim().toLowerCase();
-    const recordedEmail = String(existing.user_email || "").trim().toLowerCase();
-    const verifiedPayerEmail = payerEmail.toLowerCase();
-    const canAttachToAccount = Boolean(
-      user
-        && (!existing.user_id || existing.user_id === user.id)
-        && (!recordedEmail || recordedEmail === accountEmail || verifiedPayerEmail === accountEmail),
-    );
-    if (canAttachToAccount && user && existing.user_id !== user.id) {
-      await supabase.from("downloads").update({
-        user_id: user.id,
-        user_email: user.email || existing.user_email || payerEmail || null,
-      }).eq("id", existing.id);
+  const { data: existing, error: lookupError } = await supabase
+    .from("downloads").select("id, user_id, payment_status, refunded_at").eq("paypal_order_id", orderId).maybeSingle();
+  if (lookupError) return NextResponse.json({ok:false}, {status:503});
+  if (existing) {
+    if (existing.user_id !== user.id || existing.refunded_at || existing.payment_status !== "paid") {
+      return NextResponse.json({ok:false}, {status:409});
     }
-    return NextResponse.json({
-      ok: true,
-      alreadyRecorded: true,
-      accountUrl: "/account",
-      readUrl: purchase.kind === "book" ? `/read/${purchase.id}` : undefined,
-      resourceUrl: purchase.kind === "resource" ? `/outils/${purchase.slug}` : undefined,
-    });
+    return NextResponse.json({ok:true, alreadyRecorded:true, accountUrl:"/account"});
   }
 
   const purchaserEmail = user?.email || payerEmail || null;
@@ -298,7 +259,7 @@ export async function POST(request: Request) {
         });
 
   if (error) {
-    return NextResponse.json({ ok: false, message: error.message }, { status: 500 });
+    return NextResponse.json({ ok: false, message: "Enregistrement en attente." }, { status: 500 });
   }
 
   return NextResponse.json({

@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
 import type { ComponentProps } from "react";
 import { useMemo, useState } from "react";
 import { LockKeyhole } from "lucide-react";
@@ -15,6 +17,7 @@ type PasswordSettingsCardProps = {
 type FormSubmitEvent = Parameters<NonNullable<ComponentProps<"form">["onSubmit"]>>[0];
 
 export function PasswordSettingsCard({ userEmail, onSuccess }: PasswordSettingsCardProps) {
+  const t = useT();
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
@@ -23,11 +26,11 @@ export function PasswordSettingsCard({ userEmail, onSuccess }: PasswordSettingsC
 
   const helperText = useMemo(() => {
     if (userEmail?.trim()) {
-      return `Connecte avec ${userEmail}. Vous pouvez definir ici un mot de passe meme si vous etes entre avec un Magic Link.`;
+      return t(`Compte associé à ${userEmail}. Vous pouvez définir un mot de passe même après une connexion par lien.`, `Signed in as ${userEmail}. You can set a password even if you used a sign-in link.`);
     }
 
-    return "Definissez ici un mot de passe pour pouvoir vous reconnecter plus facilement ensuite.";
-  }, [userEmail]);
+    return t("Définissez ici un mot de passe pour pouvoir vous reconnecter plus facilement ensuite.", "Set a password here to sign in more easily next time.");
+  }, [userEmail, t]);
 
   const handleSubmit = async (event: FormSubmitEvent) => {
     event.preventDefault();
@@ -36,13 +39,13 @@ export function PasswordSettingsCard({ userEmail, onSuccess }: PasswordSettingsC
 
     if (newPassword.trim().length < minimumPasswordLength) {
       setStatusKind("error");
-      setStatusMessage(`Le mot de passe doit contenir au moins ${minimumPasswordLength} caracteres.`);
+      setStatusMessage(t("Utilisez au moins 8 caractères.", "Use at least 8 characters."));
       return;
     }
 
     if (newPassword !== confirmPassword) {
       setStatusKind("error");
-      setStatusMessage("Les deux mots de passe ne correspondent pas.");
+      setStatusMessage(t("Les deux mots de passe ne correspondent pas.", "The passwords do not match."));
       return;
     }
 
@@ -50,7 +53,7 @@ export function PasswordSettingsCard({ userEmail, onSuccess }: PasswordSettingsC
 
     if (!supabase) {
       setStatusKind("error");
-      setStatusMessage("Connexion Supabase indisponible pour le moment.");
+      setStatusMessage(t("Connexion Supabase indisponible pour le moment.", "Sign-in is temporarily unavailable."));
       return;
     }
 
@@ -68,7 +71,7 @@ export function PasswordSettingsCard({ userEmail, onSuccess }: PasswordSettingsC
       }
 
       setStatusKind("success");
-      setStatusMessage("Mot de passe mis a jour avec succes !");
+      setStatusMessage(t("Mot de passe mis à jour avec succès !", "Password updated."));
       setNewPassword("");
       setConfirmPassword("");
       onSuccess?.();
@@ -82,15 +85,14 @@ export function PasswordSettingsCard({ userEmail, onSuccess }: PasswordSettingsC
       <div className="password-settings-copy">
         <strong className="password-settings-title">
           <LockKeyhole size={16} />
-          <span>Modifier le mot de passe</span>
+          <span>{t("Modifier le mot de passe", "Change password")}</span>
         </strong>
         <p className="tiny">{helperText}</p>
       </div>
 
       <form className="input-group" onSubmit={handleSubmit}>
         <label className="tiny" htmlFor="new-password">
-          Nouveau mot de passe
-        </label>
+          {t("Nouveau mot de passe", "New password")} </label>
         <input
           id="new-password"
           className="input"
@@ -98,12 +100,11 @@ export function PasswordSettingsCard({ userEmail, onSuccess }: PasswordSettingsC
           autoComplete="new-password"
           value={newPassword}
           onChange={(event) => setNewPassword(event.target.value)}
-          placeholder="Au moins 8 caracteres"
+          placeholder={t("Au moins 8 caractères", "At least 8 characters")}
         />
 
         <label className="tiny" htmlFor="confirm-password">
-          Confirmer le mot de passe
-        </label>
+          {t("Confirmer le mot de passe", "Confirm password")} </label>
         <input
           id="confirm-password"
           className="input"
@@ -111,16 +112,15 @@ export function PasswordSettingsCard({ userEmail, onSuccess }: PasswordSettingsC
           autoComplete="new-password"
           value={confirmPassword}
           onChange={(event) => setConfirmPassword(event.target.value)}
-          placeholder="Retapez le mot de passe"
+          placeholder={t("Retapez le mot de passe", "Re-enter password")}
         />
 
         <p className="tiny password-settings-hint">
-          Conseil: utilisez au moins 8 caracteres avec lettres, chiffres et symbole si possible.
-        </p>
+          {t("Conseil: utilisez au moins 8 caractères avec lettres, chiffres et symbole si possible.", "Use at least 8 characters, including letters, numbers and a symbol.")} </p>
 
         <div className="actions-row" style={{ marginTop: 0 }}>
           <button className="cta-button" type="submit" disabled={saving}>
-            {saving ? "Mise a jour..." : "Enregistrer le nouveau mot de passe"}
+            {saving ? t("Mise à jour...", "Updating…") : t("Enregistrer le nouveau mot de passe", "Save new password")}
           </button>
         </div>
 

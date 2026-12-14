@@ -284,7 +284,7 @@ export function startHomeScene(root, { tools, books, activeIndex: initial, selec
     binding.type = 'button';
     // The persistent Albums picker provides the same action for keyboard users.
     binding.tabIndex = -1;
-    binding.setAttribute('aria-label', 'Afficher l’aperçu : ' + book.title);
+    binding.setAttribute('aria-label', (document.documentElement.lang === 'en' ? 'Preview · ' : 'Afficher l’aperçu : ') + book.title);
     listen(binding, 'click', () => select(book));
     const [insideCover, firstRight, secondLeft, secondRight] = book.pages;
     const base = artwork(secondRight);
@@ -343,7 +343,7 @@ export function startHomeScene(root, { tools, books, activeIndex: initial, selec
     clearPointerLight();
     root.classList.toggle('motion-paused', paused);
     byId('motion').setAttribute('aria-pressed', String(paused));
-    const motionLabel = paused ? 'Reprendre les animations' : 'Pause animations';
+    const motionLabel = document.documentElement.lang === 'en' ? (paused ? 'Resume animations' : 'Pause animations') : paused ? 'Reprendre les animations' : 'Pause animations';
     byId('motion').setAttribute('aria-label', motionLabel);
     byId('motion').title = motionLabel;
     byId('motion').firstElementChild.textContent = paused ? '▷' : 'Ⅱ';

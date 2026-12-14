@@ -32,3 +32,16 @@ export default async function ResourcePage({ params }: { params: Promise<{ id: s
   const syncedPlayPrice = resources.find((item) => getPriceSyncedPlayApp(item.slug))?.priceEur ?? null;
   return <ResourceDetailPage initialResource={initialResource} syncedPlayPrice={syncedPlayPrice} />;
 }
+
+
+export async function generateMetadata({ params }: { params: Promise<{id:string}> }) {
+  const { id } = await params;
+  const item = (await loadPublicResourcesForSeo()).find(row => row.id === id || row.slug === id);
+  if (!item) return { robots: { index: false } };
+  const title = item.titleFr;
+  const description = item.summaryFr.slice(0, 180);
+  const url = "/outils/" + encodeURIComponent(item.slug);
+  const images = [item.coverImageUrl];
+  return {title, description, alternates: { canonical: url }, openGraph: {title, description, url, images},
+    twitter: {card: "summary_large_image" as const, title, description, images}};
+}

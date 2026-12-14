@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Session, User } from "@supabase/supabase-js";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
@@ -33,101 +33,59 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<AuthProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const syncProfile = useCallback(async (currentUser: User | null) => {
-    if (!currentUser) {
-      setProfile(null);
-      return;
-    }
+  const revision = useRef(0);
+  const lastSession = useRef<Session | null | undefined>(undefined);
 
-    const supabase = getSupabaseBrowserClient();
-
-    if (!supabase) {
-      setProfile({
-        id: currentUser.id,
-        email: currentUser.email ?? null,
-        displayName: currentUser.user_metadata?.full_name ?? null,
-        role: null,
-      });
-      return;
-    }
-
-    try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("id, display_name, role, email")
-        .eq("id", currentUser.id)
-        .maybeSingle();
-
-      if (!error && data) {
-        setProfile({
-          id: currentUser.id,
-          email: data.email ?? currentUser.email ?? null,
-          displayName: data.display_name ?? currentUser.user_metadata?.full_name ?? null,
-          role: data.role ?? null,
-        });
-        return;
-      }
-    } catch {
-      // ignore profile lookup issues and fall back to the user metadata
-    }
-
+  const syncSession = useCallback(async (next: Session | null, force = false) => {
+    if (!force && lastSession.current !== undefined && lastSession.current?.access_token === next?.access_token) return;
+    const seq = ++revision.current;
+    const changed = lastSession.current?.user.id !== next?.user.id;
+    lastSession.current = next;
+    setSession(next);
+    setUser(next?.user ?? null);
+    if (changed) setProfile(null);
+    const client = getSupabaseBrowserClient();
+    if (!next || !client) { setLoading(false); return; }
+    if (changed) setLoading(true);
+    const current = next.user;
+    const [details, role] = await Promise.allSettled([
+      client.from("profiles").select("display_name").eq("id", current.id)
+        .abortSignal(AbortSignal.timeout(8000)).maybeSingle(),
+      fetch("/api/account/role", {
+        headers: { Authorization: `Bearer ${next.access_token}` },
+        cache: "no-store", signal: AbortSignal.timeout(8000),
+      }).then(async response => response.ok && (await response.json()).admin === true),
+    ]);
+    if (seq !== revision.current) return;
     setProfile({
-      id: currentUser.id,
-      email: currentUser.email ?? null,
-      displayName: currentUser.user_metadata?.full_name ?? null,
-      role: null,
+      id: current.id, email: current.email ?? null,
+      displayName: (details.status === "fulfilled" && details.value.data?.display_name) || current.user_metadata?.full_name || null,
+      role: role.status === "fulfilled" && role.value ? "admin" : null,
     });
+    setLoading(false);
   }, []);
 
   const refreshProfile = useCallback(async () => {
-    const supabase = getSupabaseBrowserClient();
-
-    if (!supabase) {
-      return;
-    }
-
-    const {
-      data: { session: currentSession },
-    } = await supabase.auth.getSession();
-
-    setSession(currentSession);
-    setUser(currentSession?.user ?? null);
-    await syncProfile(currentSession?.user ?? null);
-  }, [syncProfile]);
+    const client = getSupabaseBrowserClient();
+    if (client) await syncSession((await client.auth.getSession()).data.session, true);
+  }, [syncSession]);
 
   useEffect(() => {
-    const supabase = getSupabaseBrowserClient();
-
-    if (!supabase) {
-      setLoading(false);
-      return;
-    }
-
-    const initialize = async () => {
-      const {
-        data: { session: currentSession },
-      } = await supabase.auth.getSession();
-
-      setSession(currentSession);
-      setUser(currentSession?.user ?? null);
-      await syncProfile(currentSession?.user ?? null);
-      setLoading(false);
-    };
-
-    void initialize();
-
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
-      setSession(nextSession);
-      setUser(nextSession?.user ?? null);
-      void syncProfile(nextSession?.user ?? null);
+    const client = getSupabaseBrowserClient();
+    if (!client) { setLoading(false); return; }
+    // Supabase emits INITIAL_SESSION. Run profile queries outside its auth lock.
+    let timer: number;
+    const { data: { subscription } } = client.auth.onAuthStateChange((_event, next) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => void syncSession(next), 0);
     });
-
     return () => {
+      window.clearTimeout(timer);
       subscription.unsubscribe();
+      revision.current++;
+      lastSession.current = undefined;
     };
-  }, [syncProfile]);
+  }, [syncSession]);
 
   const signInWithPassword = useCallback(async (email: string, password: string) => {
     const supabase = getSupabaseBrowserClient();
@@ -182,8 +140,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   const isAdmin = useMemo(() => {
-    return profile?.role === "admin";
-  }, [profile]);
+    return profile?.id === user?.id && profile?.role === "admin";
+  }, [profile, user]);
 
   const value = useMemo<AuthContextValue>(
     () => ({

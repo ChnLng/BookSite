@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -7,6 +9,7 @@ import { LockKeyhole } from "lucide-react";
 import { PasswordSettingsCard } from "@/components/password-settings-card";
 import { AccountPlayTestingCodes } from "@/components/account-play-testing-codes";
 import { TopNav } from "@/components/top-nav";
+import { AuthModal } from "@/components/auth-modal";
 import { useAuth } from "@/components/auth-provider";
 import {
   isPdfDocument,
@@ -75,6 +78,7 @@ type DonationRecord = {
 };
 
 export default function AccountPage() {
+  const t = useT();
   const { user, profile, session, loading } = useAuth();
   const [comments, setComments] = useState<CommentRecord[]>([]);
   const [downloads, setDownloads] = useState<DownloadRecord[]>([]);
@@ -82,8 +86,10 @@ export default function AccountPage() {
   const [donations, setDonations] = useState<DonationRecord[]>([]);
   const [likedComments, setLikedComments] = useState<LikedCommentRecord[]>([]);
   const [evaluations, setEvaluations] = useState<EvaluationRecord[]>([]);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [loadError, setLoadError] = useState(false);
   const [fetching, setFetching] = useState(true);
-  const [activeTab, setActiveTab] = useState<"comments" | "purchases" | "downloads" | "donations" | "likes" | "evaluations" | "playCodes">("comments");
+  const [activeTab, setActiveTab] = useState<"comments" | "purchases" | "downloads" | "donations" | "likes" | "evaluations" | "playCodes">("purchases");
   const [editingCommentId, setEditingCommentId] = useState<string | null>(null);
   const [editingContent, setEditingContent] = useState("");
   const [editingAuthorName, setEditingAuthorName] = useState("");
@@ -111,7 +117,9 @@ export default function AccountPage() {
       return;
     }
 
+    let cancelled = false;
     const load = async () => {
+      setLoadError(false);
       setFetching(true);
       const [
         { data: commentData },
@@ -137,6 +145,7 @@ export default function AccountPage() {
       const purchaseResult = purchaseResponse
         ? await purchaseResponse.json().catch(() => null) as { ok?: boolean; purchases?: DownloadRecord[] } | null
         : null;
+      if (!purchaseResult?.ok) throw new Error(t("Achats indisponibles", "Purchases unavailable"));
       const mergedDownloads = purchaseResult?.ok ? purchaseResult.purchases || [] : [];
 
       const documentTargets = Array.from(new Map(mergedDownloads.flatMap((download) => {
@@ -237,7 +246,7 @@ export default function AccountPage() {
             kind: "book" as const,
             itemId: row.book_id || "",
             slug: meta?.slug || row.book_id || "",
-            title: meta?.title_fr || "Livre",
+            title: meta?.title_fr || t("Livre", "Book"),
             imageUrl: meta?.cover_image || "/images/logo.png",
             authorName: row.author_name,
             rating: Number(row.rating || 0),
@@ -259,7 +268,7 @@ export default function AccountPage() {
             kind: "resource" as const,
             itemId: row.resource_id || "",
             slug: meta?.slug || row.resource_id || "",
-            title: meta?.title_fr || "Outil",
+            title: meta?.title_fr || t("Outil", "Tool"),
             imageUrl: meta?.cover_image_url || meta?.qr_image_url || "/images/logo.png",
             authorName: row.author_name,
             rating: Number(row.rating || 0),
@@ -273,6 +282,7 @@ export default function AccountPage() {
         return rightTime - leftTime;
       });
 
+      if (cancelled) return;
       setComments(
         ([...(commentData || [])] as CommentRecord[]).sort((left, right) => {
           const leftTime = left.created_at ? new Date(left.created_at).getTime() : 0;
@@ -292,10 +302,13 @@ export default function AccountPage() {
       setFetching(false);
     };
 
-    void load();
+    void load().catch(() => {
+      if (!cancelled) {setFetching(false); setLoadError(true);}
+    });
+    return () => { cancelled = true; };
   }, [session?.access_token, user]);
 
-  const greeting = useMemo(() => profile?.displayName || user?.email || "Lecteur", [profile, user]);
+  const greeting = useMemo(() => profile?.displayName || user?.email || t("Lecteur", "Reader"), [profile, user]);
   const downloadedRecords = useMemo(
     () => downloads.filter(
       (download) =>
@@ -352,7 +365,7 @@ export default function AccountPage() {
       ),
     );
     cancelEditingComment();
-    setCommentActionMessage("Commentaire mis à jour.");
+    setCommentActionMessage(t("Commentaire mis à jour.", "Comment updated."));
   };
 
   const deleteComment = async (commentId: string) => {
@@ -373,7 +386,7 @@ export default function AccountPage() {
     if (editingCommentId === commentId) {
       cancelEditingComment();
     }
-    setCommentActionMessage("Commentaire supprimé.");
+    setCommentActionMessage(t("Commentaire supprimé.", "Comment deleted."));
   };
 
   const handlePdfDownload = async (bookId: string) => {
@@ -416,7 +429,7 @@ export default function AccountPage() {
       const blobUrl = URL.createObjectURL(await response.blob());
       const anchor = document.createElement("a");
       anchor.href = blobUrl;
-      anchor.download = "téléchargement";
+      anchor.download = t("téléchargement", "download");
       anchor.click();
       URL.revokeObjectURL(blobUrl);
       return;
@@ -451,7 +464,7 @@ export default function AccountPage() {
     }
 
     if (!session?.access_token) {
-      setDocumentActionMessage("Reconnectez-vous pour ouvrir ce document.");
+      setDocumentActionMessage(t("Reconnectez-vous pour ouvrir ce document.", "Sign in again to open this file."));
       setDocumentActionKey("");
       return;
     }
@@ -472,13 +485,13 @@ export default function AccountPage() {
       );
       const result = await response.json().catch(() => null) as { ok?: boolean; url?: string; message?: string } | null;
       if (!response.ok || !result?.ok || !result.url) {
-        throw new Error(result?.message || "Ouverture impossible.");
+        throw new Error(result?.message || t("Ouverture impossible.", "Couldn’t open this file."));
       }
       if (previewWindow) previewWindow.location.replace(result.url);
       else window.location.href = result.url;
     } catch (error) {
       previewWindow?.close();
-      setDocumentActionMessage(error instanceof Error ? error.message : "Ouverture impossible.");
+      setDocumentActionMessage(error instanceof Error ? error.message : t("Ouverture impossible.", "Couldn’t open this file."));
     } finally {
       setDocumentActionKey("");
     }
@@ -507,11 +520,11 @@ export default function AccountPage() {
   };
 
   const donationStatusLabel = (status?: string | null) => {
-    if (status === "paid") return "Payé";
-    if (status === "refunded") return "Remboursé";
-    if (status === "refund_pending") return "Remboursement en cours";
-    if (status === "refund_failed") return "Échec du remboursement";
-    return "En attente";
+    if (status === "paid") return t("Payé", "Paid");
+    if (status === "refunded") return t("Remboursé", "Refunded");
+    if (status === "refund_pending") return t("Remboursement en cours", "Refund pending");
+    if (status === "refund_failed") return t("Échec du remboursement", "Refund failed");
+    return t("En attente", "Pending");
   };
 
   const toggleLikedComment = async (commentId: string) => {
@@ -539,20 +552,20 @@ export default function AccountPage() {
   };
 
   const tabs = [
-    { key: "comments", label: "Commentaires", count: comments.length },
-    { key: "likes", label: "J'aime", count: likedComments.length },
-    { key: "evaluations", label: "Évaluations", count: evaluations.length },
-    { key: "purchases", label: "Achats", count: downloads.length },
-    { key: "downloads", label: "Téléchargements", count: downloadedRecords.length },
-    { key: "playCodes", label: "Codes Google Play", count: null },
+    { key: "purchases", label: t("Mes achats", "My purchases"), count: downloads.length },
+    { key: "downloads", label: t("Téléchargements", "Downloads"), count: downloadedRecords.length },
+    { key: "evaluations", label: t("Évaluations", "Reviews"), count: evaluations.length },
+    { key: "comments", label: t("Commentaires", "Comments"), count: comments.length },
+    { key: "likes", label: t("J’aime", "Likes"), count: likedComments.length },
+    { key: "playCodes", label: t("Codes Google Play", "Google Play codes"), count: null },
     { key: "donations", label: "Donations", count: donations.length },
   ] as const;
 
   return (
-    <main className="page-shell">
+    <main className="page-shell reader-account">
       <TopNav
         title="Visd AR"
-        subtitle="Hub bilingue 🇨🇳 Chinois - Français 🇫🇷"
+        subtitle={t("Hub bilingue 🇨🇳 Chinois - Français 🇫🇷", "Bilingual hub 🇨🇳 Chinese – French 🇫🇷")}
         showAdmin
         showLogout
       />
@@ -560,8 +573,7 @@ export default function AccountPage() {
       <section className="panel glass" style={{ marginTop: 22 }}>
         <div className="account-header-row">
           <h1 className="section-title" style={{ fontFamily: "var(--font-heading), serif", margin: 0 }}>
-            Bonjour {greeting}
-          </h1>
+            {t("Ma bibliothèque", "My library")} </h1>
           {user ? (
             <button
               className="pill-button account-password-toggle"
@@ -571,16 +583,19 @@ export default function AccountPage() {
               aria-controls="account-password-section"
             >
               <LockKeyhole size={15} />
-              <span>Modifier le mot de passe</span>
+              <span>{t("Modifier le mot de passe", "Change password")}</span>
             </button>
           ) : null}
         </div>
         <p className="section-caption">
-          Votre espace lecteur affiche vos commentaires, vos téléchargements et vos donations dans un seul panneau.
+          {user ? greeting : t("Connectez-vous pour retrouver vos livres, vos téléchargements et vos factures.", "Sign in to access your books, downloads and invoices.")}
         </p>
 
-        {loading || fetching ? (
-          <p className="muted">Chargement…</p>
+        <AuthModal open={authOpen} onClose={() => setAuthOpen(false)}/>
+        {!loading && !user ? <button className="cta-button" onClick={()=>setAuthOpen(true)}>{t("Se connecter ou créer un compte", "Sign in or create an account")}</button> :
+          loadError ? <p role="alert">{t("Vos achats n’ont pas pu être chargés.", "Couldn’t load your purchases.")} <button className="pill-button" onClick={()=>location.reload()}>{t("Réessayer", "Try again")}</button></p> :
+          loading || fetching ? (
+          <p className="muted">{t("Chargement…", "Loading…")}</p>
         ) : (
           <>
             {user && showPasswordSection ? (
@@ -612,10 +627,10 @@ export default function AccountPage() {
               {activeTab === "comments" ? (
                 <div className="account-card">
                   <div className="account-card-stat">
-                    <span>Commentaires publiés : <strong>{comments.length}</strong></span>
+                    <span>{t("Commentaires publiés :", "Published comments")} <strong>{comments.length}</strong></span>
                   </div>
                   {comments.length === 0 ? (
-                    <p className="muted">Aucun commentaire pour le moment. Laissez-en un depuis l&apos;accueil.</p>
+                    <p className="muted">{t("Aucun commentaire pour le moment. Laissez-en un depuis l'accueil.", "No comments yet.")}</p>
                   ) : (
                     comments.map((comment) => (
                       <div
@@ -632,7 +647,7 @@ export default function AccountPage() {
                                 className="input"
                                 value={editingAuthorName}
                                 onChange={(event) => setEditingAuthorName(event.target.value)}
-                                placeholder="Pseudo"
+                                placeholder={t("Pseudo", "Nickname")}
                                 style={{ marginBottom: 10 }}
                               />
                               <textarea
@@ -643,30 +658,26 @@ export default function AccountPage() {
                               />
                             </>
                           ) : (
-                            <span>{comment.content || "Commentaire"}</span>
+                            <span>{comment.content || t("Commentaire", "Comment")}</span>
                           )}
                         </div>
                         <div className="account-comment-date tiny">
-                          {comment.created_at ? new Date(comment.created_at).toLocaleDateString("fr-FR") : "—"}
+                          {comment.created_at ? new Date(comment.created_at).toLocaleDateString(t("fr-FR", "en-GB")) : "—"}
                         </div>
                         <div className="actions-row account-comment-actions">
                           {editingCommentId === comment.id ? (
                             <>
                               <button className="pill-button" type="button" onClick={() => void saveComment(comment.id)}>
-                                Enregistrer
-                              </button>
+                                {t("Enregistrer", "Save")} </button>
                               <button className="pill-button" type="button" onClick={cancelEditingComment}>
-                                Annuler
-                              </button>
+                                {t("Annuler", "Cancel")} </button>
                             </>
                           ) : (
                             <>
                               <button className="pill-button" type="button" onClick={() => startEditingComment(comment)}>
-                                Modifier
-                              </button>
+                                {t("Modifier", "Edit")} </button>
                               <button className="pill-button" type="button" onClick={() => void deleteComment(comment.id)}>
-                                Supprimer
-                              </button>
+                                {t("Supprimer", "Delete")} </button>
                             </>
                           )}
                         </div>
@@ -680,26 +691,25 @@ export default function AccountPage() {
               {activeTab === "likes" ? (
                 <div className="account-card">
                   <div className="account-card-stat">
-                    <span>Commentaires aimés : <strong>{likedComments.length}</strong></span>
+                    <span>{t("Commentaires aimés :", "Liked comments")} <strong>{likedComments.length}</strong></span>
                   </div>
                   {likedComments.length === 0 ? (
-                    <p className="muted">Aucun j'aime pour le moment. Revenez sur l'accueil pour soutenir les commentaires que vous aimez.</p>
+                    <p className="muted">{t("Aucun j'aime pour le moment. Revenez sur l'accueil pour soutenir les commentaires que vous aimez.", "No likes yet.")}</p>
                   ) : (
                     likedComments.map((item) => (
                       <div key={item.likeId} className="split-line" style={{ marginTop: 8, alignItems: "flex-start" }}>
                         <div style={{ flex: 1 }}>
                           <div className="tiny" style={{ marginBottom: 4 }}>
-                            {item.authorName || "Lecteur"}
+                            {item.authorName || t("Lecteur", "Reader")}
                           </div>
-                          <span>{item.content || "Commentaire"}</span>
+                          <span>{item.content || t("Commentaire", "Comment")}</span>
                           <div className="tiny" style={{ marginTop: 6 }}>
-                            {item.createdAt ? new Date(item.createdAt).toLocaleDateString("fr-FR") : "—"}
+                            {item.createdAt ? new Date(item.createdAt).toLocaleDateString(t("fr-FR", "en-GB")) : "—"}
                           </div>
                         </div>
                         <div className="actions-row" style={{ marginTop: 0, flexShrink: 0 }}>
                           <button className="pill-button" type="button" onClick={() => void toggleLikedComment(item.commentId)}>
-                            Retirer le j&apos;aime
-                          </button>
+                            {t("Retirer le j'aime", "Unlike")} </button>
                         </div>
                       </div>
                     ))
@@ -710,10 +720,10 @@ export default function AccountPage() {
               {activeTab === "evaluations" ? (
                 <div className="account-card">
                   <div className="account-card-stat">
-                    <span>Évaluations publiées : <strong>{evaluations.length}</strong></span>
+                    <span>{t("Évaluations publiées :", "Published reviews")} <strong>{evaluations.length}</strong></span>
                   </div>
                   {evaluations.length === 0 ? (
-                    <p className="muted">Aucune évaluation publiée pour le moment.</p>
+                    <p className="muted">{t("Aucune évaluation publiée pour le moment.", "No reviews yet.")}</p>
                   ) : (
                     evaluations.map((evaluation) => {
                       const itemHref = evaluation.kind === "book" ? `/livres/${evaluation.slug}` : `/outils/${evaluation.slug}`;
@@ -731,16 +741,16 @@ export default function AccountPage() {
                           <Link className="account-evaluation-product" href={itemHref}>
                             {evaluation.title}
                           </Link>
-                          <span className="account-evaluation-kind tiny">{evaluation.kind === "book" ? "Livre" : "Outil"}</span>
+                          <span className="account-evaluation-kind tiny">{evaluation.kind === "book" ? t("Livre", "Book") : t("Outil", "Tool")}</span>
                           <span className="account-evaluation-rating tiny">
                             {renderStars(evaluation.rating)}
                             {evaluation.authorName ? ` · ${evaluation.authorName}` : ""}
                           </span>
                           <span className="account-evaluation-text tiny">
-                            {evaluation.reviewText || "Évaluation sans texte."}
+                            {evaluation.reviewText || t("Évaluation sans texte.", "Rating only.")}
                           </span>
                           <span className="account-evaluation-date tiny">
-                            {evaluation.createdAt ? new Date(evaluation.createdAt).toLocaleDateString("fr-FR") : "—"}
+                            {evaluation.createdAt ? new Date(evaluation.createdAt).toLocaleDateString(t("fr-FR", "en-GB")) : "—"}
                           </span>
                         </div>
                       );
@@ -752,10 +762,10 @@ export default function AccountPage() {
               {activeTab === "downloads" ? (
                 <div className="account-card">
                   <div className="account-card-stat">
-                    <span>Produits téléchargés : <strong>{downloadedRecords.length}</strong></span>
+                    <span>{t("Produits téléchargés :", "Downloads")} <strong>{downloadedRecords.length}</strong></span>
                   </div>
                   {downloadedRecords.length === 0 ? (
-                    <p className="muted">Aucun téléchargement enregistré.</p>
+                    <p className="muted">{t("Aucun téléchargement enregistré.", "No downloads yet.")}</p>
                   ) : (
                     downloadedRecords.map((download) => {
                       const readBookId = bookIdFromDownload(download);
@@ -769,9 +779,9 @@ export default function AccountPage() {
                       return (
                       <div key={download.id} className="account-download-row">
                         {productHref ? <Link className="account-download-title account-product-link" href={productHref}>
-                          {isResourceDownload ? download.resource_title || "Ressource" : download.book_title || "Livre"}
+                          {isResourceDownload ? download.resource_title || t("Ressource", "Resource") : download.book_title || t("Livre", "Book")}
                         </Link> : <span className="account-download-title">
-                          {isResourceDownload ? download.resource_title || "Ressource" : download.book_title || "Livre"}
+                          {isResourceDownload ? download.resource_title || t("Ressource", "Resource") : download.book_title || t("Livre", "Book")}
                         </span>}
                         <div className="actions-row account-download-actions">
                             {onlineDocument && productId ? (
@@ -781,14 +791,14 @@ export default function AccountPage() {
                                 disabled={documentActionKey === onlineActionKey}
                                 onClick={() => void openOnlineDocument(productKind, productId, onlineDocument)}
                               >
-                                {documentActionKey === onlineActionKey ? "Ouverture..." : "Lire en ligne"}
+                                {documentActionKey === onlineActionKey ? t("Ouverture...", "Opening…") : t("Lire en ligne", "Read online")}
                               </button>
                             ) : productHref ? (
-                              <Link className="cta-button compact-submit" href={productHref}>Télécharger à nouveau</Link>
+                              <Link className="cta-button compact-submit" href={productHref}>{t("Télécharger à nouveau", "Download again")}</Link>
                             ) : null}
                         </div>
                         <span className="account-download-meta tiny">
-                          Date d&apos;achat : {download.paid_at || download.created_at ? new Date(download.paid_at || download.created_at || "").toLocaleDateString("fr-FR") : "—"}
+                          {t("Date d'achat :", "Purchase date")} {download.paid_at || download.created_at ? new Date(download.paid_at || download.created_at || "").toLocaleDateString(t("fr-FR", "en-GB")) : "—"}
                           {` · Téléchargements au total : ${download.download_count || 0}`}
                         </span>
                       </div>
@@ -804,21 +814,21 @@ export default function AccountPage() {
               {activeTab === "purchases" ? (
                 <div className="account-card">
                   <div className="account-card-stat">
-                    <span>Achats enregistrés : <strong>{downloads.length}</strong></span>
+                    <span>{t("Achats enregistrés :", "Purchases")} <strong>{downloads.length}</strong></span>
                   </div>
-                  {downloads.length === 0 ? <p className="muted">Aucun achat enregistré.</p> : downloads.map((purchase) => {
+                  {downloads.length === 0 ? <p className="muted">{t("Aucun achat enregistré.", "No purchases yet.")} <Link href="/catalogue">{t("Découvrir le catalogue →", "Browse the catalogue →")}</Link></p> : downloads.map((purchase) => {
                     const isResource = purchase.download_kind === "resource" && purchase.resource_id;
                     const bookId = bookIdFromDownload(purchase);
-                    const downloadable = purchase.payment_status !== "refunded" && purchase.payment_status !== "refund_pending";
+                    const downloadable = !purchase.refunded_at && !["refunded","refund_pending","failed","pending"].includes(purchase.payment_status || "");
                     const productId = isResource ? purchase.resource_id : bookId;
                     const productKind = isResource ? "resource" : "book";
                     const productHref = productId ? `/${isResource ? "outils" : "livres"}/${productId}#documents-numeriques` : "";
                     const onlineDocument = productId ? onlineViewDocuments.get(`${productKind}:${productId}`) : undefined;
                     const onlineActionKey = onlineDocument && productId ? `${productKind}:${productId}:${onlineDocument.id}` : "";
                     return <div key={`purchase-${purchase.id}`} className="account-purchase-row">
-                      {productHref ? <Link className="account-purchase-title account-product-link" href={productHref}>{isResource ? purchase.resource_title || "Ressource" : purchase.book_title || "Livre"}</Link> : <strong className="account-purchase-title">{isResource ? purchase.resource_title || "Ressource" : purchase.book_title || "Livre"}</strong>}
-                      <span className="account-purchase-date">Acheté le {new Date(purchase.paid_at || purchase.created_at || Date.now()).toLocaleString("fr-FR")}</span>
-                      <span className="account-purchase-status">{Number(purchase.amount_paid || 0) > 0 ? "Payé" : "Gratuit"}</span>
+                      {productHref ? <Link className="account-purchase-title account-product-link" href={productHref}>{isResource ? purchase.resource_title || t("Ressource", "Resource") : purchase.book_title || t("Livre", "Book")}</Link> : <strong className="account-purchase-title">{isResource ? purchase.resource_title || t("Ressource", "Resource") : purchase.book_title || t("Livre", "Book")}</strong>}
+                      <span className="account-purchase-date">{t("Acheté le", "Purchased on")} {new Date(purchase.paid_at || purchase.created_at || Date.now()).toLocaleString(t("fr-FR", "en-GB"))}</span>
+                      <span className="account-purchase-status">{purchase.refunded_at || purchase.payment_status === "refunded" ? t("Remboursé", "Refunded") : purchase.payment_status === "refund_pending" ? t("Remboursement en cours", "Refund pending") : !downloadable ? t("Non confirmé", "Unconfirmed") : Number(purchase.amount_paid || 0) > 0 ? t("Payé", "Paid") : t("Gratuit", "Free")}</span>
                       <strong className="account-purchase-amount">{Number(purchase.amount_paid || 0).toFixed(2)} {purchase.currency || "EUR"}</strong>
                       <div className="account-purchase-actions">
                         {downloadable && onlineDocument && productId ? (
@@ -828,10 +838,10 @@ export default function AccountPage() {
                             disabled={documentActionKey === onlineActionKey}
                             onClick={() => void openOnlineDocument(productKind, productId, onlineDocument)}
                           >
-                            {documentActionKey === onlineActionKey ? "Ouverture..." : "Lire en ligne"}
+                            {documentActionKey === onlineActionKey ? t("Ouverture...", "Opening…") : t("Lire en ligne", "Read online")}
                           </button>
-                        ) : downloadable && productHref ? <Link className="pill-button" href={productHref}>Télécharger à nouveau</Link> : null}
-                        <button className="pill-button" type="button" onClick={() => void downloadInvoice(purchase.id, purchase.invoice_number)}>Facture PDF</button>
+                        ) : downloadable && productHref ? <Link className="pill-button" href={productHref}>{t("Télécharger à nouveau", "Download again")}</Link> : null}
+                        <button className="pill-button" type="button" onClick={() => void downloadInvoice(purchase.id, purchase.invoice_number)}>{t("Facture PDF", "PDF invoice")}</button>
                       </div>
                     </div>;
                   })}
@@ -842,32 +852,31 @@ export default function AccountPage() {
               {activeTab === "donations" ? (
                 <div className="account-card">
                   <div className="account-card-stat">
-                    <span>Dons enregistrés : <strong>{donations.length}</strong></span>
+                    <span>{t("Dons enregistrés :", "Donations")} <strong>{donations.length}</strong></span>
                   </div>
                   <div className="account-donation-table">
                     <div className="account-donation-row account-donation-header" aria-hidden="true">
-                      <span>Date</span>
-                      <span>Motif du don</span>
-                      <span>Montant</span>
-                      <span>Statut du paiement</span>
-                      <span>Facture</span>
+                      <span>{t("Date", "Date")}</span>
+                      <span>{t("Motif du don", "Reason")}</span>
+                      <span>{t("Montant", "Amount")}</span>
+                      <span>{t("Statut du paiement", "Payment status")}</span>
+                      <span>{t("Facture", "Invoice")}</span>
                     </div>
                     {donations.length === 0 ? (
-                      <div className="account-donation-empty">Aucune donation enregistrée.</div>
+                      <div className="account-donation-empty">{t("Aucune donation enregistrée.", "No donations yet.")}</div>
                     ) : donations.map((donation) => (
                       <div key={donation.id} className="account-donation-row">
-                        <span data-label="Date">
-                          {new Date(donation.paid_at || donation.created_at || Date.now()).toLocaleString("fr-FR")}
+                        <span data-label={t("Date", "Date")}>
+                          {new Date(donation.paid_at || donation.created_at || Date.now()).toLocaleString(t("fr-FR", "en-GB"))}
                         </span>
-                        <span className="account-donation-note" data-label="Motif du don">{donation.note || "Soutien libre"}</span>
-                        <strong data-label="Montant">
+                        <span className="account-donation-note" data-label={t("Motif du don", "Reason")}>{donation.note || t("Soutien libre", "Voluntary support")}</span>
+                        <strong data-label={t("Montant", "Amount")}>
                           {Number(donation.amount || 0).toFixed(2)} {donation.currency || "EUR"}
                         </strong>
-                        <span data-label="Statut du paiement">{donationStatusLabel(donation.payment_status)}</span>
-                        <span data-label="Facture">
+                        <span data-label={t("Statut du paiement", "Payment status")}>{donationStatusLabel(donation.payment_status)}</span>
+                        <span data-label={t("Facture", "Invoice")}>
                           <button className="pill-button account-donation-invoice" type="button" onClick={() => void downloadDonationInvoice(donation.id)}>
-                            Facture PDF
-                          </button>
+                            {t("Facture PDF", "PDF invoice")} </button>
                         </span>
                       </div>
                     ))}

@@ -1,8 +1,9 @@
+import { requestLanguage } from "@/lib/request-language";
 import { NextResponse } from "next/server";
 import { books as fallbackBooks } from "@/data/books";
 import { getUserFromRequest } from "@/lib/auth-request";
 import { isUuid } from "@/lib/database-identifiers";
-import { applyDiscount } from "@/lib/promo";
+import { expectedPrice, matchesQuote } from "@/lib/order-price";
 import { paypalAccessToken, paypalBaseUrl } from "@/lib/paypal-server";
 import { hasPurchasedBook, hasPurchasedResource } from "@/lib/purchase-access";
 import { getSupabaseServiceClient } from "@/lib/supabase-server";
@@ -32,10 +33,11 @@ async function resolveBook(bookId: string): Promise<ResolvedBook | null> {
   if (supabase) {
     const query = supabase
       .from("books")
-      .select("id, slug, title_fr, pdf_file, price_eur")
+      .select("id, slug, title_fr, pdf_file, price_eur, visible, deleted_at")
       .limit(1);
-    const { data } = await (isUuid(bookId) ? query.eq("id", bookId) : query.eq("slug", bookId)).maybeSingle();
+    const { data, error } = await (isUuid(bookId) ? query.eq("id", bookId) : query.eq("slug", bookId)).maybeSingle();
 
+    if (error || data?.visible === false || data?.deleted_at) return null;
     if (data) {
       const slug = data.slug || bookId;
       const fallback = fallbackBooks.find((book) => book.id === slug || book.id === bookId);
@@ -71,11 +73,11 @@ async function resolveResource(resourceId: string): Promise<ResolvedResource | n
 
   const resourceQuery = supabase
     .from("resource_items")
-    .select("id, slug, title_fr, visible, price_eur")
+    .select("id, slug, title_fr, visible, price_eur, deleted_at")
     .limit(1);
   const { data: resource } = await (isUuid(resourceId) ? resourceQuery.eq("id", resourceId) : resourceQuery.eq("slug", resourceId)).maybeSingle();
 
-  if (!resource || resource.visible === false) {
+  if (!resource || resource.visible === false || resource.deleted_at) {
     return null;
   }
 
@@ -88,36 +90,6 @@ async function resolveResource(resourceId: string): Promise<ResolvedResource | n
   };
 }
 
-async function expectedPrice(basePrice: number, promoCode: string) {
-  if (!promoCode) return basePrice;
-
-  const supabase = getSupabaseServiceClient();
-  if (!supabase) return basePrice;
-
-  const { data } = await supabase
-    .from("promo_codes")
-    .select("discount_type, discount_value, discount_percent, expires_at, valid_from, valid_until, is_active, active")
-    .eq("code", promoCode)
-    .maybeSingle();
-
-  if (!data || !Boolean(data.is_active ?? data.active)) return basePrice;
-
-  const now = Date.now();
-  const validFrom = data.valid_from ? new Date(data.valid_from).getTime() : null;
-  const validUntil = data.expires_at
-    ? new Date(data.expires_at).getTime()
-    : data.valid_until
-      ? new Date(data.valid_until).getTime()
-      : null;
-
-  if ((validFrom && now < validFrom) || (validUntil && now > validUntil)) return basePrice;
-
-  const discountType = String(data.discount_type || (data.discount_percent != null ? "percentage" : "free_share"));
-  if (discountType === "free_share") return 0;
-
-  return applyDiscount(basePrice, Number(data.discount_value ?? data.discount_percent ?? 0));
-}
-
 function requestOrigin(request: Request) {
   const proto = request.headers.get("x-forwarded-proto") || "https";
   const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
@@ -126,6 +98,9 @@ function requestOrigin(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (process.env.VERCEL_ENV === "preview" && process.env.PAYPAL_ENVIRONMENT === "live") {
+    return NextResponse.json({ok:false, message:"Mode aperçu : les transactions réelles sont désactivées."}, {status:423});
+  }
   const user = await getUserFromRequest(request);
   if (!user) {
     return NextResponse.json({ ok: false, message: "Connectez-vous avant de procéder au paiement." }, { status: 401 });
@@ -140,6 +115,7 @@ export async function POST(request: Request) {
     | {
         kind?: "book" | "resource";
         itemId?: string;
+        expectedCents?: number;
         promoCode?: string;
       }
     | null;
@@ -197,8 +173,8 @@ export async function POST(request: Request) {
   }
 
   const amount = await expectedPrice(purchase.priceEur, promoCode);
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return NextResponse.json({ ok: false, message: "Montant invalide." }, { status: 400 });
+  if (amount === null || !matchesQuote(amount, payload?.expectedCents)) {
+    return NextResponse.json({ ok: false, message: "Le prix ou le code promo a changé. Actualisez la fiche avant de continuer." }, { status: 409 });
   }
 
   const origin = requestOrigin(request);
@@ -224,6 +200,7 @@ export async function POST(request: Request) {
         intent: "CAPTURE",
         purchase_units: [
           {
+            reference_id: kind + "-" + user.id,
             custom_id: itemSlug,
             description: purchase.titleFr?.slice(0, 127) || itemSlug,
             amount: {
@@ -238,7 +215,7 @@ export async function POST(request: Request) {
           landing_page: "BILLING",
           shipping_preference: "NO_SHIPPING",
           user_action: "PAY_NOW",
-          locale: "fr-FR",
+          locale: (await requestLanguage()) === "en" ? "en-US" : "fr-FR",
           brand_name: "Visd AR",
         },
       }),

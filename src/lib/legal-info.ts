@@ -41,3 +41,11 @@ export const infoLinks: InfoLink[] = [
     body: "Vos informations servent à gérer votre compte, vos commandes, vos messages et vos demandes de test. Les prestataires techniques et de paiement peuvent traiter les données nécessaires à ces services. Les publicités Adsterra sont actuellement suspendues sur le site : aucun chargement n’est autorisé, même si vous aviez donné votre accord. Un choix publicitaire enregistré auparavant dans votre navigateur n’est plus utilisé. Toute reprise nécessitera un nouveau consentement. Cette suspension ne règle pas les autres services du site.",
   },
 ];
+
+export const englishInfoLinks: InfoLink[] = [
+  { id: "guide-lecture", label: "Reading guide", title: "From textbooks to stories", body: "Read a little at a time. Follow the Chinese characters, use pinyin to check pronunciation, then refer to the French translation.", href: "/blog/lecture-chinois-pinyin-traduction", ctaLabel: "Read the guide in French" },
+  { id: "livraison", label: "Digital delivery", title: "Accessing your ebook", body: "After payment confirmation, sign in to My account to download your ebook using a secure, temporary link." },
+  { id: "remboursement", label: "Refunds and disputes", title: "Help with an order", body: "For questions about a refund or withdrawal, contact visdar@outlook.fr with your order reference. Access to downloads is suspended during a dispute or chargeback." },
+  { id: "usage", label: "Personal use", title: "For personal use only", body: "Our ebooks are for private use. Please do not copy, share, resell or publicly distribute them, even in part." },
+  { id: "confidentialite", label: "Privacy", title: "Your data", body: "We use your information to manage your account, orders, messages and test requests. Our technical and payment providers may process the data needed for these services. Adsterra advertising is paused. Previous advertising choices are no longer used and restarting these ads would require new consent. Other site services are separate." },
+];

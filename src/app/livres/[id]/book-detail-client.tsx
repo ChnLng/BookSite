@@ -1,20 +1,24 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
+import { euros } from "@/lib/euros";
+import { ProductCheckout } from "@/components/product-checkout";
+import { AlbumSample } from "@/components/album-sample";
+
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { LayoutGrid } from "lucide-react";
 import { PartnerAdSlot } from "@/components/partner-ad-slot";
 import { FormattedInlineText, FormattedText } from "@/components/formatted-text";
 import { ProductDocumentsPanel } from "@/components/product-documents-panel";
-import { SecurePaymentNote } from "@/components/shared/secure-payment-note";
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/components/auth-provider";
 import { loadDisplayBooks, type DisplayBook } from "@/lib/books-service";
 import { loadDisplayResources } from "@/lib/resources-service";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
-import { randomPurchaseThankYouMessage } from "@/lib/purchase-thank-you";
 
 type SectionLayoutItem = {
   source_key: string;
@@ -47,10 +51,6 @@ type ReviewFormState = {
   reviewText: string;
 };
 
-type PaymentSuccessState = {
-  accountUrl: string;
-  readUrl: string;
-};
 
 type AccessState = {
   hasAccess: boolean;
@@ -82,7 +82,7 @@ const defaultReviewForm: ReviewFormState = {
   reviewText: "",
 };
 
-function formatReviewDate(value: string | null) {
+function formatReviewDate(value: string | null, locale: string) {
   if (!value) {
     return "";
   }
@@ -93,7 +93,7 @@ function formatReviewDate(value: string | null) {
     return "";
   }
 
-  return date.toLocaleDateString("fr-FR", {
+  return date.toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -133,8 +133,8 @@ function renderFixedStars(activeCount: number, className: string) {
 }
 
 export default function BookDetailPage({ initialBook = null }: { initialBook?: DisplayBook | null }) {
+  const t = useT();
   const params = useParams<{ id: string }>();
-  const searchParams = useSearchParams();
   const { user, session, profile } = useAuth();
   const [book, setBook] = useState<DisplayBook | null>(initialBook);
   const [relatedBooks, setRelatedBooks] = useState<RelatedProduct[]>([]);
@@ -161,26 +161,10 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
   const [appliedPromo, setAppliedPromo] = useState<AppliedPromoState | null>(null);
   const [shareUnlockPending, setShareUnlockPending] = useState(false);
   const [shareUnlockBusy, setShareUnlockBusy] = useState(false);
-  const [optimisticSharedUnlock, setOptimisticSharedUnlock] = useState(false);
-  const [showPayment, setShowPayment] = useState(false);
-  const [paymentBusy, setPaymentBusy] = useState(false);
   const [paymentError, setPaymentError] = useState("");
-  const [paymentSuccess, setPaymentSuccess] = useState<PaymentSuccessState | null>(null);
-  const [purchaseThankYouMessage] = useState(() => randomPurchaseThankYouMessage());
-  const [autoOpenedPayment, setAutoOpenedPayment] = useState(false);
   const [layoutItems, setLayoutItems] = useState<SectionLayoutItem[]>([]);
 
   const bookId = Array.isArray(params?.id) ? params.id[0] : params?.id || "";
-  const openBuyImmediately = searchParams.get("buy") === "1";
-  const purchaseSucceeded = searchParams.get("success") === "1";
-  const purchaseCanceled = searchParams.get("cancel") === "1";
-  const paypalOrderId = searchParams.get("token") || "";
-  const stripeSessionId = searchParams.get("stripe_session_id") || "";
-  const paymentProvider = searchParams.get("provider") || "";
-  const returnPromoCode = searchParams.get("promo") || "";
-  const processedOrderRef = useRef<string | null>(null);
-  const processedStripeSessionRef = useRef<string | null>(null);
-
   const defaultAuthorName = useMemo(
     () => buildDefaultAuthorName(user?.email, profile?.displayName),
     [profile?.displayName, user?.email],
@@ -189,16 +173,16 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
   const basePrice = book?.priceEur ?? 0;
   const finalPrice = appliedPromo?.discountedPrice ?? book?.priceEur ?? 0;
   const hasAppliedPromo = Boolean(appliedPromo);
-  const promoUnlocksFreeAccess = hasAppliedPromo && finalPrice <= 0;
+  const promoUnlocksFreeAccess = finalPrice <= 0;
   const promoError = promoMessageKind === "error" ? promoMessage : "";
   const promoSuccess = promoMessageKind === "success" ? promoMessage : "";
   const zeroPriceUnlockMessage =
-    "Ce contenu est gratuit ! Partagez notre site à l’aide des boutons situés en haut de la page pour déverrouiller le lien de téléchargement.";
-  const effectiveHasAccess = accessState.hasAccess || optimisticSharedUnlock;
+    t("Ce contenu est gratuit ! Partagez notre site à l’aide des boutons situés en haut de la page pour déverrouiller le lien de téléchargement.", "This is free. Use the share buttons at the top to unlock the download.");
+  const effectiveHasAccess = accessState.hasAccess;
   const layoutByKey = useMemo(() => new Map(layoutItems.map((item) => [item.source_key, item])), [layoutItems]);
   const commerceSettings = layoutByKey.get("commerce")?.settings;
-  const onsitePurchaseLabel = commerceSettings?.onsite_purchase_label?.trim() || "Acheter le livre numérique";
-  const externalPurchaseLabel = commerceSettings?.external_purchase_label?.trim() || book?.externalPurchaseLabel || "Amazon broché";
+  const onsitePurchaseLabel = commerceSettings?.onsite_purchase_label?.trim() || t("Acheter le livre numérique", "Buy ebook");
+  const externalPurchaseLabel = commerceSettings?.external_purchase_label?.trim() || book?.externalPurchaseLabel || t("Amazon broché", "Amazon paperback");
   const moduleStyle = (key: string, fallbackOrder: number) => {
     const item = layoutByKey.get(key);
     return { order: item?.sort_order ?? fallbackOrder, display: item && !item.show_on_user_page ? "none" : undefined };
@@ -222,7 +206,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
 
   const authorizedFetch = useCallback(async (input: RequestInfo | URL, init?: RequestInit) => {
     if (!session?.access_token) {
-      throw new Error("Connexion requise.");
+      throw new Error(t("Connexion requise.", "Please sign in."));
     }
 
     const headers = new Headers(init?.headers);
@@ -325,7 +309,6 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
       }
 
       setBook(resolvedBook);
-      setOptimisticSharedUnlock(false);
       setShareUnlockPending(false);
 
       if (!resolvedBook) {
@@ -419,9 +402,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
         requiresLogin: Boolean(result?.requiresLogin),
         isAdmin: Boolean(result?.isAdmin),
       });
-      if (result?.hasAccess) {
-        setOptimisticSharedUnlock(false);
-      }
+
     } catch {
       setAccessState({
         hasAccess: false,
@@ -437,204 +418,6 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
   }, [refreshAccess]);
 
   useEffect(() => {
-    if (!purchaseCanceled) {
-      return;
-    }
-
-    setShowPayment(paymentProvider !== "stripe");
-    setPaymentSuccess(null);
-    setPaymentError("Paiement annulé. Vous pouvez reprendre quand vous le souhaitez.");
-  }, [paymentProvider, purchaseCanceled]);
-
-  useEffect(() => {
-    if (!purchaseSucceeded || !paypalOrderId || !book) {
-      return;
-    }
-
-    if (processedOrderRef.current === paypalOrderId) {
-      return;
-    }
-
-    processedOrderRef.current = paypalOrderId;
-    setShowPayment(true);
-    setPaymentSuccess(null);
-    setPaymentError("");
-
-    const finalizePurchase = async () => {
-      const response = await fetch("/api/paypal/complete", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
-        },
-        body: JSON.stringify({
-          bookId: book.id,
-          orderId: paypalOrderId,
-          promoCode: returnPromoCode,
-        }),
-      });
-
-      const result = (await response.json().catch(() => null)) as
-        | {
-            ok?: boolean;
-            message?: string;
-            accountUrl?: string;
-            readUrl?: string;
-          }
-        | null;
-
-      if (!response.ok || !result?.ok) {
-        throw new Error(result?.message || "Paiement validé, mais enregistrement impossible.");
-      }
-
-      setPaymentSuccess({
-        accountUrl: result.accountUrl || "/account",
-        readUrl: result.readUrl || `/read/${book.id}`,
-      });
-      setPaymentError("");
-    };
-
-    finalizePurchase().catch((error) => {
-      setPaymentError(error instanceof Error ? error.message : "Impossible d'ouvrir PayPal pour le moment.");
-    });
-  }, [book, paypalOrderId, purchaseSucceeded, returnPromoCode, session?.access_token]);
-
-  const startPayPalCheckout = useCallback(
-    async () => {
-      if (!book) {
-        return;
-      }
-
-      setPaymentError("");
-
-      try {
-        const response = await fetch("/api/paypal/purchase/start", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
-          },
-          body: JSON.stringify({
-            kind: "book",
-            itemId: book.id,
-            promoCode: appliedPromo?.code || "",
-          }),
-        });
-
-        const result = (await response.json().catch(() => null)) as
-          | {
-              ok?: boolean;
-              message?: string;
-              approvalUrl?: string;
-            }
-          | null;
-
-        if (!response.ok || !result?.ok || !result.approvalUrl) {
-          throw new Error(result?.message || "Impossible d'ouvrir PayPal pour le moment.");
-        }
-
-        const url = new URL(result.approvalUrl);
-        url.searchParams.delete("fundingSource");
-        url.searchParams.set("locale.x", "fr_FR");
-        url.searchParams.set("country.x", "FR");
-        window.location.href = url.toString();
-      } catch (error) {
-        setPaymentError(error instanceof Error ? error.message : "Impossible d'ouvrir PayPal pour le moment.");
-      }
-    },
-    [appliedPromo?.code, book, session?.access_token],
-  );
-
-  const startStripeCheckout = useCallback(async () => {
-    if (!book || !session?.access_token || paymentBusy) return;
-
-    setPaymentBusy(true);
-    setPaymentError("");
-
-    try {
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({
-          kind: "book",
-          id: book.id,
-          promoCode: appliedPromo?.code || "",
-        }),
-      });
-      const result = (await response.json().catch(() => null)) as
-        | { ok?: boolean; url?: string; message?: string }
-        | null;
-
-      if (!response.ok || !result?.ok || !result.url) {
-        throw new Error(result?.message || "Impossible d'ouvrir le paiement par carte.");
-      }
-
-      window.location.assign(result.url);
-    } catch (error) {
-      setPaymentBusy(false);
-      setPaymentError(
-        error instanceof Error
-          ? error.message
-          : "Impossible d'ouvrir le paiement par carte.",
-      );
-    }
-  }, [appliedPromo?.code, book, paymentBusy, session?.access_token]);
-
-  useEffect(() => {
-    if (!book || !openBuyImmediately || autoOpenedPayment || !session?.access_token) return;
-    setAutoOpenedPayment(true);
-    if (finalPrice > 0) void startStripeCheckout();
-  }, [autoOpenedPayment, book, finalPrice, openBuyImmediately, session?.access_token, startStripeCheckout]);
-
-  useEffect(() => {
-    if (!purchaseSucceeded || !stripeSessionId || !book || !session?.access_token) return;
-    if (processedStripeSessionRef.current === stripeSessionId) return;
-
-    processedStripeSessionRef.current = stripeSessionId;
-    setPaymentBusy(true);
-    setPaymentError("");
-
-    const finalizeStripePurchase = async () => {
-      const response = await fetch("/api/stripe/complete", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({ sessionId: stripeSessionId }),
-      });
-      const result = (await response.json().catch(() => null)) as
-        | {
-            ok?: boolean;
-            message?: string;
-            accountUrl?: string;
-            readUrl?: string;
-          }
-        | null;
-
-      if (!response.ok || !result?.ok) {
-        throw new Error(result?.message || "Paiement reçu, mais accès encore indisponible.");
-      }
-
-      setPaymentSuccess({
-        accountUrl: result.accountUrl || "/account",
-        readUrl: result.readUrl || `/read/${book.id}`,
-      });
-      setShowPayment(true);
-      await refreshAccess();
-    };
-
-    finalizeStripePurchase()
-      .catch((error) => {
-        setPaymentError(error instanceof Error ? error.message : "Confirmation Stripe impossible.");
-      })
-      .finally(() => setPaymentBusy(false));
-  }, [book, purchaseSucceeded, refreshAccess, session?.access_token, stripeSessionId]);
-
-  useEffect(() => {
     if (!shareUnlockPending || finalPrice > 0) {
       return;
     }
@@ -644,14 +427,9 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
         return;
       }
 
-      setOptimisticSharedUnlock(true);
       setShareUnlockPending(false);
       setShareUnlockBusy(true);
       setPaymentError("");
-      setPaymentSuccess({
-        accountUrl: "/account",
-        readUrl: `/read/${book.id}`,
-      });
 
       try {
         const response = await authorizedFetch(`/api/books/${book.id}/claim`, {
@@ -673,15 +451,13 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
           | null;
 
         if (!response.ok || !result?.ok) {
-          setPaymentError(result?.message || "Impossible de déverrouiller ce livre.");
+          setPaymentError(result?.message || t("Impossible de déverrouiller ce livre.", "Couldn’t unlock the book."));
           return;
         }
 
-        setPaymentSuccess({
-          accountUrl: "/account",
-          readUrl: result.readUrl || `/read/${book.id}`,
-        });
         await refreshAccess();
+      } catch {
+        setPaymentError(t("Connexion interrompue. Réessayez le partage.", "Connection interrupted. Please try sharing again."));
       } finally {
         setShareUnlockBusy(false);
       }
@@ -692,7 +468,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
     return () => {
       window.removeEventListener("visdar:site-shared", handleShared);
     };
-  }, [authorizedFetch, book, finalPrice, refreshAccess, session?.access_token, shareUnlockBusy, shareUnlockPending]);
+  }, [appliedPromo?.code, authorizedFetch, book, finalPrice, refreshAccess, session?.access_token, shareUnlockBusy, shareUnlockPending]);
 
   const refreshReviews = useCallback(async () => {
     if (!bookId) {
@@ -734,7 +510,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
         | null;
 
       if (!response.ok || !result?.ok) {
-        setReviewMessage(result?.message || "Impossible d'enregistrer votre avis.");
+        setReviewMessage(result?.message || t("Impossible d'enregistrer votre avis.", "Couldn’t save your review."));
         return;
       }
 
@@ -743,7 +519,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
         rating: 5,
         reviewText: "",
       }));
-      setReviewMessage("Merci ! Votre avis est bien en ligne.");
+      setReviewMessage(t("Merci ! Votre avis est bien en ligne.", "Thank you! Your review is now online."));
       await refreshReviews();
     } finally {
       setReviewSubmitting(false);
@@ -759,7 +535,6 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
     setPromoMessage("");
     setPromoMessageKind("idle");
     setShareUnlockPending(false);
-    setOptimisticSharedUnlock(false);
     setPaymentError("");
 
     try {
@@ -785,7 +560,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
       if (!response.ok || !result?.ok || !result.promo) {
         setAppliedPromo(null);
         setPromoMessageKind("error");
-        setPromoMessage(result?.message || "Code promo invalide, veuillez vérifier et réessayer.");
+        setPromoMessage(t(result?.message || "Code promo invalide, veuillez vérifier et réessayer.", "Invalid promo code. Please check and try again."));
         return;
       }
 
@@ -794,8 +569,8 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
       setPromoMessageKind("success");
       setPromoMessage(
         result.promo.isFreeShare
-          ? `Code ${result.promo.code} appliqué. Le partage peut maintenant déverrouiller ce livre gratuitement.`
-          : `Code ${result.promo.code} applique. Nouveau prix: ${result.promo.discountedPrice.toFixed(2)} EUR.`,
+          ? t(`Code ${result.promo.code} appliqué. Le partage peut maintenant déverrouiller ce livre gratuitement.`, `Code ${result.promo.code} applied. Share to unlock for free.`)
+          : t(`Code ${result.promo.code} appliqué. Nouveau prix ${euros(result.promo.discountedPrice)}.`, `Code ${result.promo.code} applied. New price ${euros(result.promo.discountedPrice, "en")}.`),
       );
     } finally {
       setPromoBusy(false);
@@ -804,7 +579,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
 
   const handleBookDownload = async () => {
     if (!book || !session?.access_token) {
-      setPaymentError("Connectez-vous pour télécharger le contenu.");
+      setPaymentError(t("Connectez-vous pour télécharger le contenu.", "Sign in to download."));
       return;
     }
 
@@ -812,7 +587,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
 
     if (!response.ok) {
       const payload = (await response.json().catch(() => null)) as { message?: string } | null;
-      setPaymentError(payload?.message || "Impossible de télécharger le contenu.");
+      setPaymentError(payload?.message || t("Impossible de télécharger le contenu.", "Couldn’t download the file."));
       return;
     }
 
@@ -825,30 +600,8 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
     URL.revokeObjectURL(objectUrl);
   };
 
-  const handleBookCheckout = async () => {
-    if (!book) {
-      return;
-    }
-
-    setPaymentError("");
-
-    if (!user || !session?.access_token) {
-      setPaymentError("Connectez-vous d'abord pour obtenir ce livre.");
-      return;
-    }
-
-    if (finalPrice <= 0) {
-      setShareUnlockPending(true);
-      setPaymentSuccess(null);
-      setPaymentError(zeroPriceUnlockMessage);
-      return;
-    }
-
-    void startStripeCheckout();
-  };
-
   return (
-    <main className="page-shell">
+    <main className="page-shell product-page">
       <TopNav
         className="topbar-luxury"
         subtitle="Présentation du livre"
@@ -857,6 +610,8 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
         showLogout
       />
 
+      <nav className="shop-crumb" aria-label={t("Fil d’Ariane", "Breadcrumbs")}><Link href="/catalogue">{t("Catalogue", "Catalogue")}</Link><span>/</span><Link href="/catalogue?q=album">{t("Albums illustrés", "Picture books")}</Link></nav>
+
       <section className="book-detail-layout">
         <aside className="book-detail-sidebar">
           <div className="panel glass">
@@ -864,11 +619,11 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
               <span className="section-heading-icon" aria-hidden="true">
                 <LayoutGrid size={17} />
               </span>
-              <span className="section-heading-text">Produits associés</span>
+              <span className="section-heading-text">{t("Produits associés", "You might also like")}</span>
             </div>
             <div className="book-detail-related-list">
               {relatedLoading ? (
-                <p className="muted">Chargement des suggestions...</p>
+                <p className="muted">{t("Chargement des suggestions...", "Loading suggestions…")}</p>
               ) : relatedBooks.length > 0 ? (
                 relatedBooks.map((relatedBook) => (
                   <Link className="book-detail-related-card" href={relatedBook.href} key={relatedBook.id}>
@@ -889,7 +644,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                   </Link>
                 ))
               ) : (
-                <p className="muted">Aucun produit associé pour le moment.</p>
+                <p className="muted">{t("Aucun produit associé pour le moment.", "No related products yet.")}</p>
               )}
             </div>
           </div>
@@ -899,11 +654,11 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
 
         <section className="panel glass book-detail-main">
           {loading ? (
-            <p className="muted">Chargement du livre...</p>
+            <p className="muted">{t("Chargement du livre...", "Loading book…")}</p>
           ) : !book ? (
             <div className="book-detail-empty">
-              <h1 className="section-title">Livre introuvable</h1>
-              <p className="muted">Ce produit n&apos;est pas disponible ou n&apos;est plus visible.</p>
+              <h1 className="section-title">{t("Livre introuvable", "Book not found")}</h1>
+              <p className="muted">{t("Ce produit n'est pas disponible ou n'est plus visible.", "This product is no longer available.")}</p>
             </div>
           ) : (
             <div className="book-detail-hero">
@@ -920,25 +675,24 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                   </div>
                 </div>
 
+                <AlbumSample slug={book.id} />
                 <div className="book-review-card" style={moduleStyle("reviews", 20)}>
                   <div className="book-review-summary">
                     <div>
-                      <strong>Avis des lecteurs</strong>
+                      <strong>{t("Avis des lecteurs", "Reader reviews")}</strong>
                       {reviewSummary.totalReviews > 0 ? (
                         <p className="tiny" style={{ marginTop: 6, marginBottom: 0 }}>
-                          {reviewSummary.averageRating.toFixed(1)} / 5 · {reviewSummary.totalReviews} avis
-                        </p>
+                          {reviewSummary.averageRating.toFixed(1)} / 5 · {reviewSummary.totalReviews}  {t("avis", "reviews")} </p>
                       ) : null}
                     </div>
-                    <div className="book-review-average-stars" aria-label={`Note moyenne ${reviewSummary.averageRating.toFixed(1)} sur 5`}>
+                    <div className="book-review-average-stars" aria-label={t(`Note moyenne ${reviewSummary.averageRating.toFixed(1)} sur 5`, `Average rating ${reviewSummary.averageRating.toFixed(1)} out of 5`)}>
                       {renderFixedStars(roundedAverageRating, "book-review-average-star")}
                     </div>
                   </div>
 
-                  <div className="input-group compact-form">
+                  <details className="review-write"><summary>{t("Donner mon avis", "Write a review")}</summary><div className="input-group compact-form">
                     <label className="tiny" htmlFor="book-review-author">
-                      Votre pseudo ou prenom
-                    </label>
+                      {t("Votre pseudo ou prénom", "Nickname or first name")} </label>
                     <input
                       id="book-review-author"
                       className="input compact-input"
@@ -949,13 +703,12 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                           authorName: event.target.value,
                         }))
                       }
-                      placeholder="Votre prenom ou pseudo"
+                      placeholder={t("Votre prénom ou pseudo", "First name or nickname")}
                     />
 
                     <div>
                       <div className="tiny" style={{ marginBottom: 8 }}>
-                        Votre note
-                      </div>
+                        {t("Votre note", "Your rating")} </div>
                       <div className="book-review-star-picker">
                         {Array.from({ length: 5 }, (_, index) => {
                           const value = index + 1;
@@ -972,7 +725,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                                   rating: value,
                                 }))
                               }
-                              aria-label={`Noter ${value} sur 5`}
+                              aria-label={t(`Noter ${value} sur 5`, `Rate ${value} out of 5`)}
                             >
                               {renderStarButton(active)}
                             </button>
@@ -982,8 +735,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                     </div>
 
                     <label className="tiny" htmlFor="book-review-text">
-                      Votre ressenti après lecture
-                    </label>
+                      {t("Votre ressenti après lecture", "Your thoughts on this book")} </label>
                     <textarea
                       id="book-review-text"
                       className="textarea compact-textarea"
@@ -994,18 +746,19 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                           reviewText: event.target.value,
                         }))
                       }
-                      placeholder="Partagez votre lecture en quelques lignes..."
+                      placeholder={t("Partagez votre lecture en quelques lignes...", "Tell us about your reading experience…")}
                     />
 
                     <button className="cta-button" type="button" disabled={reviewSubmitting} onClick={() => void handleReviewSubmit()}>
-                      {reviewSubmitting ? "Publication..." : "Publier votre avis"}
+                      {reviewSubmitting ? t("Publication...", "Publishing…") : t("Publier votre avis", "Publish review")}
                     </button>
                     {reviewMessage ? <p className="tiny">{reviewMessage}</p> : null}
                   </div>
 
+                  </details>
                   <div className="book-review-list">
                     {reviewsLoading ? (
-                      <p className="muted">Chargement des avis...</p>
+                      <p className="muted">{t("Chargement des avis...", "Loading reviews…")}</p>
                     ) : reviews.length > 0 ? (
                       reviews.map((review) => (
                         <article className="book-review-item" key={review.id}>
@@ -1018,38 +771,30 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                           <p className="muted" style={{ marginBottom: 10 }}>
                             {review.reviewText}
                           </p>
-                          <span className="tiny">{formatReviewDate(review.createdAt)}</span>
+                          <span className="tiny">{formatReviewDate(review.createdAt, t("fr-FR","en-GB"))}</span>
                         </article>
                       ))
                     ) : (
-                      <p className="muted">Aucun retour pour l&apos;instant. Votre lecture peut faire naître la première étoile.</p>
+                      <p className="muted">{t("Aucun retour pour l'instant. Votre lecture peut faire naître la première étoile.", "Be the first to review this book.")}</p>
                     )}
                   </div>
                 </div>
               </div>
 
               <div className="book-detail-copy">
-                <div className="badge" style={moduleStyle("collection", 10)}>Collection : Album illustré apaisant en chinois facile</div>
+                <div className="badge" style={moduleStyle("collection", 10)}>{t("Album illustré · Chinois facile", "Picture book · Chinese & French")}</div>
                 <div className="book-title-row" style={{ marginTop: 18, ...moduleStyle("title", 20) }}>
                   <h1 className="section-title book-main-title"><FormattedInlineText text={book.titleRichFr || book.titleFr} /></h1>
-                  {book.amazonPaperbackUrl ? (
-                    <span className="purchase-link-tooltip-wrap book-external-purchase">
-                      <a
-                        href={book.amazonPaperbackUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pill-button"
-                      >
-                        {externalPurchaseLabel}
-                      </a>
-                      <span className="purchase-link-tooltip" role="tooltip">
-                        Acheter sur {externalPurchaseLabel.replace(/\s+broché$/i, "")}
-                      </span>
-                    </span>
-                  ) : null}
                 </div>
                 <p className="book-chinese-subtitle" lang="zh-Hans" style={moduleStyle("title", 20)}><FormattedInlineText text={book.titleRichZh || book.titleZh} /></p>
 
+                <div className="product-offer" style={moduleStyle("commerce", 30)}>
+                  {!effectiveHasAccess && <div className="offer-amount"><strong>{euros(finalPrice, t("fr", "en"))}</strong>{hasAppliedPromo && <del>{euros(basePrice, t("fr", "en"))}</del>}<span>{t("Édition numérique", "Digital edition")}</span></div>}
+                  <ProductCheckout kind="book" slug={book.id} title={book.titleFr} price={finalPrice} label={onsitePurchaseLabel}
+                    promo={appliedPromo?.code} owned={effectiveHasAccess} checking={accessLoading} refresh={refreshAccess}
+                    onFree={() => {setShareUnlockPending(true); document.querySelector<HTMLDetailsElement>(".shop-share")?.setAttribute("open",""); document.querySelector<HTMLElement>(".shop-share summary")?.focus(); setPaymentError("");}} />
+                  {!effectiveHasAccess && finalPrice > 0 && <p>{t("Carte bancaire ou PayPal · Accès depuis Ma page après paiement", "Card or PayPal · Access via My account after payment")}</p>}
+                </div>
                 {!effectiveHasAccess ? <div className="promo-panel book-detail-cta-panel" style={moduleStyle("commerce", 30)}>
                   <div className="book-detail-cta-stack">
                     <div className="book-commerce-toolbar">
@@ -1060,14 +805,14 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                               type="text"
                               className="input book-promo-input"
                               value={promoCode}
-                              onChange={(event) => setPromoCode(event.target.value.trim().toUpperCase().slice(0, 8))}
-                              placeholder="Code promo"
+                              onChange={(event) => {setAppliedPromo(null); setPromoMessage(""); setShareUnlockPending(false); setPromoCode(event.target.value.trim().toUpperCase().slice(0, 8));}}
+                              aria-label={t("Code promo", "Promo code")} placeholder={t("Code promo", "Promo code")}
                               maxLength={8}
                               autoComplete="off"
                               spellCheck={false}
                               name="promo-code-input"
                             />
-                            <span className="detail-promo-tooltip" role="tooltip">Code promotionnel facultatif.</span>
+                            <span className="detail-promo-tooltip" role="tooltip">{t("Code promotionnel facultatif.", "Optional promo code.")}</span>
                           </div>
                           <button
                             type="button"
@@ -1075,68 +820,31 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                             disabled={promoBusy}
                             onClick={() => void handleApplyPromo()}
                           >
-                            {promoBusy ? "..." : "Appliquer"}
+                            {promoBusy ? "..." : t("Appliquer", "Apply")}
                           </button>
                         </div>
                       ) : null}
 
-                      <div className="book-buy-row">
-                      {effectiveHasAccess ? (
-                        <a className="cta-button book-buy-button" href="#documents-numeriques">
-                          Ouvrir vos documents
-                        </a>
-                      ) : (
-                        <>
-                          <button
-                            className="cta-button book-buy-button"
-                            type="button"
-                            disabled={paymentBusy || accessLoading}
-                            onClick={() => void handleBookCheckout()}
-                          >
-                            {accessLoading
-                              ? "Vérification..."
-                              : paymentBusy
-                              ? "Ouverture du paiement..."
-                              : promoUnlocksFreeAccess
-                                ? "Partager pour déverrouiller"
-                                : onsitePurchaseLabel}
-                          </button>
-                          {!promoUnlocksFreeAccess ? (
-                            <button
-                              className="payment-fallback-link"
-                              type="button"
-                              disabled={paymentBusy || accessLoading}
-                              onClick={() => void startPayPalCheckout()}
-                            >
-                              PayPal
-                            </button>
-                          ) : null}
-                        </>
-                      )}
-
-                      </div>
                     </div>
-
                     {!effectiveHasAccess && promoError ? <p className="text-sm text-red-500">{promoError}</p> : null}
                   </div>
 
                   {promoSuccess ? <p className="tiny promo-message success">{promoSuccess}</p> : null}
                     {promoUnlocksFreeAccess && !effectiveHasAccess ? (
                     <div className="share-unlock-box">
-                      <strong>Partagez pour déverrouiller</strong>
+                      <strong>{t("Partagez pour déverrouiller", "Share to unlock")}</strong>
                       <p className="tiny">{zeroPriceUnlockMessage}</p>
                       {shareUnlockPending ? (
                         <p className="tiny">
-                          Cliquez maintenant sur l&apos;un des boutons de partage en haut de la page. Le livre se déverrouillera aussitôt.
-                        </p>
+                          {t("Cliquez maintenant sur l'un des boutons de partage en haut de la page. Le livre se déverrouillera aussitôt.", "Use a share button at the top of the page to unlock the book.")} </p>
                       ) : null}
                     </div>
                   ) : null}
-                  {accessLoading ? <p className="tiny">Vérification de vos droits...</p> : null}
+                  {accessLoading ? <p className="tiny">{t("Vérification de vos droits...", "Checking access…")}</p> : null}
                   {paymentError ? <p className="tiny promo-message error">{paymentError}</p> : null}
                 </div> : (
                   <div className="product-owned-section" style={moduleStyle("commerce", 30)}>
-                    <p className="product-owned-notice">Vous possédez déjà ce produit.</p>
+                    <p className="product-owned-notice">{t("Vous possédez déjà ce produit.", "You already own this product.")}</p>
                     <ProductDocumentsPanel
                       productKind="book"
                       productId={book.id}
@@ -1146,17 +854,15 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                   </div>
                 )}
 
+                {(book.amazonPaperbackUrl || book.amazonEbookUrl) && <div className="other-editions" style={moduleStyle("commerce", 30)}>
+                  <span>{t("Autres éditions", "Other editions")}</span>
+                  {book.amazonEbookUrl && <a href={book.amazonEbookUrl} target="_blank" rel="noopener noreferrer">Kindle ↗</a>}
+                  {book.amazonPaperbackUrl && <a href={book.amazonPaperbackUrl} target="_blank" rel="noopener noreferrer">{externalPurchaseLabel === "Amazon broché" ? t(externalPurchaseLabel, "Amazon paperback") : externalPurchaseLabel} ↗</a>}
+                </div>}
                 <div className="book-detail-facts" style={moduleStyle("commerce", 30)}>
-                  <div className="split-line">
-                    <span>Prix</span>
-                    <div className="promo-price-stack">
-                      {hasAppliedPromo ? <span className="promo-original-price">{basePrice.toFixed(2)} EUR</span> : null}
-                      <strong>{(hasAppliedPromo ? finalPrice : basePrice).toFixed(2)} EUR</strong>
-                    </div>
-                  </div>
                   {book.publishDate ? (
                     <div className="split-line">
-                      <span>Date de parution</span>
+                      <span>{t("Date de parution", "Publication date")}</span>
                       <strong>{book.publishDate}</strong>
                     </div>
                   ) : null}
@@ -1173,7 +879,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
 
                 {book.teachingPointFr ? (
                   <div className="book-detail-note" style={moduleStyle("teaching_point", 50)}>
-                    <strong>Point fort</strong>
+                    <strong>{t("Point fort", "Highlight")}</strong>
                     <p className="muted">{book.teachingPointFr}</p>
                   </div>
                 ) : null}
@@ -1183,66 +889,6 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
         </section>
       </section>
 
-      {showPayment && book ? (
-        <div className="overlay-backdrop" role="presentation" onClick={() => setShowPayment(false)}>
-          <div
-            className="overlay-card glass book-payment-card"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Confirmation du paiement pour ${book.titleFr}`}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button className="overlay-close" type="button" onClick={() => setShowPayment(false)}>
-              Fermer
-            </button>
-            <div className="badge">{paymentSuccess ? "Paiement confirmé" : "PayPal"}</div>
-            <h2 style={{ marginTop: 14, marginBottom: 10 }}>{book.titleFr}</h2>
-            <p className="tiny" style={{ marginBottom: 16 }}>
-              {book.titleZh}
-            </p>
-            <div className="split-line" style={{ paddingTop: 0 }}>
-              <span>Montant</span>
-              <div className="promo-price-stack">
-                {appliedPromo ? <span className="promo-original-price">{book.priceEur.toFixed(2)} EUR</span> : null}
-                <strong>{finalPrice.toFixed(2)} EUR</strong>
-              </div>
-            </div>
-
-            {paymentSuccess ? (
-              <div className="book-payment-success">
-                <p className="muted">{purchaseThankYouMessage}</p>
-                <div className="actions-row">
-                  <a className="cta-button" href="#documents-numeriques" onClick={() => setShowPayment(false)}>
-                    Ouvrir vos documents
-                  </a>
-                  <Link className="pill-button" href={paymentSuccess.accountUrl}>
-                    Ouvrir Ma page
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <>
-                <p className="muted" style={{ marginTop: 16 }}>
-                  Réglez ici avec PayPal. Une fois la transaction validée, l&apos;accès PDF sera ajouté automatiquement.
-                </p>
-                <div className="book-payment-shell">
-                  <div className="actions-row">
-                    <button className="cta-button" type="button" disabled={paymentBusy || accessLoading} onClick={() => void startPayPalCheckout()}>
-                      Payer avec PayPal
-                    </button>
-                  </div>
-                </div>
-                <SecurePaymentNote />
-                {paymentError ? (
-                  <p className="tiny" style={{ marginTop: 12 }}>
-                    {paymentError}
-                  </p>
-                ) : null}
-              </>
-            )}
-          </div>
-        </div>
-      ) : null}
     </main>
   );
 }

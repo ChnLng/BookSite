@@ -26,12 +26,17 @@ export async function recordStripePurchase(
   }
 
   const metadata = session.metadata || {};
+  if (!metadata.userId || session.currency !== "eur" || !(session.amount_total && session.amount_total > 0)
+    || (metadata.expectedCents && Number(metadata.expectedCents) !== session.amount_total)
+    || (session.client_reference_id && session.client_reference_id !== metadata.userId)) {
+    throw new Error("Commande Stripe incohérente.");
+  }
   const kind = metadata.downloadKind;
   const userId = metadata.userId || null;
   const userEmail =
-    session.customer_details?.email ||
-    session.customer_email ||
     metadata.userEmail ||
+    session.customer_email ||
+    session.customer_details?.email ||
     null;
   const paidAt = session.created
     ? new Date(session.created * 1000).toISOString()
@@ -58,7 +63,7 @@ export async function recordStripePurchase(
     };
     const { error } = await supabase
       .from("downloads")
-      .upsert(row, { onConflict: "stripe_session_id" });
+      .upsert(row, { onConflict: "stripe_session_id", ignoreDuplicates: true });
 
     if (error) throw new Error(error.message);
 
@@ -80,7 +85,7 @@ export async function recordStripePurchase(
     };
     const { error } = await supabase
       .from("downloads")
-      .upsert(row, { onConflict: "stripe_session_id" });
+      .upsert(row, { onConflict: "stripe_session_id", ignoreDuplicates: true });
 
     if (error) throw new Error(error.message);
 

@@ -4,6 +4,9 @@ import { paypalAccessToken, paypalBaseUrl } from "@/lib/paypal-server";
 import { getSupabaseServiceClient } from "@/lib/supabase-server";
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  if (process.env.VERCEL_ENV === "preview") {
+    return NextResponse.json({ok:false, message:"Mode aperçu : les transactions réelles sont désactivées."}, {status:423});
+  }
   const user = await getUserFromRequest(request); const token = request.headers.get("Authorization")?.replace("Bearer ", "") || undefined;
   if (!user || !(await isAdminUser(user, token))) return NextResponse.json({ ok: false, message: "Acces admin requis." }, { status: 403 });
   const supabase = getSupabaseServiceClient(); if (!supabase) return NextResponse.json({ ok: false }, { status: 503 });

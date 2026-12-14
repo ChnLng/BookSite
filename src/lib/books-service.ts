@@ -78,7 +78,7 @@ export function mapBookRow(row: BookRow, fallback?: Book): DisplayBook {
   const ext = bookAssetExtensions[slug] || "jpg";
   const normalizedRelatedBookIds = normalizeRelatedBookIds(row.related_book_ids);
   const titleRichFr = row.title_fr;
-  const titleRichZh = row.title_zh;
+  const titleRichZh = row.title_zh || fallback?.titleZh || "";
   const synopsisRichFr = row.synopsis_fr || fallback?.synopsisFr || "";
   const synopsisRichZh = row.synopsis_zh || fallback?.synopsisZh || "";
 

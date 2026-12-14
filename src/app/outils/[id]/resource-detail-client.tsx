@@ -1,9 +1,14 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
+import { euros } from "@/lib/euros";
+import { ProductCheckout } from "@/components/product-checkout";
+
 import Image from "next/image";
 import Link from "next/link";
-import { useParams, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, LayoutGrid } from "lucide-react";
 import { PartnerAdSlot } from "@/components/partner-ad-slot";
 import { AndroidDemoVideo } from "@/components/android-demo-video";
@@ -11,12 +16,9 @@ import { PlayTestingNotice, PlayTestingPrice } from "@/components/play-testing-p
 import { getPlayTestingApp, getPriceSyncedPlayApp, getPublicPlayStoreApp, getPublicPlayStoreUrl } from "@/lib/play-testing";
 import { FormattedInlineText, FormattedText } from "@/components/formatted-text";
 import { ProductDocumentsPanel } from "@/components/product-documents-panel";
-import { SecurePaymentNote } from "@/components/shared/secure-payment-note";
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/components/auth-provider";
-import { AuthModal } from "@/components/auth-modal";
 import { loadDisplayResources, type DisplayResource } from "@/lib/resources-service";
-import { randomPurchaseThankYouMessage } from "@/lib/purchase-thank-you";
 import { getExternalLinkLabel } from "@/lib/external-link-label";
 import { getPreviewAndroidApp } from "@/lib/public-android-resources";
 
@@ -54,10 +56,6 @@ type AppliedPromoState = {
   isFreeShare: boolean;
 };
 
-type PaymentSuccessState = {
-  accountUrl: string;
-  resourceUrl: string;
-};
 
 const defaultReviewForm: ReviewFormState = {
   authorName: "",
@@ -65,7 +63,7 @@ const defaultReviewForm: ReviewFormState = {
   reviewText: "",
 };
 
-function formatReviewDate(value: string | null) {
+function formatReviewDate(value: string | null, locale: string) {
   if (!value) {
     return "";
   }
@@ -76,7 +74,7 @@ function formatReviewDate(value: string | null) {
     return "";
   }
 
-  return date.toLocaleDateString("fr-FR", {
+  return date.toLocaleDateString(locale, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -119,8 +117,8 @@ export default function ResourceDetailPage({
   initialResource = null,
   syncedPlayPrice = null,
 }: { initialResource?: DisplayResource | null; syncedPlayPrice?: number | null }) {
+  const t = useT();
   const params = useParams<{ id: string }>();
-  const searchParams = useSearchParams();
   const { user, session } = useAuth();
   const [resource, setResource] = useState<DisplayResource | null>(initialResource);
   const [relatedResources, setRelatedResources] = useState<DisplayResource[]>([]);
@@ -149,24 +147,8 @@ export default function ResourceDetailPage({
   const [appliedPromo, setAppliedPromo] = useState<AppliedPromoState | null>(null);
   const [shareUnlockPending, setShareUnlockPending] = useState(false);
   const [shareUnlockBusy, setShareUnlockBusy] = useState(false);
-  const [optimisticSharedUnlock, setOptimisticSharedUnlock] = useState(false);
-  const [showPayment, setShowPayment] = useState(false);
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const [paymentError, setPaymentError] = useState("");
-  const [paymentSuccess, setPaymentSuccess] = useState<PaymentSuccessState | null>(null);
-  const [purchaseThankYouMessage] = useState(() => randomPurchaseThankYouMessage());
-  const [autoStartedCheckout, setAutoStartedCheckout] = useState(false);
-
   const resourceId = Array.isArray(params?.id) ? params.id[0] : params?.id || "";
-  const openBuyImmediately = searchParams.get("buy") === "1";
-  const purchaseSucceeded = searchParams.get("success") === "1";
-  const purchaseCanceled = searchParams.get("cancel") === "1";
-  const paypalOrderId = searchParams.get("token") || "";
-  const stripeSessionId = searchParams.get("stripe_session_id") || "";
-  const paymentProvider = searchParams.get("provider") || "";
-  const returnPromoCode = searchParams.get("promo") || "";
-  const processedOrderRef = useRef<string | null>(null);
-  const processedStripeSessionRef = useRef<string | null>(null);
   const testingApp = getPlayTestingApp(resource?.id) || getPlayTestingApp(resource?.slug);
   const publicPlayStoreUrl = getPublicPlayStoreUrl(resource?.id) || getPublicPlayStoreUrl(resource?.slug);
   const publicPlayApp = getPublicPlayStoreApp(resource?.id) || getPublicPlayStoreApp(resource?.slug);
@@ -180,7 +162,7 @@ export default function ResourceDetailPage({
   const basePrice = testingApp?.priceEur ?? resource?.priceEur ?? 0;
   const finalPrice = appliedPromo?.discountedPrice ?? resource?.priceEur ?? 0;
   const hasAppliedPromo = Boolean(appliedPromo);
-  const promoUnlocksFreeAccess = hasAppliedPromo && finalPrice <= 0;
+  const promoUnlocksFreeAccess = finalPrice <= 0;
   const promoError = promoMessageKind === "error" ? promoMessage : "";
   const promoSuccess = promoMessageKind === "success" ? promoMessage : "";
   const roundedAverageRating = Math.round(reviewSummary.averageRating);
@@ -189,12 +171,12 @@ export default function ResourceDetailPage({
     [user?.email, user?.user_metadata?.full_name],
   );
   const zeroPriceUnlockMessage =
-    "Ce contenu est gratuit ! Partagez notre site à l’aide des boutons situés en haut de la page pour déverrouiller le lien de téléchargement.";
-  const effectiveHasAccess = accessState.hasAccess || optimisticSharedUnlock;
+    t("Ce contenu est gratuit ! Partagez notre site à l’aide des boutons situés en haut de la page pour déverrouiller le lien de téléchargement.", "This is free. Use the share buttons at the top to unlock the download.");
+  const effectiveHasAccess = accessState.hasAccess;
 
   const authorizedFetch = useCallback(async (input: RequestInfo | URL, init?: RequestInit) => {
     if (!session?.access_token) {
-      throw new Error("Connexion requise.");
+      throw new Error(t("Connexion requise.", "Please sign in."));
     }
 
     const headers = new Headers(init?.headers);
@@ -278,7 +260,6 @@ export default function ResourceDetailPage({
       }
 
       setResource(resolvedResource || initialResource);
-      setOptimisticSharedUnlock(false);
       setShareUnlockPending(false);
       setRelatedResources(
         allResources.filter((item) => item.id !== resolvedResource?.id).slice(0, 3),
@@ -345,9 +326,7 @@ export default function ResourceDetailPage({
         requiresLogin: Boolean(result?.requiresLogin),
         isAdmin: Boolean(result?.isAdmin),
       });
-      if (result?.hasAccess) {
-        setOptimisticSharedUnlock(false);
-      }
+
     } catch {
       setAccessState({
         hasAccess: false,
@@ -362,221 +341,8 @@ export default function ResourceDetailPage({
     void refreshAccess();
   }, [refreshAccess]);
 
-  useEffect(() => {
-    if (!purchaseCanceled) {
-      return;
-    }
-
-    setShowPayment(paymentProvider !== "stripe");
-    setPaymentSuccess(null);
-    setPaymentError("Paiement annulé. Vous pouvez reprendre quand vous le souhaitez.");
-  }, [paymentProvider, purchaseCanceled]);
-
-  useEffect(() => {
-    if (!purchaseSucceeded || !paypalOrderId || !resource) {
-      return;
-    }
-
-    if (processedOrderRef.current === paypalOrderId) {
-      return;
-    }
-
-    processedOrderRef.current = paypalOrderId;
-    setShowPayment(true);
-    setPaymentSuccess(null);
-    setPaymentError("");
-
-    const finalizePurchase = async () => {
-      const response = await fetch("/api/paypal/complete", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
-        },
-        body: JSON.stringify({
-          resourceId: resource.slug || resource.id,
-          orderId: paypalOrderId,
-          promoCode: returnPromoCode,
-        }),
-      });
-
-      const result = (await response.json().catch(() => null)) as
-        | {
-            ok?: boolean;
-            message?: string;
-            accountUrl?: string;
-            resourceUrl?: string;
-          }
-        | null;
-
-      if (!response.ok || !result?.ok) {
-        throw new Error(result?.message || "Paiement validé, mais enregistrement impossible.");
-      }
-
-      setPaymentSuccess({
-        accountUrl: result.accountUrl || "/account",
-        resourceUrl: result.resourceUrl || `/outils/${resource.slug || resource.id}`,
-      });
-      setActionMessage("Paiement confirmé. Vos téléchargements sont maintenant débloqués.");
-      await refreshAccess();
-    };
-
-    finalizePurchase().catch((error) => {
-      setPaymentError(error instanceof Error ? error.message : "Impossible d'ouvrir PayPal pour le moment.");
-    });
-  }, [paypalOrderId, purchaseSucceeded, refreshAccess, resource, returnPromoCode, session?.access_token]);
-
-  const startPayPalCheckout = useCallback(
-    async () => {
-      if (!resource || getPlayTestingApp(resource.id) || getPlayTestingApp(resource.slug)) {
-        return;
-      }
-
-      if (!user || !session?.access_token) {
-        setActionMessage("Connectez-vous pour passer commande.");
-        setShowAuthModal(true);
-        return;
-      }
-
-      setPaymentError("");
-
-      try {
-        const response = await fetch("/api/paypal/purchase/start", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
-          },
-          body: JSON.stringify({
-            kind: "resource",
-            itemId: resource.slug || resource.id,
-            promoCode: appliedPromo?.code || "",
-          }),
-        });
-
-        const result = (await response.json().catch(() => null)) as
-          | {
-              ok?: boolean;
-              message?: string;
-              approvalUrl?: string;
-            }
-          | null;
-
-        if (!response.ok || !result?.ok || !result.approvalUrl) {
-          throw new Error(result?.message || "Impossible d'ouvrir PayPal pour le moment.");
-        }
-
-        const url = new URL(result.approvalUrl);
-        url.searchParams.delete("fundingSource");
-        url.searchParams.set("locale.x", "fr_FR");
-        url.searchParams.set("country.x", "FR");
-        window.location.href = url.toString();
-      } catch (error) {
-        setPaymentError(error instanceof Error ? error.message : "Impossible d'ouvrir PayPal pour le moment.");
-      }
-    },
-    [appliedPromo?.code, resource, session?.access_token],
-  );
-
-  const startStripeCheckout = useCallback(async () => {
-    if (!resource || getPlayTestingApp(resource.id) || getPlayTestingApp(resource.slug) || !session?.access_token || actionBusy) return;
-
-    setActionBusy(true);
-    setPaymentError("");
-    setActionMessage("");
-
-    try {
-      const response = await fetch("/api/checkout", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({
-          kind: "resource",
-          id: resource.slug || resource.id,
-          promoCode: appliedPromo?.code || "",
-        }),
-      });
-      const result = (await response.json().catch(() => null)) as
-        | { ok?: boolean; url?: string; message?: string }
-        | null;
-
-      if (!response.ok || !result?.ok || !result.url) {
-        throw new Error(result?.message || "Impossible d'ouvrir le paiement par carte.");
-      }
-
-      window.location.assign(result.url);
-    } catch (error) {
-      setActionBusy(false);
-      setPaymentError(
-        error instanceof Error
-          ? error.message
-          : "Impossible d'ouvrir le paiement par carte.",
-      );
-    }
-  }, [actionBusy, appliedPromo?.code, resource, session?.access_token]);
-
-  useEffect(() => {
-    if (!resource || testingApp || publicPlayStoreUrl || previewApp || !openBuyImmediately || autoStartedCheckout) return;
-    if (!session?.access_token) {
-      setAutoStartedCheckout(true);
-      setActionMessage("Connectez-vous pour passer commande.");
-      setShowAuthModal(true);
-      return;
-    }
-    setAutoStartedCheckout(true);
-    if (finalPrice > 0) void startStripeCheckout();
-  }, [autoStartedCheckout, finalPrice, openBuyImmediately, previewApp, publicPlayStoreUrl, resource, session?.access_token, startStripeCheckout, testingApp]);
-
-  useEffect(() => {
-    if (!purchaseSucceeded || !stripeSessionId || !resource || !session?.access_token) return;
-    if (processedStripeSessionRef.current === stripeSessionId) return;
-
-    processedStripeSessionRef.current = stripeSessionId;
-    setActionBusy(true);
-    setPaymentError("");
-
-    const finalizeStripePurchase = async () => {
-      const response = await fetch("/api/stripe/complete", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${session.access_token}`,
-        },
-        body: JSON.stringify({ sessionId: stripeSessionId }),
-      });
-      const result = (await response.json().catch(() => null)) as
-        | {
-            ok?: boolean;
-            message?: string;
-            accountUrl?: string;
-            resourceUrl?: string;
-          }
-        | null;
-
-      if (!response.ok || !result?.ok) {
-        throw new Error(result?.message || "Paiement reçu, mais accès encore indisponible.");
-      }
-
-      setPaymentSuccess({
-        accountUrl: result.accountUrl || "/account",
-        resourceUrl: result.resourceUrl || `/outils/${resource.slug || resource.id}`,
-      });
-      setShowPayment(true);
-      setActionMessage("Paiement confirmé. Vos téléchargements sont maintenant débloqués.");
-      await refreshAccess();
-    };
-
-    finalizeStripePurchase()
-      .catch((error) => {
-        setPaymentError(error instanceof Error ? error.message : "Confirmation Stripe impossible.");
-      })
-      .finally(() => setActionBusy(false));
-  }, [purchaseSucceeded, refreshAccess, resource, session?.access_token, stripeSessionId]);
-
   const priceLabel = useMemo(
-    () => `${(hasAppliedPromo ? finalPrice : basePrice).toFixed(2)} EUR`,
+    () => euros(hasAppliedPromo ? finalPrice : basePrice, t("fr", "en")),
     [basePrice, finalPrice, hasAppliedPromo],
   );
 
@@ -590,10 +356,8 @@ export default function ResourceDetailPage({
         return;
       }
 
-      setOptimisticSharedUnlock(true);
       setShareUnlockPending(false);
       setShareUnlockBusy(true);
-      setActionMessage("La ressource est maintenant débloquée.");
 
       try {
         const response = await authorizedFetch(`/api/resources/${resource.slug || resource.id}/claim`, {
@@ -609,12 +373,14 @@ export default function ResourceDetailPage({
         const result = (await response.json().catch(() => null)) as { ok?: boolean; message?: string } | null;
 
         if (!response.ok || !result?.ok) {
-          setActionMessage(result?.message || "Impossible de déverrouiller cette ressource.");
+          setActionMessage(result?.message || t("Impossible de déverrouiller cette ressource.", "Couldn’t unlock this resource."));
           return;
         }
 
-        setActionMessage(result.message || "La ressource est maintenant débloquée.");
+        setActionMessage(result.message || t("La ressource est maintenant débloquée.", "Resource unlocked."));
         await refreshAccess();
+      } catch {
+        setPaymentError(t("Connexion interrompue. Réessayez le partage.", "Connection interrupted. Please try sharing again."));
       } finally {
         setShareUnlockBusy(false);
       }
@@ -625,7 +391,7 @@ export default function ResourceDetailPage({
     return () => {
       window.removeEventListener("visdar:site-shared", handleShared);
     };
-  }, [authorizedFetch, finalPrice, refreshAccess, resource, session?.access_token, shareUnlockBusy, shareUnlockPending]);
+  }, [appliedPromo?.code, authorizedFetch, finalPrice, refreshAccess, resource, session?.access_token, shareUnlockBusy, shareUnlockPending]);
 
   const handleApplyPromo = async () => {
     if (!resource) {
@@ -636,7 +402,6 @@ export default function ResourceDetailPage({
     setPromoMessage("");
     setPromoMessageKind("idle");
     setShareUnlockPending(false);
-    setOptimisticSharedUnlock(false);
     setActionMessage("");
 
     try {
@@ -662,7 +427,7 @@ export default function ResourceDetailPage({
       if (!response.ok || !result?.ok || !result.promo) {
         setAppliedPromo(null);
         setPromoMessageKind("error");
-        setPromoMessage(result?.message || "Code promo invalide, veuillez vérifier et réessayer.");
+        setPromoMessage(t(result?.message || "Code promo invalide, veuillez vérifier et réessayer.", "Invalid promo code. Please check and try again."));
         return;
       }
 
@@ -671,8 +436,8 @@ export default function ResourceDetailPage({
       setPromoMessageKind("success");
       setPromoMessage(
         result.promo.isFreeShare
-          ? `Code ${result.promo.code} appliqué. Le partage peut maintenant déverrouiller cette ressource gratuitement.`
-          : `Code ${result.promo.code} applique. Nouveau prix: ${result.promo.discountedPrice.toFixed(2)} EUR.`,
+          ? t(`Code ${result.promo.code} appliqué. Le partage peut maintenant déverrouiller cette ressource gratuitement.`, `Code ${result.promo.code} applied. Share to unlock for free.`)
+          : t(`Code ${result.promo.code} appliqué. Nouveau prix ${euros(result.promo.discountedPrice)}.`, `Code ${result.promo.code} applied. New price ${euros(result.promo.discountedPrice, "en")}.`),
       );
     } finally {
       setPromoBusy(false);
@@ -719,7 +484,7 @@ export default function ResourceDetailPage({
         | null;
 
       if (!response.ok || !result?.ok) {
-        setReviewMessage(result?.message || "Impossible d'enregistrer votre avis.");
+        setReviewMessage(result?.message || t("Impossible d'enregistrer votre avis.", "Couldn’t save your review."));
         return;
       }
 
@@ -728,39 +493,16 @@ export default function ResourceDetailPage({
         rating: 5,
         reviewText: "",
       }));
-      setReviewMessage("Merci ! Votre avis est bien en ligne.");
+      setReviewMessage(t("Merci ! Votre avis est bien en ligne.", "Thank you! Your review is now online."));
       await refreshReviews();
     } finally {
       setReviewSubmitting(false);
     }
   };
 
-  const handleCheckout = async () => {
-    if (!resource) {
-      return;
-    }
-
-    if (!user || !session?.access_token) {
-      setActionMessage("Connectez-vous pour passer commande.");
-      setShowAuthModal(true);
-      return;
-    }
-
-    setActionMessage("");
-    setPaymentError("");
-
-    if (finalPrice <= 0) {
-      setShareUnlockPending(true);
-      setActionMessage(zeroPriceUnlockMessage);
-      return;
-    }
-
-    await startStripeCheckout();
-  };
-
   const handleDownload = async (fileId: string) => {
     if (!resource || !session?.access_token) {
-      setActionMessage("Connectez-vous pour télécharger.");
+      setActionMessage(t("Connectez-vous pour télécharger.", "Sign in to download."));
       return;
     }
 
@@ -775,7 +517,7 @@ export default function ResourceDetailPage({
         const blobUrl = URL.createObjectURL(await response.blob());
         const anchor = document.createElement("a");
         anchor.href = blobUrl;
-        anchor.download = resource.downloads.find((entry) => entry.id === fileId)?.labelFr || "téléchargement";
+        anchor.download = resource.downloads.find((entry) => entry.id === fileId)?.labelFr || t("téléchargement", "download");
         anchor.click();
         URL.revokeObjectURL(blobUrl);
         return;
@@ -784,7 +526,7 @@ export default function ResourceDetailPage({
       const result = (await response.json().catch(() => null)) as { ok?: boolean; message?: string; url?: string } | null;
 
       if (!response.ok || !result?.ok || !result.url) {
-        setActionMessage(result?.message || "Impossible de préparer le téléchargement.");
+        setActionMessage(result?.message || t("Impossible de préparer le téléchargement.", "Couldn’t prepare the download."));
         return;
       }
 
@@ -796,10 +538,10 @@ export default function ResourceDetailPage({
 
   if (loading) {
     return (
-      <main className="page-shell">
-        <TopNav title="Visd AR" subtitle="Hub bilingue 🇨🇳 Chinois - Français 🇫🇷" />
+      <main className="page-shell product-page">
+        <TopNav title="Visd AR" subtitle={t("Hub bilingue 🇨🇳 Chinois - Français 🇫🇷", "Bilingual hub 🇨🇳 Chinese – French 🇫🇷")} />
         <section className="panel glass" style={{ marginTop: 22 }}>
-          <p className="muted">Chargement de la fiche ressource...</p>
+          <p className="muted">{t("Chargement de la fiche ressource...", "Loading details…")}</p>
         </section>
       </main>
     );
@@ -807,11 +549,11 @@ export default function ResourceDetailPage({
 
   if (!resource) {
     return (
-      <main className="page-shell">
-        <TopNav title="Visd AR" subtitle="Hub bilingue 🇨🇳 Chinois - Français 🇫🇷" />
+      <main className="page-shell product-page">
+        <TopNav title="Visd AR" subtitle={t("Hub bilingue 🇨🇳 Chinois - Français 🇫🇷", "Bilingual hub 🇨🇳 Chinese – French 🇫🇷")} />
         <section className="panel glass" style={{ marginTop: 22 }}>
-          <h1 className="section-title">Ressource introuvable</h1>
-          <p className="section-caption">Cette fiche n'est plus disponible.</p>
+          <h1 className="section-title">{t("Ressource introuvable", "Resource not found")}</h1>
+          <p className="section-caption">{t("Cette fiche n'est plus disponible.", "This product is no longer available.")}</p>
         </section>
       </main>
     );
@@ -821,8 +563,10 @@ export default function ResourceDetailPage({
   const selectedGalleryImage = galleryImages[galleryIndex] || resource.coverImageUrl;
 
   return (
-    <main className="page-shell">
-      <TopNav title="Visd AR" subtitle="Hub bilingue 🇨🇳 Chinois - Français 🇫🇷" />
+    <main className="page-shell product-page">
+      <TopNav title="Visd AR" subtitle={t("Hub bilingue 🇨🇳 Chinois - Français 🇫🇷", "Bilingual hub 🇨🇳 Chinese – French 🇫🇷")} />
+
+      <nav className="shop-crumb" aria-label={t("Fil d’Ariane", "Breadcrumbs")}><Link href="/catalogue">{t("Catalogue", "Catalogue")}</Link><span>/</span>{publicPlayStoreUrl || previewApp ? <Link href="/catalogue?q=android">{t("Applications Android", "Android apps")}</Link> : <Link href="/catalogue?view=autres">{t("Autres outils ludiques", "Other learning tools")}</Link>}</nav>
 
       <section className="book-detail-layout resource-detail-layout" style={{ marginTop: 22 }}>
         <aside className="book-detail-sidebar resource-related-sidebar">
@@ -831,11 +575,11 @@ export default function ResourceDetailPage({
               <span className="section-heading-icon" aria-hidden="true">
                 <LayoutGrid size={17} />
               </span>
-              <span className="section-heading-text">Produits associés</span>
+              <span className="section-heading-text">{t("Produits associés", "You might also like")}</span>
             </div>
             <div className="book-detail-related-list">
               {loading ? (
-                <p className="muted">Chargement des suggestions...</p>
+                <p className="muted">{t("Chargement des suggestions...", "Loading suggestions…")}</p>
               ) : relatedResources.length > 0 ? (
                 relatedResources.map((item) => (
                   <Link className="book-detail-related-card" key={item.id} href={`/outils/${item.slug || item.id}`}>
@@ -850,12 +594,12 @@ export default function ResourceDetailPage({
                     </div>
                     <div className="book-detail-related-copy">
                       <strong>{item.titleFr}</strong>
-                      <span className="tiny">{getPreviewAndroidApp(item.id)?.priceEur === null ? "Essai 14 jours · modules payants" : getPlayTestingApp(item.id) || getPlayTestingApp(item.slug) ? <PlayTestingPrice priceEur={(getPlayTestingApp(item.id) || getPlayTestingApp(item.slug))!.priceEur} /> : `${item.priceEur.toFixed(2)} EUR`}</span>
+                      <span className="tiny">{getPreviewAndroidApp(item.id)?.priceEur === null ? t("Essai 14 jours · modules payants", "14-day trial · paid modules") : getPlayTestingApp(item.id) || getPlayTestingApp(item.slug) ? <PlayTestingPrice priceEur={(getPlayTestingApp(item.id) || getPlayTestingApp(item.slug))!.priceEur} /> : `${item.priceEur.toFixed(2)} EUR`}</span>
                     </div>
                   </Link>
                 ))
               ) : (
-                <p className="muted">Aucun produit associé pour le moment.</p>
+                <p className="muted">{t("Aucun produit associé pour le moment.", "No related products yet.")}</p>
               )}
             </div>
           </div>
@@ -868,13 +612,13 @@ export default function ResourceDetailPage({
             <div className="book-detail-cover-column resource-detail-cover-column">
           <article className="panel glass resource-cover-panel">
             <div className="resource-detail-cover">
-              {galleryImages.length > 1 ? <button className="resource-gallery-arrow previous" type="button" aria-label="Image précédente" disabled={galleryIndex === 0} onClick={() => setGalleryIndex((index) => Math.max(0, index - 1))}><ChevronLeft size={20} /></button> : null}
+              {galleryImages.length > 1 ? <button className="resource-gallery-arrow previous" type="button" aria-label={t("Image précédente", "Previous image")} disabled={galleryIndex === 0} onClick={() => setGalleryIndex((index) => Math.max(0, index - 1))}><ChevronLeft size={20} /></button> : null}
               <img
                 src={selectedGalleryImage}
                 alt={resource.titleFr}
                 className="resource-detail-cover-image"
               />
-              {galleryImages.length > 1 ? <button className="resource-gallery-arrow next" type="button" aria-label="Image suivante" disabled={galleryIndex === galleryImages.length - 1} onClick={() => setGalleryIndex((index) => Math.min(galleryImages.length - 1, index + 1))}><ChevronRight size={20} /></button> : null}
+              {galleryImages.length > 1 ? <button className="resource-gallery-arrow next" type="button" aria-label={t("Image suivante", "Next image")} disabled={galleryIndex === galleryImages.length - 1} onClick={() => setGalleryIndex((index) => Math.min(galleryImages.length - 1, index + 1))}><ChevronRight size={20} /></button> : null}
               {galleryImages.length > 1 ? <span className="resource-gallery-count">{galleryIndex + 1} / {galleryImages.length}</span> : null}
             </div>
           </article>
@@ -882,22 +626,20 @@ export default function ResourceDetailPage({
           <div className="book-review-card">
             <div className="book-review-summary">
               <div>
-                <strong>Avis des utilisateurs</strong>
+                <strong>{t("Avis des utilisateurs", "User reviews")}</strong>
                 {reviewSummary.totalReviews > 0 ? (
                   <p className="tiny" style={{ marginTop: 6, marginBottom: 0 }}>
-                    {reviewSummary.averageRating.toFixed(1)} / 5 · {reviewSummary.totalReviews} avis
-                  </p>
+                    {reviewSummary.averageRating.toFixed(1)} / 5 · {reviewSummary.totalReviews}  {t("avis", "reviews")} </p>
                 ) : null}
               </div>
-              <div className="book-review-average-stars" aria-label={`Note moyenne ${reviewSummary.averageRating.toFixed(1)} sur 5`}>
+              <div className="book-review-average-stars" aria-label={t(`Note moyenne ${reviewSummary.averageRating.toFixed(1)} sur 5`, `Average rating ${reviewSummary.averageRating.toFixed(1)} out of 5`)}>
                 {renderFixedStars(roundedAverageRating, "book-review-average-star")}
               </div>
             </div>
 
-            <div className="input-group compact-form">
+            <details className="review-write"><summary>{t("Donner mon avis", "Write a review")}</summary><div className="input-group compact-form">
               <label className="tiny" htmlFor="resource-review-author">
-                Votre pseudo ou prenom
-              </label>
+                {t("Votre pseudo ou prénom", "Nickname or first name")} </label>
               <input
                 id="resource-review-author"
                 className="input compact-input"
@@ -908,13 +650,12 @@ export default function ResourceDetailPage({
                     authorName: event.target.value,
                   }))
                 }
-                placeholder="Votre prenom ou pseudo"
+                placeholder={t("Votre prénom ou pseudo", "First name or nickname")}
               />
 
               <div>
                 <div className="tiny" style={{ marginBottom: 8 }}>
-                  Votre note
-                </div>
+                  {t("Votre note", "Your rating")} </div>
                 <div className="book-review-star-picker">
                   {Array.from({ length: 5 }, (_, index) => {
                     const value = index + 1;
@@ -931,7 +672,7 @@ export default function ResourceDetailPage({
                             rating: value,
                           }))
                         }
-                        aria-label={`Noter ${value} sur 5`}
+                        aria-label={t(`Noter ${value} sur 5`, `Rate ${value} out of 5`)}
                       >
                         {renderStarButton(active)}
                       </button>
@@ -941,8 +682,7 @@ export default function ResourceDetailPage({
               </div>
 
               <label className="tiny" htmlFor="resource-review-text">
-                Votre ressenti après utilisation
-              </label>
+                {t("Votre ressenti après utilisation", "Your experience")} </label>
               <textarea
                 id="resource-review-text"
                 className="textarea compact-textarea"
@@ -953,18 +693,19 @@ export default function ResourceDetailPage({
                     reviewText: event.target.value,
                   }))
                 }
-                placeholder="Partagez votre experience en quelques lignes..."
+                placeholder={t("Partagez votre experience en quelques lignes...", "Tell us about your experience…")}
               />
 
               <button className="cta-button" type="button" disabled={reviewSubmitting} onClick={() => void handleReviewSubmit()}>
-                {reviewSubmitting ? "Publication..." : "Publier votre avis"}
+                {reviewSubmitting ? t("Publication...", "Publishing…") : t("Publier votre avis", "Publish review")}
               </button>
               {reviewMessage ? <p className="tiny">{reviewMessage}</p> : null}
             </div>
 
-            <div className="book-review-list">
+            </details>
+                  <div className="book-review-list">
               {reviewsLoading ? (
-                <p className="muted">Chargement des avis...</p>
+                <p className="muted">{t("Chargement des avis...", "Loading reviews…")}</p>
               ) : reviews.length > 0 ? (
                 reviews.map((review) => (
                   <article className="book-review-item" key={review.id}>
@@ -977,43 +718,42 @@ export default function ResourceDetailPage({
                     <p className="muted" style={{ marginBottom: 10 }}>
                       {review.reviewText}
                     </p>
-                    <span className="tiny">{formatReviewDate(review.createdAt)}</span>
+                    <span className="tiny">{formatReviewDate(review.createdAt, t("fr-FR","en-GB"))}</span>
                   </article>
                 ))
               ) : (
-                <p className="muted">Aucun retour pour l&apos;instant. Votre expérience peut faire naître la première étoile.</p>
+                <p className="muted">{t("Aucun retour pour l'instant. Votre expérience peut faire naître la première étoile.", "Be the first to review this product.")}</p>
               )}
             </div>
           </div>
             </div>
 
             <div className="resource-detail-content">
-          <span className="badge">Coin ludique & Outils</span>
+          <span className="badge">{publicPlayStoreUrl || previewApp ? t("Application Android", "Android app") : t("Outil ludique", "Learning tool")}</span>
           <h1 className="book-detail-title" style={{ marginTop: 18 }}><FormattedInlineText text={resource.titleRichFr || resource.titleFr} /></h1>
-          {testingApp || publicPlayApp ? <AndroidDemoVideo packageName={(testingApp || publicPlayApp)!.packageName} title={resource.titleFr} /> : null}
+
           {testingApp ? <PlayTestingNotice app={testingApp} priceEur={basePrice} /> : null}
           {publicPlayStoreUrl && publicPlayApp ? (
             <div className="resource-action-stack">
               <div className="resource-inline-price">
-                <span className="resource-price-tag">{`${resource.priceEur.toFixed(2)} €`}</span>
-                <span className="tiny">Paiement et installation sur Google Play</span>
+                <span className="resource-price-tag">{resource.priceEur > 0 ? euros(resource.priceEur, t("fr", "en")) : t("Prix sur Google Play", "Price on Google Play")}</span>
+                <span className="tiny">{t("Paiement et installation sur Google Play", "Payment and installation via Google Play")}</span>
               </div>
               <div className="resource-buy-row">
                 <a className="cta-button resource-buy-button" href={publicPlayStoreUrl} target="_blank" rel="noopener noreferrer">
-                  Acheter sur Google Play
-                </a>
+                  {t("Acheter sur Google Play", "Buy on Google Play")} </a>
               </div>
-              <p className="tiny">L’achat et l’accès à cette application sont gérés par Google Play. Aucun second paiement sur visdar.fr.</p>
+              <p className="tiny">{t("L’achat et l’accès à cette application sont gérés par Google Play. Aucun second paiement sur visdar.fr.", "Google Play handles purchase and access. You won’t be charged again on visdar.fr.")}</p>
             </div>
           ) : previewApp ? <div className="resource-action-stack">
             <div className="resource-inline-price">
-              <span className="resource-price-tag">{previewApp.priceEur === null ? "Essai 14 jours" : `${previewApp.priceEur.toFixed(2)} €`}</span>
-              <span className="tiny">{previewApp.priceEur === null ? "Modules en achat intégré sur Google Play" : "Prix normal sur Google Play"}</span>
+              <span className="resource-price-tag">{previewApp.priceEur === null ? t("Essai 14 jours", "14-day trial") : `${previewApp.priceEur.toFixed(2)} €`}</span>
+              <span className="tiny">{previewApp.priceEur === null ? t("Modules en achat intégré sur Google Play", "Modules sold via in-app purchases on Google Play") : t("Prix normal sur Google Play", "Regular Google Play price")}</span>
             </div>
             <div className="resource-buy-row">
-              <a className="cta-button resource-buy-button" href={previewApp.externalUrl} target="_blank" rel="noopener noreferrer">Voir sur Google Play</a>
+              <a className="cta-button resource-buy-button" href={previewApp.externalUrl} target="_blank" rel="noopener noreferrer">{t("Voir sur Google Play", "View on Google Play")}</a>
             </div>
-            <p className="tiny">Cette application est encore en test fermé. Sa fiche Google Play et son installation sont réservées aux comptes invités. Aucun paiement pour cette application n’est collecté sur visdar.fr.</p>
+            <p className="tiny">{t("Cette application est encore en test fermé. Sa fiche Google Play et son installation sont réservées aux comptes invités. Aucun paiement pour cette application n’est collecté sur visdar.fr.", "This app is in closed testing. Only invited accounts can view and install it on Google Play. We don’t collect payment for it here.")}</p>
           </div> : !effectiveHasAccess && !testingApp ? <div className="resource-action-stack">
             <div className="resource-inline-price">
               <div className="promo-price-tag-wrap">
@@ -1021,7 +761,7 @@ export default function ResourceDetailPage({
                 <span className="resource-price-tag">{priceLabel}</span>
               </div>
               <span className="tiny">
-                {promoUnlocksFreeAccess ? "Accès gratuit après partage" : "Paiement sécurisé puis téléchargement"}
+                {promoUnlocksFreeAccess ? t("Accès gratuit après partage", "Free access after sharing") : t("Paiement sécurisé puis téléchargement", "Secure payment then download")}
               </span>
             </div>
 
@@ -1034,14 +774,14 @@ export default function ResourceDetailPage({
                         type="text"
                         className="input resource-promo-input"
                         value={promoCode}
-                        onChange={(event) => setPromoCode(event.target.value.trim().toUpperCase().slice(0, 8))}
-                        placeholder="Code promo"
+                        onChange={(event) => {setAppliedPromo(null); setPromoMessage(""); setShareUnlockPending(false); setPromoCode(event.target.value.trim().toUpperCase().slice(0, 8));}}
+                        aria-label={t("Code promo", "Promo code")} placeholder={t("Code promo", "Promo code")}
                         maxLength={8}
                         autoComplete="off"
                         spellCheck={false}
                         name="promo-code-input"
                       />
-                      <span className="detail-promo-tooltip" role="tooltip">Code promotionnel facultatif.</span>
+                      <span className="detail-promo-tooltip" role="tooltip">{t("Code promotionnel facultatif.", "Optional promo code.")}</span>
                     </div>
                     <button
                       type="button"
@@ -1049,55 +789,12 @@ export default function ResourceDetailPage({
                       disabled={promoBusy}
                       onClick={() => void handleApplyPromo()}
                     >
-                      {promoBusy ? "..." : "Appliquer"}
+                      {promoBusy ? "..." : t("Appliquer", "Apply")}
                     </button>
                   </div>
                 ) : null}
 
                 <div className="resource-buy-row">
-                  <button
-                    type="button"
-                    className="cta-button resource-buy-button"
-                    disabled={actionBusy || accessLoading || effectiveHasAccess}
-                    onClick={() => void handleCheckout()}
-                  >
-                    {effectiveHasAccess
-                      ? "Accès déjà débloqué"
-                      : accessLoading
-                        ? "Vérification..."
-                        : actionBusy
-                        ? "Ouverture..."
-                        : promoUnlocksFreeAccess
-                          ? "Partager pour déverrouiller"
-                          : "Acheter"}
-                  </button>
-
-                  {!effectiveHasAccess && !promoUnlocksFreeAccess ? (
-                    <button
-                      className="payment-fallback-link"
-                      type="button"
-                      disabled={actionBusy || accessLoading}
-                      onClick={() => void startPayPalCheckout()}
-                    >
-                      PayPal
-                    </button>
-                  ) : null}
-
-                  {publicPlayStoreUrl ? (
-                    <a
-                      href={publicPlayStoreUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="pill-button external-link-button shrink-0 flex items-center gap-2"
-                    >
-                      <ExternalLink size={14} />
-                      <span>{getExternalLinkLabel(publicPlayStoreUrl)}</span>
-                      <span className="external-link-tooltip" role="tooltip">
-                        {publicPlayStoreUrl}
-                      </span>
-                    </a>
-                  ) : null}
-
                   {showResourceExternalUrl ? (
                     <a
                       href={resourceExternalUrl}
@@ -1119,7 +816,7 @@ export default function ResourceDetailPage({
             </div>
           </div> : effectiveHasAccess ? (
             <div className="product-owned-section">
-              <p className="product-owned-notice">Vous possédez déjà ce produit.</p>
+              <p className="product-owned-notice">{t("Vous possédez déjà ce produit.", "You already own this product.")}</p>
               <ProductDocumentsPanel
                 productKind="resource"
                 productId={resource.id}
@@ -1129,22 +826,27 @@ export default function ResourceDetailPage({
             </div>
           ) : null}
 
+          {!publicPlayStoreUrl && !previewApp && !testingApp && <div className="product-offer">
+            <ProductCheckout kind="resource" slug={resource.slug || resource.id} title={resource.titleFr}
+              price={finalPrice} promo={appliedPromo?.code} owned={effectiveHasAccess} checking={accessLoading || actionBusy}
+              refresh={refreshAccess} onFree={() => {setShareUnlockPending(true); document.querySelector<HTMLDetailsElement>(".shop-share")?.setAttribute("open",""); document.querySelector<HTMLElement>(".shop-share summary")?.focus();setActionMessage(zeroPriceUnlockMessage);}} />
+          </div>}
+          {testingApp || publicPlayApp ? <AndroidDemoVideo packageName={(testingApp || publicPlayApp)!.packageName} title={resource.titleFr} /> : null}
           <div className="section-caption" style={{ marginTop: 18 }}><FormattedText text={resource.summaryRichFr || resource.summaryFr} /></div>
 
           {promoSuccess ? <p className="tiny promo-message success">{promoSuccess}</p> : null}
 
           {actionMessage ? <p className="tiny">{actionMessage}</p> : null}
-          {accessLoading ? <p className="tiny">Verification de vos droits...</p> : null}
+          {accessLoading ? <p className="tiny">{t("Vérification de vos droits...", "Checking access…")}</p> : null}
           {paymentError ? <p className="tiny promo-message error">{paymentError}</p> : null}
 
           {promoUnlocksFreeAccess && !effectiveHasAccess ? (
             <div className="share-unlock-box">
-              <strong>Partagez pour déverrouiller</strong>
+              <strong>{t("Partagez pour déverrouiller", "Share to unlock")}</strong>
               <p className="tiny">{zeroPriceUnlockMessage}</p>
               {shareUnlockPending ? (
                 <p className="tiny">
-                  Cliquez maintenant sur l&apos;un des boutons de partage en haut de la page. Les téléchargements se déverrouilleront aussitôt.
-                </p>
+                  {t("Cliquez maintenant sur l'un des boutons de partage en haut de la page. Les téléchargements se déverrouilleront aussitôt.", "Use a share button at the top of the page to unlock the downloads.")} </p>
               ) : null}
             </div>
           ) : null}
@@ -1154,65 +856,6 @@ export default function ResourceDetailPage({
         </section>
       </section>
 
-      <AuthModal open={showAuthModal} onClose={() => setShowAuthModal(false)} notice="Connectez-vous ou créez votre compte pour passer commande et accéder à vos téléchargements." />
-
-      {showPayment && resource ? (
-        <div className="overlay-backdrop" role="presentation" onClick={() => setShowPayment(false)}>
-          <div
-            className="overlay-card glass book-payment-card"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`Confirmation du paiement pour ${resource.titleFr}`}
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button className="overlay-close" type="button" onClick={() => setShowPayment(false)}>
-              Fermer
-            </button>
-            <div className="badge">{paymentSuccess ? "Paiement confirmé" : "PayPal"}</div>
-            <h2 style={{ marginTop: 14, marginBottom: 10 }}>{resource.titleFr}</h2>
-            <div className="split-line" style={{ paddingTop: 0 }}>
-              <span>Montant</span>
-              <div className="promo-price-stack">
-                {appliedPromo ? <span className="promo-original-price">{resource.priceEur.toFixed(2)} EUR</span> : null}
-                <strong>{finalPrice.toFixed(2)} EUR</strong>
-              </div>
-            </div>
-
-            {paymentSuccess ? (
-              <div className="book-payment-success">
-                <p className="muted">{purchaseThankYouMessage}</p>
-                <div className="actions-row">
-                  <Link className="cta-button" href={paymentSuccess.resourceUrl}>
-                    Revenir a cette fiche
-                  </Link>
-                  <Link className="pill-button" href={paymentSuccess.accountUrl}>
-                    Ouvrir Ma page
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <>
-                <p className="muted" style={{ marginTop: 16 }}>
-                  Réglez ici avec PayPal. Une fois la transaction validée, les téléchargements seront débloqués automatiquement.
-                </p>
-                <div className="book-payment-shell">
-                  <div className="actions-row">
-                    <button className="cta-button" type="button" disabled={actionBusy || accessLoading} onClick={() => void startPayPalCheckout()}>
-                      Payer avec PayPal
-                    </button>
-                  </div>
-                </div>
-                <SecurePaymentNote />
-                {paymentError ? (
-                  <p className="tiny" style={{ marginTop: 12 }}>
-                    {paymentError}
-                  </p>
-                ) : null}
-              </>
-            )}
-          </div>
-        </div>
-      ) : null}
     </main>
   );
 }

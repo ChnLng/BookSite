@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
 import { Percent, X } from "lucide-react";
 import type { PromoCode } from "@/lib/promo";
 
@@ -9,6 +11,7 @@ type PromoBannerProps = {
 };
 
 export function PromoBanner({ promo, onDismiss }: PromoBannerProps) {
+  const t = useT();
   const message =
     promo.bannerTextFr ||
     promo.bannerTextZh ||
@@ -23,7 +26,7 @@ export function PromoBanner({ promo, onDismiss }: PromoBannerProps) {
           <span>{message}</span>
         </div>
         {onDismiss ? (
-          <button className="promo-float-close" type="button" aria-label="Fermer" onClick={onDismiss}>
+          <button className="promo-float-close" type="button" aria-label={t("Fermer", "Close")} onClick={onDismiss}>
             <X size={16} />
           </button>
         ) : null}

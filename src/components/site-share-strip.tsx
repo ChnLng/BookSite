@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
 import { Facebook, Linkedin, Mail, MessageCircle, Send } from "lucide-react";
 
 const socialLinks = [
@@ -19,6 +21,7 @@ const shareTexts = [
 type SharePlatform = (typeof socialLinks)[number]["platform"];
 
 export function SiteShareStrip() {
+  const t = useT();
   const handleShare = (platform: SharePlatform, href: string) => {
     if (typeof window === "undefined") {
       return;
@@ -46,7 +49,7 @@ export function SiteShareStrip() {
       // Ignore storage/event issues and still open the share target.
     }
 
-    const randomText = shareTexts[Math.floor(Math.random() * shareTexts.length)];
+    const randomText = t(shareTexts[Math.floor(Math.random() * shareTexts.length)], "Discover Chinese–French picture books and learning tools from Visd AR.");
     const shareUrl = window.location.origin;
     const encodedUrl = encodeURIComponent(shareUrl);
     const encodedText = encodeURIComponent(randomText);
@@ -60,7 +63,7 @@ export function SiteShareStrip() {
             ? `${href}?url=${encodedUrl}&text=${encodedText}`
             : platform === "whatsapp"
               ? `${href}?text=${encodeURIComponent(`${randomText} ${shareUrl}`)}`
-              : `mailto:?subject=${encodeURIComponent("Découverte Visd AR")}&body=${encodeURIComponent(`${randomText}\n\n${shareUrl}`)}`;
+              : `mailto:?subject=${encodeURIComponent(t("Découverte Visd AR", "Discover Visd AR"))}&body=${encodeURIComponent(`${randomText}\n\n${shareUrl}`)}`;
 
     if (platform === "email") {
       window.location.href = sharePayload;
@@ -72,7 +75,7 @@ export function SiteShareStrip() {
 
   return (
     <div className="share-strip">
-      <span className="share-strip-label">Partagez cette découverte</span>
+      <span className="share-strip-label">{t("Partagez cette découverte", "Share this discovery")}</span>
       <div className="share-strip-actions share-strip-actions-second-line">
         {socialLinks.map(({ label, href, icon: Icon, platform, mobileOnly }) => (
           <button

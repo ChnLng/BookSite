@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -56,6 +58,7 @@ function PdfCanvasPage({ document, pageNumber, side }: { document: PDFDocumentPr
 }
 
 export default function ReadBookPage() {
+  const t = useT();
   const params = useParams<{ id: string }>();
   const bookId = params.id;
   const { user, session, loading } = useAuth();
@@ -158,7 +161,7 @@ export default function ReadBookPage() {
           );
           const grant = await grantResponse.json().catch(() => null) as { ok?: boolean; url?: string; message?: string } | null;
           if (!grantResponse.ok || !grant?.ok || !grant.url) {
-            throw new Error(grant?.message || "Impossible d'ouvrir ce document.");
+            throw new Error(grant?.message || t("Impossible d'ouvrir ce document.", "Couldn’t open the file."));
           }
           pdfEndpoint = grant.url;
         }
@@ -170,7 +173,7 @@ export default function ReadBookPage() {
 
         if (!response.ok) {
           const payload = (await response.json().catch(() => null)) as { message?: string } | null;
-          throw new Error(payload?.message || "Impossible de charger le livre.");
+          throw new Error(payload?.message || t("Impossible de charger le livre.", "Couldn’t load the book."));
         }
 
         const blob = await response.blob();
@@ -193,7 +196,7 @@ export default function ReadBookPage() {
         }
       } catch (error) {
         if (!cancelled) {
-          const message = error instanceof Error ? error.message : "Impossible de charger le livre.";
+          const message = error instanceof Error ? error.message : t("Impossible de charger le livre.", "Couldn’t load the book.");
           setPdfError(message);
         }
       }
@@ -249,13 +252,12 @@ export default function ReadBookPage() {
   if (!book) {
     return (
       <main className="page-shell">
-        <TopNav subtitle="Lecture en ligne" title="Lecture" showAdmin showLogout />
+        <TopNav subtitle="Lecture en ligne" title={t("Lecture", "Reading")} showAdmin showLogout />
         <section className="panel glass reader-panel">
-          <h1 className="section-title">Livre introuvable</h1>
-          <p className="section-caption">Ce titre n&apos;existe pas dans le catalogue.</p>
+          <h1 className="section-title">{t("Livre introuvable", "Book not found")}</h1>
+          <p className="section-caption">{t("Ce titre n'existe pas dans le catalogue.", "This title is not in the catalogue.")}</p>
           <Link className="cta-button" href="/catalogue">
-            Retour au catalogue
-          </Link>
+            {t("Retour au catalogue", "Back to catalogue")} </Link>
         </section>
       </main>
     );
@@ -288,20 +290,17 @@ export default function ReadBookPage() {
           </div>
         </div> : null}
 
-        {readerState === "loading" ? <p className="muted">Verification de l&apos;acces…</p> : null}
+        {readerState === "loading" ? <p className="muted">{t("Verification de l'acces…", "Checking access…")}</p> : null}
 
         {readerState === "login" ? (
           <div className="reader-gate">
             <p className="section-caption">
-              Connectez-vous pour lire ce livre en ligne. Si vous avez déjà acheté ce titre, votre accès sera restauré automatiquement.
-            </p>
+              {t("Connectez-vous pour lire ce livre en ligne. Si vous avez déjà acheté ce titre, votre accès sera restauré automatiquement.", "Sign in to read online. If you’ve already purchased this title, access will be restored automatically.")} </p>
             <div className="actions-row">
               <Link className="cta-button" href="/">
-                Retour a l&apos;accueil pour se connecter
-              </Link>
+                {t("Retour a l'accueil pour se connecter", "Return home to sign in")} </Link>
               <Link className="cta-button secondary" href="/catalogue">
-                Voir le catalogue
-              </Link>
+                {t("Voir le catalogue", "View catalogue")} </Link>
             </div>
           </div>
         ) : null}
@@ -309,15 +308,13 @@ export default function ReadBookPage() {
         {readerState === "paywall" ? (
           <div className="reader-gate">
             <p className="section-caption">
-              Ce livre est réservé aux lecteurs qui l&apos;ont acheté. Achetez-le pour débloquer la lecture en ligne et le téléchargement PDF.
-            </p>
+              {t("Ce livre est réservé aux lecteurs qui l'ont acheté. Achetez-le pour débloquer la lecture en ligne et le téléchargement PDF.", "Buy this book to unlock online reading and the PDF download.")} </p>
             <div className="actions-row">
               <button className="cta-button" type="button" disabled={paying} onClick={() => void handleCheckout()}>
-                {paying ? "Redirection…" : `Acheter · ${book.priceEur.toFixed(2)} EUR`}
+                {paying ? t("Redirection…", "Redirecting…") : `Acheter · ${book.priceEur.toFixed(2)} EUR`}
               </button>
               <Link className="cta-button secondary" href="/catalogue">
-                Retour au catalogue
-              </Link>
+                {t("Retour au catalogue", "Back to catalogue")} </Link>
             </div>
             {pdfError ? <p className="tiny">{pdfError}</p> : null}
           </div>
@@ -326,8 +323,8 @@ export default function ReadBookPage() {
         {readerState === "ready" ? (
           <div className="reader-stage">
             {pdfError ? <p className="tiny">{pdfError}</p> : null}
-            {!pdfUrl && !pdfError ? <p className="muted">Chargement du livre…</p> : null}
-            {pdfUrl && !pdfDocument && !pdfError ? <p className="muted">Préparation des pages…</p> : null}
+            {!pdfUrl && !pdfError ? <p className="muted">{t("Chargement du livre…", "Loading book…")}</p> : null}
+            {pdfUrl && !pdfDocument && !pdfError ? <p className="muted">{t("Préparation des pages…", "Preparing pages…")}</p> : null}
             {pdfDocument ? (
               <div className="reader-book-viewer">
                 <div className="reader-hover-title" aria-hidden="true">
@@ -359,7 +356,7 @@ export default function ReadBookPage() {
                   {spreadIndex === 0 ? (
                     <div className="reader-page reader-page-left reader-cover-page">
                       <Image src={book.coverImage} alt={`Couverture de ${book.titleFr}`} fill sizes="45vw" />
-                      <span className="reader-page-number">Couverture</span>
+                      <span className="reader-page-number">{t("Couverture", "Cover")}</span>
                     </div>
                   ) : leftPdfPage && leftPdfPage <= pdfDocument.numPages ? (
                     <PdfCanvasPage key={`left-${leftPdfPage}`} document={pdfDocument} pageNumber={leftPdfPage} side="left" />
@@ -376,8 +373,8 @@ export default function ReadBookPage() {
                 <button
                   className="reader-page-turn reader-page-turn-previous"
                   type="button"
-                  aria-label="Page précédente"
-                  title="Précédent"
+                  aria-label={t("Page précédente", "Previous page")}
+                  title={t("Précédent", "Previous")}
                   disabled={spreadIndex === 0}
                   onPointerDown={(event) => {
                     event.preventDefault();
@@ -392,8 +389,8 @@ export default function ReadBookPage() {
                 <button
                   className="reader-page-turn reader-page-turn-next"
                   type="button"
-                  aria-label="Page suivante"
-                  title="Suivant"
+                  aria-label={t("Page suivante", "Next page")}
+                  title={t("Suivant", "Next")}
                   disabled={spreadIndex >= spreadCount - 1}
                   onPointerDown={(event) => {
                     event.preventDefault();

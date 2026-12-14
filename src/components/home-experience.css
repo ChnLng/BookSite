@@ -267,3 +267,6 @@
   .visd-home:has(.rail.is-open) :is(#visd-kitten, #pointer-light, .floating-stage) { visibility: hidden; }
   .visd-home:has(.rail.is-open) .float-binding { pointer-events: none; }
 }
+
+.visd-home { overflow-x: clip; }
+@media (min-width: 981px) and (max-width: 1250px) { .visd-home .top { flex-wrap: wrap; gap: 8px; padding-block: 10px; } }

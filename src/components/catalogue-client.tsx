@@ -1,17 +1,18 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Search, Ticket, X } from "lucide-react";
+import { Search, Ticket, X, ArrowUpRight } from "lucide-react";
+import { euros } from "@/lib/euros";
 import { PartnerAdSlot } from "@/components/partner-ad-slot";
 import { TopNav } from "@/components/top-nav";
-import { infoLinks } from "@/lib/legal-info";
+import { infoLinks as frInfoLinks, englishInfoLinks } from "@/lib/legal-info";
 import type { DisplayBook } from "@/lib/books-service";
 import { loadDisplayResources } from "@/lib/resources-service";
-import { getPlayTestingApp, getPriceSyncedPlayApp, getPublicPlayStoreApp, getPublicPlayStoreUrl, playTestingApplicationUrl } from "@/lib/play-testing";
-import { PlayTestingPrice } from "@/components/play-testing-price";
-import { getExternalLinkLabel } from "@/lib/external-link-label";
+import { getPriceSyncedPlayApp, getPublicPlayStoreApp, getPublicPlayStoreUrl } from "@/lib/play-testing";
 import { getPreviewAndroidApp } from "@/lib/public-android-resources";
 
 export type CatalogueProduct = {
@@ -33,15 +34,18 @@ type CatalogueClientProps = {
 };
 
 function matchesCatalogueSearch(product: CatalogueProduct, keyword: string) {
+  const normalize = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
   const searchText = [product.titleFr, product.titleZh, product.kind === "book" ? "album illustré" : ""].join(" ").toLowerCase();
-  return searchText.includes(keyword);
+  return normalize(searchText).includes(normalize(keyword));
 }
 
 const emptyCatalogueResources: CatalogueProduct[] = [];
 
 export function CatalogueClient({ initialBooks, initialResources = emptyCatalogueResources, initialSearchTerm = "", initialOtherOnly = false }: CatalogueClientProps) {
+  const t = useT();
+  const infoLinks = t("fr", "en") === "fr" ? frInfoLinks : englishInfoLinks;
   const [activeInfoId, setActiveInfoId] = useState<string | null>(null);
-  const [payingBookId, setPayingBookId] = useState<string | null>(null);
+  const [sort, setSort] = useState("title");
   const [searchTerm, setSearchTerm] = useState(initialSearchTerm);
   const [otherOnly, setOtherOnly] = useState(initialOtherOnly);
   const [searchUrlReady, setSearchUrlReady] = useState(false);
@@ -95,6 +99,11 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
     return () => { cancelled = true; };
   }, [initialResources]);
 
+  useEffect(() => {
+    setSearchTerm(initialSearchTerm);
+    setOtherOnly(initialOtherOnly);
+  }, [initialSearchTerm, initialOtherOnly]);
+
   const products = useMemo<CatalogueProduct[]>(() => [
     ...initialBooks.map((book) => ({ id: book.id, kind: "book" as const, titleFr: book.titleFr, titleZh: book.titleZh, image: book.coverImage, priceEur: book.priceEur, href: `/livres/${book.id}`, externalUrl: book.amazonEbookUrl })),
     ...resources,
@@ -109,29 +118,15 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
     });
   }, [products, searchTerm, otherOnly]);
 
-  const handleBookCheckout = async (product: CatalogueProduct) => {
-    const testingApp = product.kind === "resource" ? getPlayTestingApp(product.id) : null;
-    if (testingApp) {
-      window.location.href = playTestingApplicationUrl(testingApp);
-      return;
-    }
-    const playUrl = product.kind === "resource" ? getPublicPlayStoreUrl(product.id) : null;
-    if (playUrl) {
-      window.location.href = playUrl;
-      return;
-    }
-    const preview = product.kind === "resource" ? getPreviewAndroidApp(product.id) : null;
-    if (preview) {
-      window.location.href = preview.externalUrl;
-      return;
-    }
-    setPayingBookId(product.id);
-    window.location.href = `${product.href}?buy=1`;
-    setPayingBookId(null);
-  };
+  const results = [...filteredBooks];
+  if (sort === "low") results.sort((a,b) => a.priceEur - b.priceEur);
+  if (sort === "high") results.sort((a,b) => b.priceEur - a.priceEur);
+  const filter = otherOnly ? "autres" : searchTerm.trim().toLowerCase();
+  const heading = filter === "album" ? t("Albums illustrés", "Picture books") : filter === "android" ? t("Applications Android", "Android apps") : otherOnly ? t("Autres outils ludiques", "Other learning tools") : t("Catalogue", "Catalogue");
+  const reset = () => {setSearchTerm("");setOtherOnly(false);};
 
   return (
-    <main className="page-shell">
+    <main className="page-shell shop-catalogue">
       <TopNav
         className="topbar-luxury"
         subtitle="Bibliothèque visuelle bilingue"
@@ -141,6 +136,15 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
         hideCatalogueLink
       />
 
+      <div className="shop-heading">
+        <h1>{heading}</h1>
+        <div className="shop-sort">
+          <span role="status">{results.length} {results.length === 1 ? t("résultat", "result") : t("résultats", "results")}</span>
+          <select value={sort} aria-label={t("Trier par", "Sort by")} onChange={event => setSort(event.target.value)}>
+            <option value="title">{t("Titre A – Z", "Title A – Z")}</option><option value="low">{t("Prix croissant", "Lowest price first")}</option><option value="high">{t("Prix décroissant", "Highest price first")}</option>
+          </select>
+        </div>
+      </div>
       <section className="catalog-grid" id="catalogue-scene">
         <aside className="catalogue-sidebar">
           <div className="panel glass catalogue-search-panel">
@@ -149,31 +153,29 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
                 <span className="section-heading-icon" aria-hidden="true">
                   <Search size={17} />
                 </span>
-                <span className="section-heading-text">Rechercher par&nbsp;titre</span>
+                <span className="section-heading-text">{t("Rechercher par titre", "Search by title")}</span>
               </label>
               <input
                 id="catalog-search"
                 className="input"
-                placeholder="Tapez un titre FR ou ZH"
+                type="search" placeholder={t("Français ou chinois", "French or Chinese")}
                 value={searchTerm}
                 onChange={(event) => { setOtherOnly(false); setSearchTerm(event.target.value); }}
               />
-              <p className="tiny" style={{ marginTop: 10, marginBottom: 0 }}>
-                Entrez un titre en français ou en chinois pour afficher le produit correspondant.
-              </p>
             </div>
           </div>
-          <nav className="catalogue-filter-links" aria-label="Parcourir le catalogue">
-            <Link className="panel glass catalogue-filter-link" href="/catalogue?q=android" onClick={() => { setOtherOnly(false); setSearchTerm("android"); }}>
-              <span>Applications Android</span>
+          <nav className="catalogue-filter-links" aria-label={t("Parcourir le catalogue", "Browse the catalogue")}>
+            <Link className="panel glass catalogue-filter-link" aria-current={!filter ? "page" : undefined} href="/catalogue" onClick={reset}>{t("Tout le catalogue", "Full catalogue")} <span>→</span></Link>
+            <Link className="panel glass catalogue-filter-link" aria-current={filter === "android" ? "page" : undefined} href="/catalogue?q=android" onClick={() => { setOtherOnly(false); setSearchTerm("android"); }}>
+              <span>{t("Applications Android", "Android apps")}</span>
               <span aria-hidden="true">→</span>
             </Link>
-            <Link className="panel glass catalogue-filter-link" href="/catalogue?q=album" onClick={() => { setOtherOnly(false); setSearchTerm("album"); }}>
-              <span>Albums illustrés</span>
+            <Link className="panel glass catalogue-filter-link" aria-current={filter === "album" ? "page" : undefined} href="/catalogue?q=album" onClick={() => { setOtherOnly(false); setSearchTerm("album"); }}>
+              <span>{t("Albums illustrés", "Picture books")}</span>
               <span aria-hidden="true">→</span>
             </Link>
-            <Link className="panel glass catalogue-filter-link" href="/catalogue?view=autres" onClick={() => { setSearchTerm(""); setOtherOnly(true); }}>
-              <span>Autres</span>
+            <Link className="panel glass catalogue-filter-link" aria-current={otherOnly ? "page" : undefined} href="/catalogue?view=autres" onClick={() => { setSearchTerm(""); setOtherOnly(true); }}>
+              <span>{t("Autres outils ludiques", "Other learning tools")}</span>
               <span aria-hidden="true">→</span>
             </Link>
           </nav>
@@ -181,51 +183,31 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
         </aside>
 
         <section className="panel glass">
-          <h1 className="section-title" style={{ fontFamily: "var(--font-heading), serif" }}>
-            Catalogue
-          </h1>
-          <div className="book-grid catalogue-book-grid">
-            {filteredBooks.map((book) => (
-              <article className="book-card catalogue-product-card" key={`${book.kind}-${book.id}`}>
-                <Link href={book.href} className="book-cover-wrap">
-                  <Image
-                    src={book.image}
-                    alt={book.titleFr}
-                    width={320}
-                    height={420}
-                    className="book-cover-image"
-                    sizes="(max-width: 640px) 100vw, (max-width: 980px) 50vw, 25vw"
-                  />
+          <div className="shop-grid">
+            {results.map((book,index) => {
+              const app = book.kind === "resource" && (getPublicPlayStoreApp(book.id) || getPreviewAndroidApp(book.id));
+              const placeholder = /visdar-app-icon|\/logo\.png/.test(book.image);
+              return <article className="edition" key={book.href}>
+                <Link href={book.href} className="edition-art" data-kind={book.kind} aria-label={book.titleFr}>
+                  {placeholder ? <div className="edition-type"><small>Visd AR</small><span>{book.titleFr.replace(/\(Android\)/i, "")}</span></div> :
+                    <Image src={book.image} alt={book.titleFr} width={320} height={420} sizes="(max-width: 700px) 44vw, 22vw" priority={index<4} />}
                 </Link>
-                <div className="book-meta" style={{ marginTop: 16 }}>
-                  <Link href={book.href}>
-                    <strong>{book.titleFr}</strong>
-                  </Link>
-                  {book.titleZh ? <div className="tiny">{book.titleZh}</div> : null}
-                  <div className="split-line">
-                    <span>Prix</span>
-                    {book.kind === "resource" && getPreviewAndroidApp(book.id)?.priceEur === null
-                      ? <strong>Essai 14 jours · modules payants</strong>
-                      : book.kind === "resource" && getPlayTestingApp(book.id)
-                      ? <PlayTestingPrice priceEur={getPlayTestingApp(book.id)!.priceEur} />
-                      : <strong>{`${book.priceEur.toFixed(2)} EUR`}</strong>}
-                  </div>
-                  <div className="catalogue-card-actions">
-                    <button className={`cta-button catalogue-compact-button${book.kind === "resource" && getPlayTestingApp(book.id) ? " catalogue-testing-button" : ""}`} type="button" onClick={() => void handleBookCheckout(book)}>
-                      {book.kind === "resource" && getPlayTestingApp(book.id) ? "Test gratuit" : book.kind === "resource" && getPreviewAndroidApp(book.id) ? "Voir sur Google Play" : book.kind === "resource" && getPublicPlayStoreApp(book.id) ? "Acheter sur Google Play" : payingBookId === book.id ? "Paiement..." : "Acheter"}
-                    </button>
-                    {book.externalUrl && !(book.kind === "resource" && (getPlayTestingApp(book.id) || getPublicPlayStoreApp(book.id) || getPreviewAndroidApp(book.id))) ? <a className="pill-button catalogue-compact-button" href={book.externalUrl} target="_blank" rel="noreferrer">{getExternalLinkLabel(book.externalUrl)}</a> : null}
-                    {book.kind === "resource" && getPreviewAndroidApp(book.id) ? <span className="tiny">Accès réservé aux comptes invités au test.</span> : null}
-                  </div>
+                <div className="edition-body">
+                  <div className="shop-kicker">{book.kind === "book" ? t("Livre numérique", "Ebook") : app ? "Android" : t("Outil ludique", "Learning tool")}</div>
+                  <h2><Link href={book.href}>{book.titleFr.replace(/\s*\(Android\)$/, "")}</Link></h2>
+                  {book.titleZh && <p lang="zh-Hans">{book.titleZh}</p>}
                 </div>
-              </article>
-            ))}
+                <div className="edition-foot">
+                  <strong>{book.priceEur > 0 ? euros(book.priceEur, t("fr", "en")) : app ? t("Voir l’offre", "View offer") : t("Gratuit", "Free")}</strong>
+                  {book.kind === "book" && book.externalUrl && <a href={book.externalUrl} target="_blank" rel="noopener noreferrer">Kindle ↗</a>}
+                  {app ? <a href={getPublicPlayStoreUrl(book.id) || getPreviewAndroidApp(book.id)?.externalUrl || book.href} target="_blank" rel="noopener noreferrer">Google Play <ArrowUpRight size={14}/></a> :
+                    <Link href={book.href+"?buy=1"}>{book.priceEur > 0 ? t("Acheter", "Buy") : t("Obtenir", "Get")} <span>→</span></Link>}
+                </div>
+              </article>;
+            })}
           </div>
-          {filteredBooks.length === 0 ? (
-            <p className="muted" style={{ marginTop: 18 }}>
-              Magie en cours... Les tresors arrivent tout de suite ! ✨
-            </p>
-          ) : null}
+          {!results.length && <div className="shop-empty"><h2>{t("Aucun résultat", "No results")}</h2><p>{t("Essayez un autre titre en français ou en chinois.", "Try another title in French or Chinese.")}</p>
+            <button type="button" className="pill-button" onClick={reset}>{t("Tout le catalogue", "Full catalogue")}</button></div>}
         </section>
       </section>
 
@@ -233,8 +215,7 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
         <div className="footer-inline">
           <div className="badge">
             <Ticket size={16} />
-            Informations
-          </div>
+            {t("Informations", "Information")} </div>
           <div className="footer-links">
             {infoLinks.map((item) => (
               <button
@@ -261,12 +242,12 @@ export function CatalogueClient({ initialBooks, initialResources = emptyCatalogu
             <button className="overlay-close" type="button" onClick={() => setActiveInfoId(null)}>
               <X size={18} />
             </button>
-            <div className="badge">{activeInfo.id === "guide-lecture" ? "Guide de lecture" : "Information"}</div>
+            <div className="badge">{activeInfo.id === "guide-lecture" ? t("Guide de lecture", "Reading guide") : "Information"}</div>
             <h3 style={{ margin: "14px 0 10px" }}>{activeInfo.title}</h3>
             <p className="muted">{activeInfo.body}</p>
             {activeInfo.href ? (
               <Link className="cta-button guide-overlay-cta" href={activeInfo.href} onClick={() => setActiveInfoId(null)}>
-                {activeInfo.ctaLabel || "En savoir plus"}
+                {activeInfo.ctaLabel || t("En savoir plus", "Learn more")}
               </Link>
             ) : null}
           </div>

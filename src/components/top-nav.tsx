@@ -1,12 +1,14 @@
 "use client";
 
+import { useT, LanguageSwitch } from "@/components/store-language";
+
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
 import { AuthModal } from "@/components/auth-modal";
 import { useAuth } from "@/components/auth-provider";
 import { SiteShareStrip } from "@/components/site-share-strip";
-import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
+import { Share2 } from "lucide-react";
 
 type TopNavProps = {
   subtitle?: string;
@@ -20,32 +22,20 @@ type TopNavProps = {
   sharePanel?: React.ReactNode;
 };
 
-type DynamicNavCategory = {
-  id: string;
-  slug: string;
-  titleFr: string;
-  kind: string;
-};
-
 export function TopNav({
   onLoginClick,
   className,
-  showAdmin,
-  showLogout,
+  showAdmin = true,
+  showLogout = true,
   isHomePage = false,
   hideCatalogueLink = false,
   sharePanel,
 }: TopNavProps) {
+  const t = useT();
   const { user, isAdmin, signOut } = useAuth();
   const [preferDesktopView, setPreferDesktopView] = useState(false);
   const [viewPreferenceReady, setViewPreferenceReady] = useState(false);
-  const [dynamicCategories, setDynamicCategories] = useState<DynamicNavCategory[]>([]);
   const [globalAuthOpen, setGlobalAuthOpen] = useState(false);
-  const brandTitle = "Visd AR";
-
-  const headerClassName = ["topbar", "glass", className].filter(Boolean).join(" ");
-  const resolvedSharePanel = sharePanel ?? <SiteShareStrip />;
-
   useEffect(() => {
     if (typeof document === "undefined") {
       return;
@@ -84,51 +74,6 @@ export function TopNav({
     window.dispatchEvent(new Event("visdar:view-mode-changed"));
   }, [preferDesktopView, viewPreferenceReady]);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    const loadDynamicCategories = async () => {
-      const supabase = getSupabaseBrowserClient();
-
-      if (!supabase) {
-        return;
-      }
-
-      const { data } = await supabase
-        .from("categories")
-        .select("id, slug, title_fr, kind, homepage_visible, homepage_sort_order")
-        .eq("homepage_visible", true)
-        .in("kind", ["resource", "custom"])
-        .order("homepage_sort_order", { ascending: true })
-        .order("created_at", { ascending: true });
-
-      if (cancelled || !data) {
-        return;
-      }
-
-      setDynamicCategories(
-        data.map((category) => ({
-          id: String(category.id),
-          slug: String(category.slug || category.id),
-          titleFr: String(category.title_fr || "Section"),
-          kind: String(category.kind || "custom"),
-        })),
-      );
-    };
-
-    void loadDynamicCategories();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const dynamicLinks = dynamicCategories.map((category) => ({
-    id: category.id,
-    label: category.titleFr,
-    href: category.kind === "resource" ? `/#resource-${category.slug}` : `/#category-${category.slug}`,
-  }));
-
   return (
     <>
       <div className="topbar-utility">
@@ -137,48 +82,40 @@ export function TopNav({
           type="button"
           onClick={() => setPreferDesktopView((current) => !current)}
         >
-          {preferDesktopView ? "Version mobile" : "Version ordinateur"}
+          {preferDesktopView ? t("Version mobile", "Mobile view") : t("Version ordinateur", "Desktop view")}
         </button>
       </div>
-      <header className={headerClassName}>
-        <Link href="/" className="brand-mark brand-link">
-          <BrandLogo />
-          <div className="brand-copy">
-            <strong>{brandTitle}</strong>
-            <div className="tiny brand-subtitle">
-              <span>Hub bilingue</span>
-              <span className="mobile-flag-break" aria-hidden="true">
-                <br />
-              </span>
-              <span> 🇨🇳 Chinois - Français 🇫🇷</span>
-            </div>
-          </div>
+      <header className={`shop-top ${className || ""}`}>
+        <Link href="/" className="shop-logo" aria-label={t("Visd AR · Accueil", "Visd AR · Home")}>
+          <BrandLogo className="shop-logo-image" size={44} />
+          <span>Visd AR<small>{t("Hub bilingue 🇨🇳 Chinois - Français 🇫🇷", "Bilingual hub 🇨🇳 Chinese – French 🇫🇷")}</small></span>
         </Link>
-        {resolvedSharePanel ? <div className="topbar-share-wrap">{resolvedSharePanel}</div> : null}
-        <nav className="nav-links">
-          {!isHomePage ? <Link href="/">Accueil</Link> : null}
-          {!hideCatalogueLink ? <Link href="/catalogue">Catalogue</Link> : null}
-          {dynamicLinks.map((link) => (
-            <Link href={link.href} key={link.id}>
-              {link.label}
-            </Link>
-          ))}
+        <nav className="shop-nav" aria-label={t("Navigation principale", "Main navigation")}>
+          <Link href="/catalogue?q=android">{t("Applications Android", "Android apps")}</Link>
+          <Link href="/catalogue?view=autres">{t("Autres outils ludiques", "Other learning tools")}</Link>
+          <Link href="/catalogue?q=album">{t("Albums illustrés", "Picture books")}</Link>
+          {hideCatalogueLink && !isHomePage ? <Link href="/">{t("Accueil", "Home")}</Link> : <Link href="/catalogue">{t("Catalogue ↗", "Catalogue ↗")}</Link>}
+        </nav>
+        <div className="shop-user">
+          <LanguageSwitch />
+          <details className="shop-share">
+            <summary aria-label={t("Partager", "Share")} title={t("Partager", "Share")}><Share2 size={15}/></summary>
+            {sharePanel ?? <SiteShareStrip />}
+          </details>
           {user ? (
             <>
-              <Link href="/account">Ma page</Link>
+              <Link href="/account">{t("Ma page", "My account")}</Link>
               {showAdmin && isAdmin ? <Link href="/admin">Admin</Link> : null}
               {showLogout ? (
-                <button className="nav-button" type="button" onClick={() => void signOut()}>
-                  Déconnexion
-                </button>
+                <button className="shop-sign" type="button" onClick={() => void signOut()}>
+                  {t("Déconnexion", "Sign out")} </button>
               ) : null}
             </>
           ) : (
-            <button className="nav-button" type="button" onClick={onLoginClick || (() => setGlobalAuthOpen(true))}>
-              Connexion
-            </button>
+            <button className="shop-sign" type="button" onClick={onLoginClick || (() => setGlobalAuthOpen(true))}>
+              {t("Connexion", "Sign in")} </button>
           )}
-        </nav>
+        </div>
       </header>
       <AuthModal open={globalAuthOpen} onClose={() => setGlobalAuthOpen(false)} />
     </>

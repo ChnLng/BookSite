@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useProductFilter } from "./admin-product-filter";
 import { useAuth } from "@/components/auth-provider";
 import { AdminProductDocumentsPanel } from "@/components/admin-product-documents-panel";
 import { RichTextEditor } from "@/components/rich-text-editor";
@@ -108,7 +109,7 @@ export function AdminResourcesPanel() {
   const [statusMessage, setStatusMessage] = useState("");
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<"create" | "edit">("create");
+  const [activeTab, setActiveTab] = useState<"create" | "edit">("edit");
   const [lastDeleted, setLastDeleted] = useState<{ id: string; title: string; wasVisible: boolean } | null>(null);
   const [selectedCoverFile, setSelectedCoverFile] = useState<File | null>(null);
   const [selectedQrFile, setSelectedQrFile] = useState<File | null>(null);
@@ -215,7 +216,7 @@ export function AdminResourcesPanel() {
   };
 
   useEffect(() => {
-    void loadData(true);
+    void loadData();
   }, [authLoading, session?.access_token]);
 
   const resetDraft = () => {
@@ -434,6 +435,7 @@ export function AdminResourcesPanel() {
     finally { setBusyKey(null); }
   };
 
+  const list = useProductFilter(resources);
   const resourceCount = useMemo(() => resources.length, [resources.length]);
 
   return (
@@ -581,17 +583,20 @@ export function AdminResourcesPanel() {
         <div>
           <h4 style={{ margin: 0 }}>Liste des outils existants</h4>
           <p className="tiny" style={{ marginTop: 6 }}>
-            Les données chargées depuis Supabase apparaissent ici avec les boutons Modifier / Supprimer.
+            可按上架状态筛选。同步会补充缺少的应用，并校正词典旧测试价。
           </p>
         </div>
       </div>
 
+      <button className="pill-button" disabled={loading || !!busyKey} onClick={() => void loadData(true)}>同步缺少的应用</button>
+      {list.controls}
       <div className="admin-dynamic-stack">
-        {!loading && resources.length === 0 ? <p className="muted">Aucune ressource chargee pour le moment.</p> : null}
-        {resources.map((resource) => (
+        {!loading && list.matches.length === 0 ? <p className="muted">没有符合条件的应用或工具。</p> : null}
+        {list.matches.map((resource) => (
           <div className="admin-inline-card" key={resource.id}>
             <div>
               <strong>{resource.title_fr}</strong>
+              {resource.visible && <a className="manage-preview" href={"/outils/"+encodeURIComponent(resource.slug || resource.id)} target="_blank" rel="noopener noreferrer">查看商品页 ↗</a>}
               <p className="tiny">
                 {(filesByResource[resource.id] || []).length} version(s) · {Number(resource.price_eur ?? 0).toFixed(2)} EUR · {resource.visible ? "Visible" : "Masquee"}
               </p>
@@ -599,7 +604,7 @@ export function AdminResourcesPanel() {
             <div className="actions-row">
               <button className="pill-button" type="button" disabled={resources.findIndex((entry) => entry.id === resource.id) === 0} onClick={() => void moveResource(resource.id, "up")}>↑</button>
               <button className="pill-button" type="button" disabled={resources.findIndex((entry) => entry.id === resource.id) === resources.length - 1} onClick={() => void moveResource(resource.id, "down")}>↓</button>
-              <button className="pill-button" type="button" onClick={() => beginEdit(resource)}>
+              <button className="pill-button" type="button" onClick={() => {beginEdit(resource); window.scrollTo(0,0);}}>
                 Modifier
               </button>
               <button className="pill-button" type="button" onClick={() => void toggleResourceVisibility(resource)}>

@@ -1,10 +1,11 @@
+import { requestLanguage } from "@/lib/request-language";
 import Stripe from "stripe";
 import { NextResponse } from "next/server";
 import { books as fallbackBooks, donationOptions } from "@/data/books";
 import { getUserFromRequest } from "@/lib/auth-request";
 import { bookPdfPath } from "@/lib/book-assets";
 import { isUuid } from "@/lib/database-identifiers";
-import { applyDiscount } from "@/lib/promo";
+import { expectedPrice, matchesQuote } from "@/lib/order-price";
 import { hasPurchasedBook, hasPurchasedResource } from "@/lib/purchase-access";
 import { getSupabaseServiceClient } from "@/lib/supabase-server";
 import { getPlayTestingApp, getPublicPlayStoreUrl } from "@/lib/play-testing";
@@ -36,8 +37,9 @@ async function resolveBook(itemId: string): Promise<CheckoutProduct | null> {
       .from("books")
       .select("id, slug, title_fr, pdf_file, price_eur, visible, deleted_at")
       .limit(1);
-    const { data } = await (isUuid(itemId) ? query.eq("id", itemId) : query.eq("slug", itemId)).maybeSingle();
+    const { data, error } = await (isUuid(itemId) ? query.eq("id", itemId) : query.eq("slug", itemId)).maybeSingle();
 
+    if (error) return null;
     if (data && data.visible !== false && !data.deleted_at) {
       const slug = data.slug || itemId;
       const fallback = fallbackBooks.find((book) => book.id === slug || book.id === itemId);
@@ -98,37 +100,15 @@ async function resolveResource(itemId: string): Promise<CheckoutProduct | null> 
   };
 }
 
-async function expectedPrice(basePrice: number, promoCode: string) {
-  if (!promoCode) return basePrice;
-  const supabase = getSupabaseServiceClient();
-  if (!supabase) return basePrice;
-
-  const { data } = await supabase
-    .from("promo_codes")
-    .select("discount_type, discount_value, discount_percent, expires_at, valid_from, valid_until, is_active, active")
-    .eq("code", promoCode)
-    .maybeSingle();
-
-  if (!data || !Boolean(data.is_active ?? data.active)) return basePrice;
-  const now = Date.now();
-  const validFrom = data.valid_from ? new Date(data.valid_from).getTime() : null;
-  const validUntil = data.expires_at
-    ? new Date(data.expires_at).getTime()
-    : data.valid_until
-      ? new Date(data.valid_until).getTime()
-      : null;
-  if ((validFrom && now < validFrom) || (validUntil && now > validUntil)) return basePrice;
-
-  const type = String(data.discount_type || (data.discount_percent != null ? "percentage" : "free_share"));
-  if (type === "free_share") return 0;
-  return applyDiscount(basePrice, Number(data.discount_value ?? data.discount_percent ?? 0));
-}
-
 export async function POST(request: Request) {
+  if (process.env.VERCEL_ENV === "preview" && !process.env.STRIPE_SECRET_KEY?.startsWith("sk_test_")) {
+    return NextResponse.json({ok:false, message:"Mode aperçu : les transactions réelles sont désactivées."}, {status:423});
+  }
   const payload = (await request.json().catch(() => null)) as
     | {
         kind?: "book" | "resource" | "donation";
         id?: string;
+        expectedCents?: number;
         promoCode?: string;
       }
     | null;
@@ -150,7 +130,7 @@ export async function POST(request: Request) {
     const amount = donation?.amount ?? 5;
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      locale: "fr",
+      locale: await requestLanguage(),
       success_url: `${origin}/account?success=1`,
       cancel_url: `${origin}/?cancel=1`,
       line_items: [
@@ -223,11 +203,8 @@ export async function POST(request: Request) {
 
   const promoCode = String(payload?.promoCode || "").trim().toUpperCase();
   const amount = await expectedPrice(product.priceEur, promoCode);
-  if (!Number.isFinite(amount) || amount <= 0) {
-    return NextResponse.json(
-      { ok: false, message: "Ce produit ne nécessite pas de paiement Stripe." },
-      { status: 400 },
-    );
+  if (amount === null || !matchesQuote(amount, payload?.expectedCents)) {
+    return NextResponse.json({ ok: false, message: "Le prix ou le code promo a changé. Actualisez la fiche avant de continuer." }, { status: 409 });
   }
 
   const productPath =
@@ -236,6 +213,7 @@ export async function POST(request: Request) {
       : `/outils/${encodeURIComponent(product.slug)}`;
   const metadata: Record<string, string> = {
     downloadKind: product.kind,
+    expectedCents: String(Math.round(amount * 100)),
     userId: user.id,
     userEmail: user.email || "",
     promoCode,
@@ -255,7 +233,7 @@ export async function POST(request: Request) {
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
-      locale: "fr",
+      locale: await requestLanguage(),
       submit_type: "pay",
       client_reference_id: user.id,
       customer_email: user.email || undefined,
@@ -292,9 +270,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message:
-          error instanceof Error
-            ? error.message
-            : "Impossible d'ouvrir le paiement Stripe.",
+          "Impossible d’ouvrir le paiement Stripe.",
       },
       { status: 400 },
     );

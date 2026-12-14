@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/store-language";
+
 import { useCallback, useEffect, useState } from "react";
 import { Download, Eye } from "lucide-react";
 import {
@@ -28,6 +30,7 @@ function formatBytes(bytes: number) {
 }
 
 export function ProductDocumentsPanel({ productKind, productId, hasAccess, accessToken }: Props) {
+  const t = useT();
   const [documents, setDocuments] = useState<PublicProductDocument[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
@@ -39,11 +42,11 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
     fetch(`/api/products/${productKind}/${encodeURIComponent(productId)}/documents`, { cache: "no-store" })
       .then(async (response) => {
         const result = await response.json().catch(() => null) as { ok?: boolean; documents?: PublicProductDocument[]; message?: string } | null;
-        if (!response.ok || !result?.ok) throw new Error(result?.message || "Chargement des documents impossible.");
+        if (!response.ok || !result?.ok) throw new Error(result?.message || t("Chargement des documents impossible.", "Couldn’t load files."));
         if (!cancelled) setDocuments(result.documents || []);
       })
       .catch((error) => {
-        if (!cancelled) setMessage(error instanceof Error ? error.message : "Chargement impossible.");
+        if (!cancelled) setMessage(error instanceof Error ? error.message : t("Chargement impossible.", "Couldn’t load."));
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -53,7 +56,7 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
 
   const openDocument = useCallback(async (document: PublicProductDocument, mode: "download" | "view") => {
     if (!hasAccess || !accessToken) {
-      setMessage("Connectez-vous puis validez le paiement pour accéder à ce document.");
+      setMessage(t("Connectez-vous puis validez le paiement pour accéder à ce document.", "Sign in and complete payment to access this file."));
       return;
     }
     const opensInBookReader = mode === "view"
@@ -80,7 +83,7 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
         },
       );
       const result = await response.json().catch(() => null) as { ok?: boolean; url?: string; message?: string } | null;
-      if (!response.ok || !result?.ok || !result.url) throw new Error(result?.message || "Ouverture impossible.");
+      if (!response.ok || !result?.ok || !result.url) throw new Error(result?.message || t("Ouverture impossible.", "Couldn’t open this file."));
       if (mode === "view" && previewWindow) {
         previewWindow.location.replace(result.url);
       } else {
@@ -94,7 +97,7 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
       }
     } catch (error) {
       previewWindow?.close();
-      setMessage(error instanceof Error ? error.message : "Ouverture impossible.");
+      setMessage(error instanceof Error ? error.message : t("Ouverture impossible.", "Couldn’t open this file."));
     } finally {
       setBusyId("");
     }
@@ -103,13 +106,13 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
   return (
     <div className="resource-download-panel" id="documents-numeriques">
       <div className="split-line">
-        <strong>Documents numériques</strong>
+        <strong>{t("Documents numériques", "Digital files")}</strong>
         <span>{documents.length}</span>
       </div>
 
-      {loading ? <p className="tiny" style={{ marginTop: 12 }}>Chargement des documents...</p> : null}
+      {loading ? <p className="tiny" style={{ marginTop: 12 }}>{t("Chargement des documents...", "Loading files…")}</p> : null}
       {!loading && documents.length === 0 ? (
-        <p className="tiny" style={{ marginTop: 12 }}>Aucun document n&apos;est publié pour ce produit.</p>
+        <p className="tiny" style={{ marginTop: 12 }}>{t("Aucun document n'est publié pour ce produit.", "No files available for this product.")}</p>
       ) : null}
 
       <div className="coin-ludique-downloads" style={{ marginTop: 14 }}>
@@ -132,7 +135,7 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
                     disabled={!hasAccess || busyId === `${document.id}-view`}
                     onClick={() => void openDocument(document, "view")}
                   >
-                    <Eye size={15} /> {busyId === `${document.id}-view` ? "Ouverture..." : "Consulter"}
+                    <Eye size={15} /> {busyId === `${document.id}-view` ? t("Ouverture...", "Opening…") : t("Consulter", "View")}
                   </button>
                 ) : null}
                 {downloadable ? (
@@ -142,7 +145,7 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
                     disabled={!hasAccess || busyId === `${document.id}-download`}
                     onClick={() => void openDocument(document, "download")}
                   >
-                    <Download size={15} /> {busyId === `${document.id}-download` ? "Préparation..." : "Télécharger"}
+                    <Download size={15} /> {busyId === `${document.id}-download` ? t("Préparation...", "Preparing…") : t("Télécharger", "Download")}
                   </button>
                 ) : null}
               </div>
@@ -152,7 +155,7 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
       </div>
 
       {!hasAccess && documents.length > 0 ? (
-        <p className="tiny" style={{ marginTop: 12 }}>Connectez-vous puis validez le paiement pour débloquer ces fichiers.</p>
+        <p className="tiny" style={{ marginTop: 12 }}>{t("Connectez-vous puis validez le paiement pour débloquer ces fichiers.", "Sign in and complete payment to unlock these files.")}</p>
       ) : null}
       {message ? <p className="tiny" style={{ marginTop: 12 }}>{message}</p> : null}
     </div>

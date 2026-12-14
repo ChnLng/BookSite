@@ -84,7 +84,7 @@ export async function POST(request: Request, context: RouteContext) {
   });
 
   if (!existing) {
-    await supabase.from("downloads").insert({
+    const { error } = await supabase.from("downloads").insert({
       user_id: user.id,
       user_email: user.email || null,
       book_id: resolvedId,
@@ -95,6 +95,7 @@ export async function POST(request: Request, context: RouteContext) {
       payment_status: "free",
       paid_at: new Date().toISOString(),
     });
+    if (error) return NextResponse.json({ok: false, message: "Accès non enregistré. Réessayez."}, {status: 503});
   }
 
   return NextResponse.json({

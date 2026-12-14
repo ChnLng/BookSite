@@ -1,3 +1,5 @@
+import { requestLanguage } from "@/lib/request-language";
+import { LanguageProvider } from "@/components/store-language";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, Nunito } from "next/font/google";
@@ -6,6 +8,7 @@ import { StructuredData } from "@/components/structured-data";
 import "./globals.css";
 import "./brand-glass.css";
 import "./admin-workspace.css";
+import "./storefront.css";
 
 const googleTagManagerId = "GTM-N3S5X785";
 
@@ -54,13 +57,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const language = await requestLanguage();
   return (
-    <html lang="fr" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={language} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -102,7 +106,7 @@ export default function RootLayout({
             __html: `(function(){try{var root=document.documentElement;var desktopPreference=window.localStorage.getItem("visdar-preferred-view")==="desktop";if(desktopPreference){root.dataset.preferredView="desktop";if(window.innerWidth<768){root.style.setProperty("--desktop-preview-scale",String(Math.min(1,window.innerWidth/1180)));}}else{delete root.dataset.preferredView;root.style.removeProperty("--desktop-preview-scale");}}catch(e){}})();`,
           }}
         />
-        <AuthProvider>{children}</AuthProvider>
+        <LanguageProvider language={language}><AuthProvider>{children}</AuthProvider></LanguageProvider>
       </body>
     </html>
   );
