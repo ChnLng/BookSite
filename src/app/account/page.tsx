@@ -17,7 +17,7 @@ import {
   type ProductKind,
   type PublicProductDocument,
 } from "@/lib/product-documents";
-import { bookIdFromDownload } from "@/lib/purchase-access";
+import { bookIdFromDownload, hasDeliveryAccess } from "@/lib/purchase-access";
 import { getSupabaseBrowserClient } from "@/lib/supabase-browser";
 
 type CommentRecord = {
@@ -312,8 +312,7 @@ export default function AccountPage() {
   const downloadedRecords = useMemo(
     () => downloads.filter(
       (download) =>
-        download.payment_status !== "refunded"
-        && !download.refunded_at
+        hasDeliveryAccess(download)
         && (Number(download.download_count || 0) > 0 || Boolean(download.last_downloaded_at)),
     ),
     [downloads],
@@ -819,7 +818,7 @@ export default function AccountPage() {
                   {downloads.length === 0 ? <p className="muted">{t("Aucun achat enregistré.", "No purchases yet.")} <Link href="/catalogue">{t("Découvrir le catalogue →", "Browse the catalogue →")}</Link></p> : downloads.map((purchase) => {
                     const isResource = purchase.download_kind === "resource" && purchase.resource_id;
                     const bookId = bookIdFromDownload(purchase);
-                    const downloadable = !purchase.refunded_at && !["refunded","refund_pending","failed","pending"].includes(purchase.payment_status || "");
+                    const downloadable = hasDeliveryAccess(purchase);
                     const productId = isResource ? purchase.resource_id : bookId;
                     const productKind = isResource ? "resource" : "book";
                     const productHref = productId ? `/${isResource ? "outils" : "livres"}/${productId}#documents-numeriques` : "";

@@ -1,3 +1,4 @@
+import { belongsToBuyer } from "@/lib/purchase-owner";
 import { NextResponse } from "next/server";
 import { getUserFromRequest } from "@/lib/auth-request";
 import { getSupabaseServiceClient } from "@/lib/supabase-server";
@@ -10,7 +11,7 @@ export async function GET(request: Request, context: { params: Promise<{ id: str
   if (!supabase) return NextResponse.json({ message: "Service indisponible." }, { status: 503 });
   const { id } = await context.params;
   const { data } = await supabase.from("downloads").select("*").eq("id", id).maybeSingle();
-  if (!data || (data.user_id !== user.id && String(data.user_email || "").toLowerCase() !== String(user.email || "").toLowerCase()))
+  if (!data || !belongsToBuyer(data, user))
     return NextResponse.json({ message: "Facture introuvable." }, { status: 404 });
   const number = data.invoice_number || `VISD-${String(data.id).slice(0, 8).toUpperCase()}`;
   const title = data.resource_title || data.book_title || "Produit numerique";

@@ -1,18 +1,28 @@
+import { buyerPurchases } from "./purchase-owner";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { bookPdfPath, extractBookSlugFromPdfAsset, normalizeBookPdfAsset } from "./book-assets";
 
 type PurchaseCheckParams = {
   userId: string;
   email?: string | null;
+  forCheckout?: boolean;
   bookId: string;
 };
 
 type ResourcePurchaseCheckParams = {
   userId: string;
   email?: string | null;
+  forCheckout?: boolean;
   resourceId: string;
   resourceSlug?: string | null;
 };
+
+export function hasDeliveryAccess(row: { payment_status?: string | null; refunded_at?: string | null }, forCheckout = false) {
+  if (row.refunded_at) return false;
+  // A pending refund pauses downloads and must not trigger a second payment.
+  if (row.payment_status === "refund_pending") return forCheckout;
+  return row.payment_status === "paid" || row.payment_status === "free" || row.payment_status === "refund_failed";
+}
 
 function expectedPdfPath(bookId: string) {
   return bookPdfPath(bookId);
@@ -26,8 +36,9 @@ function downloadMatchesBook(
   row: { book_id?: string | null; download_url?: string | null; payment_status?: string | null; refunded_at?: string | null },
   bookId: string,
   pdfPath: string,
+  forCheckout = false,
 ) {
-  if (row.refunded_at || row.payment_status === "refunded" || row.payment_status === "failed") {
+  if (!hasDeliveryAccess(row, forCheckout)) {
     return false;
   }
   if (row.book_id === bookId) {
@@ -49,19 +60,8 @@ async function matchDownload(
 ) {
   const { userId, email, bookId } = params;
   const pdfPath = expectedPdfPath(bookId);
-  const [byUserIdResult, byEmailResult] = await Promise.all([
-    supabase.from("downloads").select("id, book_id, download_url, payment_status, refunded_at").eq("user_id", userId),
-    email
-      ? supabase.from("downloads").select("id, book_id, download_url, payment_status, refunded_at").ilike("user_email", email)
-      : Promise.resolve({ data: [] as Array<{ id?: string; book_id?: string | null; download_url?: string | null; payment_status?: string | null; refunded_at?: string | null }> }),
-  ]);
-
-  if (byUserIdResult.data?.some((row) => downloadMatchesBook(row, bookId, pdfPath))) {
-    return true;
-  }
-
-  const byEmail = byEmailResult.data || [];
-  return Boolean(byEmail?.some((row) => downloadMatchesBook(row, bookId, pdfPath)));
+  const rows = await buyerPurchases(supabase, {id:userId, email}, "id, book_id, download_url, payment_status, refunded_at");
+  return rows.some(row => downloadMatchesBook(row, bookId, pdfPath, params.forCheckout));
 }
 
 export async function hasPurchasedBook(
@@ -92,8 +92,9 @@ export function resourceDownloadMatches(
     refunded_at?: string | null;
   },
   resourceIds: string[],
+  forCheckout = false,
 ) {
-  if (row.refunded_at || row.payment_status === "refunded" || row.payment_status === "failed") {
+  if (!hasDeliveryAccess(row, forCheckout)) {
     return false;
   }
   if (row.resource_id && resourceIds.includes(row.resource_id)) {
@@ -117,17 +118,6 @@ export async function hasPurchasedResource(
   const { userId, email, resourceId, resourceSlug } = params;
   const resourceIds = Array.from(new Set([resourceId, resourceSlug].filter(Boolean) as string[]));
   const fields = "id, resource_id, resource_title, book_id, download_kind, payment_status, refunded_at";
-  const [byUserIdResult, byEmailResult] = await Promise.all([
-    supabase.from("downloads").select(fields).eq("user_id", userId),
-    email
-      ? supabase.from("downloads").select(fields).ilike("user_email", email)
-      : Promise.resolve({ data: [] as Array<{ id?: string; resource_id?: string | null; resource_title?: string | null; book_id?: string | null; download_kind?: string | null; payment_status?: string | null; refunded_at?: string | null }> }),
-  ]);
-
-  if (byUserIdResult.data?.some((row) => resourceDownloadMatches(row, resourceIds))) {
-    return true;
-  }
-
-  const byEmail = byEmailResult.data || [];
-  return Boolean(byEmail?.some((row) => resourceDownloadMatches(row, resourceIds)));
+  const rows = await buyerPurchases(supabase, {id:userId, email}, fields);
+  return rows.some(row => resourceDownloadMatches(row, resourceIds, params.forCheckout));
 }

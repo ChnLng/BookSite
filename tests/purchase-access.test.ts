@@ -61,3 +61,25 @@ describe("purchase access helpers", () => {
     }, ["resource-uuid"])).toBe(false);
   });
 });
+
+describe("order ownership and delivery", () => {
+  it("uses the buyer ID first and a matching email for unlinked purchases only", async () => {
+    const { belongsToBuyer } = await import("../src/lib/purchase-owner");
+    const buyer = { id: "reader", email: "reader@example.invalid" };
+    expect(belongsToBuyer({ user_id:"reader" }, buyer)).toBe(true);
+    expect(belongsToBuyer({ user_id:"different", user_email:buyer.email }, buyer)).toBe(false);
+    expect(belongsToBuyer({ user_email:"READER@example.invalid" }, buyer)).toBe(true);
+    expect(belongsToBuyer({}, {id:"reader"})).toBe(false);
+  });
+
+  it("pauses delivery and prevents a new payment while a refund is pending", async () => {
+    const { hasDeliveryAccess } = await import("../src/lib/purchase-access");
+    const pending = { payment_status:"refund_pending" };
+    expect(hasDeliveryAccess(pending)).toBe(false);
+    expect(hasDeliveryAccess(pending, true)).toBe(true);
+    expect(hasDeliveryAccess({payment_status:"refund_failed"})).toBe(true);
+    expect(hasDeliveryAccess({payment_status:"free"})).toBe(true);
+    expect(hasDeliveryAccess({payment_status:"paid", refunded_at:"2026-01-01"})).toBe(false);
+    expect(hasDeliveryAccess({payment_status:"pending"})).toBe(false);
+  });
+});

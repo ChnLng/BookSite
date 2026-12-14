@@ -149,11 +149,13 @@ export async function POST(request: Request) {
 
   const alreadyOwned = purchase.kind === "book"
     ? await hasPurchasedBook(supabase, {
+        forCheckout: true,
         userId: user.id,
         email: user.email,
         bookId: purchase.id,
       })
     : await hasPurchasedResource(supabase, {
+        forCheckout: true,
         userId: user.id,
         email: user.email,
         resourceId: purchase.id,
