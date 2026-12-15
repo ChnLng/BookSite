@@ -675,9 +675,10 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                       className="book-detail-cover-image"
                     />
                   </div>
+                  <AlbumSample slug={book.id} title={book.titleFr + " · " + book.titleZh} />
                 </div>
 
-                <AlbumSample slug={book.id} />
+
                 <div className="book-review-card" style={moduleStyle("reviews", 20)}>
                   <div className="book-review-summary">
                     <div>
@@ -791,7 +792,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                 <p className="book-chinese-subtitle" lang="zh-Hans" style={moduleStyle("title", 20)}><FormattedInlineText text={book.titleRichZh || book.titleZh} /></p>
 
                 <div className="product-offer" style={moduleStyle("commerce", 30)}>
-                  {!effectiveHasAccess && <div className="offer-amount"><strong>{euros(finalPrice, t("fr", "en"))}</strong>{hasAppliedPromo && <del>{euros(basePrice, t("fr", "en"))}</del>}<span>{t("Édition numérique", "Digital edition")}</span></div>}
+                  {!effectiveHasAccess && <div className="offer-amount"><strong>{euros(finalPrice, t("fr", "en"))}</strong>{hasAppliedPromo && <del>{euros(basePrice, t("fr", "en"))}</del>}<span>{bookGuides[book.id] ? t("PDF · Chinois et français", "PDF · Chinese & French") : t("Édition numérique", "Digital edition")}</span></div>}
                   <ProductCheckout kind="book" slug={book.id} title={book.titleFr} price={finalPrice} label={onsitePurchaseLabel}
                     promo={appliedPromo?.code} owned={effectiveHasAccess} checking={accessLoading} refresh={refreshAccess}
                     onFree={() => {setShareUnlockPending(true); document.querySelector<HTMLDetailsElement>(".shop-share")?.setAttribute("open",""); document.querySelector<HTMLElement>(".shop-share summary")?.focus(); setPaymentError("");}} />
@@ -849,6 +850,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                     <p className="product-owned-notice">{t("Vous possédez déjà ce produit.", "You already own this product.")}</p>
                     <ProductDocumentsPanel
                       productKind="book"
+                      bookTitle={book.titleFr}
                       productId={book.id}
                       hasAccess={effectiveHasAccess}
                       accessToken={session?.access_token}

@@ -5,57 +5,15 @@ import { useT } from "@/components/store-language";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import type { PDFDocumentProxy } from "pdfjs-dist";
+import { ReadingDialog } from "@/components/reading-dialog";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+
 import { TopNav } from "@/components/top-nav";
 import { useAuth } from "@/components/auth-provider";
 import { resolveDisplayBookById, type DisplayBook } from "@/lib/books-service";
 
 type ReaderState = "loading" | "ready" | "paywall" | "login" | "missing";
-
-function PdfCanvasPage({ document, pageNumber, side }: { document: PDFDocumentProxy; pageNumber: number; side: "left" | "right" }) {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    let renderTask: { cancel: () => void; promise: Promise<unknown> } | null = null;
-
-    const renderPage = async () => {
-      const page = await document.getPage(pageNumber);
-      if (cancelled || !canvasRef.current) return;
-      const viewport = page.getViewport({ scale: 1.35 });
-      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      const canvas = canvasRef.current;
-      const context = canvas.getContext("2d");
-      if (!context) return;
-
-      canvas.width = Math.floor(viewport.width * pixelRatio);
-      canvas.height = Math.floor(viewport.height * pixelRatio);
-      canvas.style.aspectRatio = `${viewport.width} / ${viewport.height}`;
-      renderTask = page.render({
-        canvas,
-        canvasContext: context,
-        viewport,
-        transform: pixelRatio === 1 ? undefined : [pixelRatio, 0, 0, pixelRatio, 0, 0],
-      });
-      await renderTask.promise;
-    };
-
-    void renderPage();
-    return () => {
-      cancelled = true;
-      renderTask?.cancel();
-    };
-  }, [document, pageNumber]);
-
-  return (
-    <div className={`reader-page reader-page-${side} reader-pdf-page`} aria-label={`Page ${pageNumber}`}>
-      <canvas ref={canvasRef} />
-      <span className="reader-page-number">{pageNumber}</span>
-    </div>
-  );
-}
 
 export default function ReadBookPage() {
   const t = useT();
@@ -65,12 +23,9 @@ export default function ReadBookPage() {
   const [book, setBook] = useState<DisplayBook | null>(null);
   const [bookLoading, setBookLoading] = useState(true);
   const [readerState, setReaderState] = useState<ReaderState>("loading");
-  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
-  const [pdfError, setPdfError] = useState("");
-  const [pdfDocument, setPdfDocument] = useState<PDFDocumentProxy | null>(null);
-  const [spreadIndex, setSpreadIndex] = useState(0);
+  const router = useRouter();
   const [documentId, setDocumentId] = useState("");
-  const touchStartX = useRef<number | null>(null);
+
   const [paying, setPaying] = useState(false);
 
   useEffect(() => {
@@ -134,111 +89,6 @@ export default function ReadBookPage() {
     void verifyAccess();
   }, [book, bookId, bookLoading, loading, session?.access_token, user]);
 
-  useEffect(() => {
-    if (readerState !== "ready" || !session?.access_token || !book) {
-      return;
-    }
-
-    let objectUrl: string | null = null;
-    let cancelled = false;
-
-    const loadPdf = async () => {
-      setPdfError("");
-
-      try {
-        let pdfEndpoint = `/api/books/${bookId}/pdf`;
-        if (documentId) {
-          const grantResponse = await fetch(
-            `/api/products/book/${encodeURIComponent(bookId)}/documents/${encodeURIComponent(documentId)}/grant`,
-            {
-              method: "POST",
-              headers: {
-                Authorization: `Bearer ${session.access_token}`,
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ mode: "view" }),
-            },
-          );
-          const grant = await grantResponse.json().catch(() => null) as { ok?: boolean; url?: string; message?: string } | null;
-          if (!grantResponse.ok || !grant?.ok || !grant.url) {
-            throw new Error(grant?.message || t("Impossible d'ouvrir ce document.", "Couldn’t open the file."));
-          }
-          pdfEndpoint = grant.url;
-        }
-
-        const response = await fetch(pdfEndpoint, {
-          headers: documentId ? undefined : { Authorization: `Bearer ${session.access_token}` },
-          cache: "no-store",
-        });
-
-        if (!response.ok) {
-          const payload = (await response.json().catch(() => null)) as { message?: string } | null;
-          throw new Error(payload?.message || t("Impossible de charger le livre.", "Couldn’t load the book."));
-        }
-
-        const blob = await response.blob();
-
-        if (cancelled) {
-          return;
-        }
-
-        objectUrl = URL.createObjectURL(blob);
-        setPdfUrl(objectUrl);
-        const pdfjs = await import("pdfjs-dist");
-        pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-          "pdfjs-dist/build/pdf.worker.min.mjs",
-          import.meta.url,
-        ).toString();
-        const nextDocument = await pdfjs.getDocument({ data: await blob.arrayBuffer() }).promise;
-        if (!cancelled) {
-          setPdfDocument(nextDocument);
-          setSpreadIndex(0);
-        }
-      } catch (error) {
-        if (!cancelled) {
-          const message = error instanceof Error ? error.message : t("Impossible de charger le livre.", "Couldn’t load the book.");
-          setPdfError(message);
-        }
-      }
-    };
-
-    void loadPdf();
-
-    return () => {
-      cancelled = true;
-      if (objectUrl) {
-        URL.revokeObjectURL(objectUrl);
-      }
-      setPdfDocument(null);
-    };
-  }, [book, bookId, documentId, readerState, session?.access_token]);
-
-  const spreadCount = pdfDocument ? 1 + Math.ceil(Math.max(0, pdfDocument.numPages - 1) / 2) : 0;
-  const leftPdfPage = spreadIndex > 0 ? spreadIndex * 2 : null;
-  const rightPdfPage = spreadIndex === 0 ? 1 : spreadIndex * 2 + 1;
-  const previousSpread = () => setSpreadIndex((current) => Math.max(0, current - 1));
-  const nextSpread = () => setSpreadIndex((current) => Math.min(spreadCount - 1, current + 1));
-
-  useEffect(() => {
-    if (!pdfDocument) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
-      if (target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']")) return;
-
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        event.stopPropagation();
-        previousSpread();
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        event.stopPropagation();
-        nextSpread();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown, { capture: true });
-    return () => window.removeEventListener("keydown", handleKeyDown, { capture: true });
-  }, [pdfDocument, spreadCount]);
-
   const handleCheckout = async () => {
     if (!book) {
       return;
@@ -249,6 +99,7 @@ export default function ReadBookPage() {
     setPaying(false);
   };
 
+  if (bookLoading) return <p role="status">{t("Chargement…", "Loading…")}</p>;
   if (!book) {
     return (
       <main className="page-shell">
@@ -316,96 +167,13 @@ export default function ReadBookPage() {
               <Link className="cta-button secondary" href="/catalogue">
                 {t("Retour au catalogue", "Back to catalogue")} </Link>
             </div>
-            {pdfError ? <p className="tiny">{pdfError}</p> : null}
+
           </div>
         ) : null}
 
-        {readerState === "ready" ? (
-          <div className="reader-stage">
-            {pdfError ? <p className="tiny">{pdfError}</p> : null}
-            {!pdfUrl && !pdfError ? <p className="muted">{t("Chargement du livre…", "Loading book…")}</p> : null}
-            {pdfUrl && !pdfDocument && !pdfError ? <p className="muted">{t("Préparation des pages…", "Preparing pages…")}</p> : null}
-            {pdfDocument ? (
-              <div className="reader-book-viewer">
-                <div className="reader-hover-title" aria-hidden="true">
-                  <strong>{book.titleFr}</strong>
-                  {book.titleZh ? <span lang="zh-Hans">{book.titleZh}</span> : null}
-                </div>
-                <div className="reader-title-reveal-zone" aria-hidden="true" />
-                <div
-                  className="reader-spread"
-                  aria-live="polite"
-                  onTouchStart={(event) => { touchStartX.current = event.touches[0]?.clientX ?? null; }}
-                  onTouchEnd={(event) => {
-                    if (touchStartX.current === null) return;
-                    const distance = (event.changedTouches[0]?.clientX ?? touchStartX.current) - touchStartX.current;
-                    touchStartX.current = null;
-                    if (Math.abs(distance) < 45) return;
-                    if (distance > 0) {
-                      previousSpread();
-                    } else {
-                      nextSpread();
-                    }
-                  }}
-                >
-                  <div className="reader-spread-progress">
-                    {spreadIndex === 0
-                      ? `1 / ${pdfDocument.numPages}`
-                      : `${leftPdfPage}–${Math.min(rightPdfPage, pdfDocument.numPages)} / ${pdfDocument.numPages}`}
-                  </div>
-                  {spreadIndex === 0 ? (
-                    <div className="reader-page reader-page-left reader-cover-page">
-                      <Image src={book.coverImage} alt={`Couverture de ${book.titleFr}`} fill sizes="45vw" />
-                      <span className="reader-page-number">{t("Couverture", "Cover")}</span>
-                    </div>
-                  ) : leftPdfPage && leftPdfPage <= pdfDocument.numPages ? (
-                    <PdfCanvasPage key={`left-${leftPdfPage}`} document={pdfDocument} pageNumber={leftPdfPage} side="left" />
-                  ) : (
-                    <div className="reader-page-slot reader-page-slot-empty" aria-hidden="true" />
-                  )}
-
-                  {rightPdfPage <= pdfDocument.numPages ? (
-                    <PdfCanvasPage key={`right-${rightPdfPage}`} document={pdfDocument} pageNumber={rightPdfPage} side="right" />
-                  ) : (
-                    <div className="reader-page-slot reader-page-slot-empty" aria-hidden="true" />
-                  )}
-                </div>
-                <button
-                  className="reader-page-turn reader-page-turn-previous"
-                  type="button"
-                  aria-label={t("Page précédente", "Previous page")}
-                  title={t("Précédent", "Previous")}
-                  disabled={spreadIndex === 0}
-                  onPointerDown={(event) => {
-                    event.preventDefault();
-                    previousSpread();
-                  }}
-                  onClick={(event) => {
-                    if (event.detail === 0) previousSpread();
-                  }}
-                >
-                  <ChevronLeft size={25} />
-                </button>
-                <button
-                  className="reader-page-turn reader-page-turn-next"
-                  type="button"
-                  aria-label={t("Page suivante", "Next page")}
-                  title={t("Suivant", "Next")}
-                  disabled={spreadIndex >= spreadCount - 1}
-                  onPointerDown={(event) => {
-                    event.preventDefault();
-                    nextSpread();
-                  }}
-                  onClick={(event) => {
-                    if (event.detail === 0) nextSpread();
-                  }}
-                >
-                  <ChevronRight size={25} />
-                </button>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
+        {readerState === "ready" && user && <ReadingDialog
+          source={{kind:"book",productId:book.id,title:book.titleFr,documentId}}
+          onClose={()=>router.replace("/livres/"+encodeURIComponent(book.id))} />}
       </section>
     </main>
   );

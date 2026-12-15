@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadingDialog, type ReadingSource } from "@/components/reading-dialog";
 import { useT } from "@/components/store-language";
 
 import Image from "next/image";
@@ -82,6 +83,7 @@ export default function AccountPage() {
   const { user, profile, session, loading } = useAuth();
   const [comments, setComments] = useState<CommentRecord[]>([]);
   const [downloads, setDownloads] = useState<DownloadRecord[]>([]);
+  const [reader, setReader] = useState<ReadingSource>();
   const [onlineViewDocuments, setOnlineViewDocuments] = useState<Map<string, PublicProductDocument>>(new Map());
   const [donations, setDonations] = useState<DonationRecord[]>([]);
   const [likedComments, setLikedComments] = useState<LikedCommentRecord[]>([]);
@@ -452,12 +454,8 @@ export default function AccountPage() {
     setDocumentActionMessage("");
     setDocumentActionKey(actionKey);
 
-    if (productKind === "book" && isPdfDocument(onlineDocument)) {
-      window.open(
-        `/read/${encodeURIComponent(productId)}?document=${encodeURIComponent(onlineDocument.id)}`,
-        "_blank",
-        "noopener,noreferrer",
-      );
+    if (isPdfDocument(onlineDocument)) {
+      setReader({kind:productKind, productId, documentId:onlineDocument.id, title:onlineDocument.labelFr || onlineDocument.fileName});
       setDocumentActionKey("");
       return;
     }
@@ -562,6 +560,7 @@ export default function AccountPage() {
 
   return (
     <main className="page-shell reader-account">
+      {reader && session?.access_token && <ReadingDialog source={reader} onClose={()=>setReader(undefined)} />}
       <TopNav
         title="Visd AR"
         subtitle={t("Hub bilingue 🇨🇳 Chinois - Français 🇫🇷", "Bilingual hub 🇨🇳 Chinese – French 🇫🇷")}

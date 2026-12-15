@@ -1,5 +1,6 @@
 "use client";
 
+import { ReadingDialog, type ReadingSource } from "./reading-dialog";
 import { useT } from "@/components/store-language";
 
 import { useCallback, useEffect, useState } from "react";
@@ -14,6 +15,7 @@ type Props = {
   productKind: ProductKind;
   productId: string;
   hasAccess: boolean;
+  bookTitle?: string;
   accessToken?: string | null;
 };
 
@@ -29,8 +31,9 @@ function formatBytes(bytes: number) {
   return `${value.toFixed(unit === 0 ? 0 : 1)} ${units[unit]}`;
 }
 
-export function ProductDocumentsPanel({ productKind, productId, hasAccess, accessToken }: Props) {
+export function ProductDocumentsPanel({ productKind, productId, hasAccess, accessToken, bookTitle }: Props) {
   const t = useT();
+  const [reader, setReader] = useState<ReadingSource>();
   const [documents, setDocuments] = useState<PublicProductDocument[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
@@ -60,10 +63,9 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
       return;
     }
     const opensInBookReader = mode === "view"
-      && productKind === "book"
       && (document.mimeType.toLowerCase() === "application/pdf" || document.fileExtension.toLowerCase().replace(/^\./, "") === "pdf");
     if (opensInBookReader) {
-      window.open(`/read/${encodeURIComponent(productId)}?document=${encodeURIComponent(document.id)}`, "_blank", "noopener,noreferrer");
+      setReader({ kind: productKind, productId, title: bookTitle || document.labelFr || document.fileName, documentId: document.id });
       return;
     }
     const previewWindow = mode === "view" ? window.open("about:blank", "_blank") : null;
@@ -101,10 +103,11 @@ export function ProductDocumentsPanel({ productKind, productId, hasAccess, acces
     } finally {
       setBusyId("");
     }
-  }, [accessToken, hasAccess, productId, productKind]);
+  }, [accessToken, hasAccess, productId, productKind, bookTitle, t]);
 
   return (
     <div className="resource-download-panel" id="documents-numeriques">
+      {reader && hasAccess && accessToken && <ReadingDialog source={reader} onClose={()=>setReader(undefined)} />}
       <div className="split-line">
         <strong>{t("Documents numériques", "Digital files")}</strong>
         <span>{documents.length}</span>

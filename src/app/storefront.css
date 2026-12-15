@@ -186,7 +186,7 @@ body .page-shell {width:92%;max-width:1480px;padding:0 0 52px;margin:auto;line-h
 }
 @media(max-width:900px){
   .admin-page .admin-jump {display:block}
-  .admin-page .admin-sidebar {display:none}
+  html:not([data-preferred-view="desktop"]) .admin-page .admin-sidebar {display:none}
   .admin-page .admin-dashboard-grid {display:grid;grid-template-columns:minmax(0,1fr)}
   .admin-page .admin-summary-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .admin-page .admin-workspace-header {flex-wrap:wrap}
