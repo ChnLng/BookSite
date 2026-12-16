@@ -23,7 +23,7 @@ export function startMascot(root) {
 
   let ready = false;
   let frame = 0;
-  let lastPaint = 0;
+  let lastArtFrame = 0;
   let pointer = null;
   let pose = null;
   let mode = 'intro';
@@ -55,51 +55,96 @@ export function startMascot(root) {
     };
   }
 
-  function screenPose() {
-    const w = document.documentElement.clientWidth;
-    return { x: w * .56, y: Math.min(innerHeight - 42, 390) };
-  }
+  const wheel = root.querySelector('.wheel');
+  const title = root.querySelector('#wheel-title');
+  const arrows = root.querySelector('.arrows');
+  const onCarousel = (point) => point?.element?.classList.contains('wheel-card');
 
-  function perchFor(element, fraction, inset = 2) {
+  // Measure the projected top edge, including the perspective of each card.
+  // Its bounding rectangle alone only tells us where the higher corner is.
+  function perchFor(element, fraction) {
+    if (!element?.isConnected || element.getAttribute('aria-hidden') === 'true') return null;
     const rect = element.getBoundingClientRect();
-    return { element, fraction, inset, x: rect.left + rect.width * fraction, y: rect.top + inset };
+    if (!rect.width || rect.top > innerHeight || rect.bottom < 0) return null;
+    let left = rect.left, right = rect.right, top = rect.top, rise = 0;
+    let scale = roamScale();
+    const card = element.classList.contains('wheel-card');
+    if (card) {
+      const a = element.querySelector('.perch-start').getBoundingClientRect();
+      const b = element.querySelector('.perch-end').getBoundingClientRect();
+      left = a.x;
+      right = b.x;
+      top = a.y;
+      rise = b.y - a.y;
+      if (right - left < 45) return null;
+      // Leave space between the outer paws and the rounded corners, even
+      // when the kitten walks towards one end of a narrow card.
+      scale = Math.min(scale, ((right - left) * Math.min(fraction, 1 - fraction) - 7) / 52);
+      if (scale < .47) return null;
+    }
+    const x = mix(left, right, fraction);
+    const y = top + rise * fraction;
+    const room = 108 * scale;
+    const edge = card ? wheel.getBoundingClientRect() : rect;
+    if (x < Math.max(0, edge.left) + room || x > Math.min(innerWidth, edge.right) - room ||
+        y < 150 * scale || y > innerHeight - 3) return null;
+    if (card) {
+      const heading = title.getBoundingClientRect();
+      const controls = arrows.getBoundingClientRect();
+      if (y - 145 * scale < Math.max(heading.bottom, controls.bottom) &&
+          (x - 71 * scale < heading.right || x + 71 * scale > controls.left)) return null;
+    }
+    return { element, fraction, x, y, scale, tilt: Math.atan2(rise, right - left) };
   }
 
-  function screenMargin() {
-    return smallScreen.matches ? 70 : 88;
-  }
-
-  function followPerch(point, fallback = point) {
-    if (!point.element?.isConnected || point.element.getAttribute('aria-hidden') === 'true') return fallback;
-    const next = perchFor(point.element, point.fraction, point.inset);
-    const width = document.documentElement.clientWidth;
-    return next.x > screenMargin() && next.x < width - screenMargin() ? next : fallback;
-  }
+  const followPerch = (point) => point && perchFor(point.element, point.fraction);
 
   function perches() {
-    const width = document.documentElement.clientWidth;
     const choices = [];
     for (const card of root.querySelectorAll('.wheel-card[aria-hidden="false"]')) {
-      const rect = card.getBoundingClientRect();
-      if (rect.top > 145 && rect.top < innerHeight - 45 && rect.left >= 32 && rect.right <= width - 32) {
-        const point = perchFor(card, .56);
-        if (point.x > screenMargin() && point.x < width - screenMargin()) choices.push(point);
-      }
-    }
-    if (!smallScreen.matches) {
-      for (const railCard of root.querySelectorAll('.rail-item')) {
-        const rect = railCard.getBoundingClientRect();
-        if (rect.top > 126 && rect.top < innerHeight - 36) choices.push(perchFor(railCard, .72));
-      }
+      const point = perchFor(card, .5) || perchFor(card, .36) || perchFor(card, .64);
+      if (point) choices.push(point);
     }
     const footer = root.querySelector('.external');
-    const footerTop = footer?.getBoundingClientRect().top;
-    if (footerTop > 145 && footerTop < innerHeight - 38) choices.push(perchFor(footer, .37), perchFor(footer, .62));
-    if (choices.length) return choices;
-    return [perchFor(logo, .5, logo.getBoundingClientRect().height)];
+    for (const fraction of [.37, .62]) {
+      const point = perchFor(footer, fraction);
+      if (point) choices.push(point);
+    }
+    return choices;
   }
 
-  const onCarousel = (point) => point?.element?.classList.contains('wheel-card');
+  function bestPerch() {
+    const choices = perches();
+    const cards = choices.filter(onCarousel);
+    const bounds = wheel?.getBoundingClientRect();
+    const center = bounds ? bounds.left + bounds.width / 2 : innerWidth / 2;
+    return (cards.length ? cards : choices).sort((a, b) => Math.abs(a.x - center) - Math.abs(b.x - center))[0];
+  }
+
+  // An old viewport coordinate is not a ledge. If a swipe removes the
+  // supporting card, hop to a visible one or wait until one reappears.
+  function recover(now) {
+    const goal = bestPerch();
+    if (!goal) {
+      canvas.hidden = true;
+      homeBase = null;
+      action = 'idle';
+      return;
+    }
+    if (canvas.hidden || !pose || pose.x > innerWidth || pose.y > innerHeight) {
+      homeBase = goal;
+      settle(now, 'idle', 3000, 6200);
+      render({ ...neutral, ...goal, direction: pose?.direction || 1 }, now);
+      return;
+    }
+    homeBase = null;
+    action = 'jump';
+    travel = {
+      start: now - 111, duration: 500, from: pose, goal,
+      direction: goal.x < pose.x ? 1 : -1,
+    };
+    roam(now);
+  }
 
   function choosePerch(origin) {
     const all = perches();
@@ -111,7 +156,7 @@ export function startMascot(root) {
     if (onCarousel(homeBase) && fixed && Math.random() < .7) return fixed.point;
     if (homeBase?.element?.matches('.wheel-card, .external') && Math.random() < .30) {
       const next = followPerch({ ...homeBase, fraction: homeBase.fraction < .52 ? .67 : .34 });
-      if (Math.abs(next.x - origin.x) > 25) return next;
+      if (next && Math.abs(next.x - origin.x) > 25) return next;
     }
     const reachable = nearby.filter(({ point, distance }) => distance < (point.element === homeBase?.element ? 340 : 270)).slice(0, 3);
     if (reachable.length) return reachable[Math.floor(Math.random() * reachable.length)].point;
@@ -119,11 +164,15 @@ export function startMascot(root) {
   }
 
   function roamScale() {
-    return smallScreen.matches ? .62 : .76;
+    return smallScreen.matches ? .60 : innerWidth <= 980 ? .62 : .76;
   }
 
   function blendLocation(from, to, progress) {
-    return { x: mix(from.x, to.x, progress), y: mix(from.y, to.y, progress), scale: mix(from.scale, to.scale, progress) };
+    return {
+      x: mix(from.x, to.x, progress), y: mix(from.y, to.y, progress),
+      scale: mix(from.scale, to.scale, progress),
+      tilt: mix(from.tilt || 0, to.tilt || 0, progress),
+    };
   }
 
   function render(current, time, seam = null) {
@@ -137,7 +186,8 @@ export function startMascot(root) {
     canvas.dataset.art = texture ? 'reference' : 'illustration';
     canvas.style.width = size + 'px';
     canvas.style.height = size + 'px';
-    canvas.style.transform = `translate3d(${left}px,${top}px,0)`;
+    const tilt = current.tilt || 0;
+    canvas.style.transform = `translate3d(${current.x}px,${current.y}px,0) rotate(${tilt}rad) translate(${-catFeet.x * current.scale}px,${-catFeet.y * current.scale}px)`;
     canvas.style.opacity = String(current.opacity);
     if (seam) {
       const { rect, progress } = seam;
@@ -147,6 +197,12 @@ export function startMascot(root) {
       canvas.style.clipPath = '';
     }
 
+    // Keep feet locked to the card at display refresh rate without
+    // redrawing the entire fur mesh on every frame of a stationary pose.
+    const reuse = mode === 'roam' && !travel && !seam && time - lastArtFrame < 1000 / 36;
+    pose = current;
+    if (reuse) return;
+    lastArtFrame = time;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const pixels = Math.round(catArtSize * dpr);
     if (canvas.width !== pixels) {
@@ -159,10 +215,10 @@ export function startMascot(root) {
       drawTexturedKitten(context, texture, logo, artPose);
       canvas.dataset.sprite = texture.pose;
     } else drawKitten(context, logo, artPose);
-    pose = current;
   }
 
   function settle(now, next, minimum, maximum) {
+    travel = null;
     action = next;
     actionUntil = now + random(minimum, maximum);
     idleLook = { x: pose.direction * random(-.91, -.52), y: random(.24, .65) };
@@ -178,7 +234,7 @@ export function startMascot(root) {
         action = walk ? 'walk' : 'jump';
         travel = {
           start: now, duration: walk ? clamp(distance * 9, 620, 1750) : clamp(distance * 2 + 390, 540, 1000),
-          from: pose, goal, lastGoal: goal,
+          from: pose, goal,
           direction: goal.x < pose.x ? 1 : -1,
         };
         return;
@@ -192,8 +248,13 @@ export function startMascot(root) {
 
   function roam(now) {
     if (action === 'walk' || action === 'jump') {
-      const { start, duration, from, goal, direction } = travel;
-      travel.lastGoal = followPerch(goal, travel.lastGoal);
+      const { start, duration, direction } = travel;
+      const target = followPerch(travel.goal);
+      if (!target && (action === 'walk' || (now - start) / duration >= .8)) return recover(now);
+      const destination = target || bestPerch();
+      if (!destination) return recover(now);
+      travel.goal = destination;
+      if (destination.element !== homeBase?.element) action = 'jump';
       const t = clamp((now - start) / duration, 0, 1);
       const walking = action === 'walk';
       const launch = .22;
@@ -201,7 +262,9 @@ export function startMascot(root) {
       const jump = clamp((t - launch) / (landing - launch), 0, 1);
       const isAirborne = !walking && t > launch && t < landing;
       const u = walking ? ease(t) : jump;
-      const destination = { ...travel.lastGoal, scale: roamScale() };
+      // Stay planted during the crouch. Only freeze the origin at take-off.
+      if (walking || t <= launch) travel.from = followPerch(homeBase) || travel.from;
+      const from = travel.from;
       const distance = Math.abs(destination.x - from.x) / destination.scale;
       const strideCount = Math.max(1, Math.round(distance / 40));
       const reach = ease(clamp((distance * destination.scale - 85) / 145, 0, 1));
@@ -219,20 +282,20 @@ export function startMascot(root) {
         profile: envelope, tail: .44,
       }, now);
       if (t === 1) {
-        homeBase = travel.lastGoal;
+        homeBase = destination;
         const sleep = !onCarousel(homeBase) && Math.random() < .62;
         settle(now, sleep ? 'sleep' : 'idle', sleep ? 8000 : 4100, sleep ? 14000 : 8200);
       }
       return;
     }
 
+    const point = followPerch(homeBase);
+    if (!point) return recover(now);
+    homeBase = point;
     if (now >= actionUntil) {
       beginAction(now);
       if (action === 'walk' || action === 'jump') return roam(now);
     }
-    const goal = homeBase ? followPerch(homeBase) : screenPose();
-    homeBase = goal;
-    const point = { x: clamp(goal.x, screenMargin(), document.documentElement.clientWidth - screenMargin()), y: clamp(goal.y, 112, innerHeight - 15) };
     const sleeping = action === 'sleep';
     const tracking = action === 'pointer' && pointer;
     const gx = tracking ? clamp((pointer.x - point.x) / 125, -.95, .95) : action === 'screen' || sleeping ? 0 : idleLook.x;
@@ -241,7 +304,7 @@ export function startMascot(root) {
     const blink = Math.max(ease(rest), 1 - Math.abs(now - nextBlink) / 100);
     if (now > nextBlink + 100) nextBlink = now + random(2400, 5200);
     render({
-      ...neutral, ...point, scale: roamScale(), direction: pose.direction,
+      ...neutral, ...point, direction: pose.direction,
       front: mix(pose.front, action === 'screen' ? .99 : sleeping ? .72 : .86, .12),
       face: mix(pose.face, action === 'screen' ? 1 : 0, .15),
       profile: mix(pose.profile, action === 'idle' ? .58 : 0, .10),
@@ -254,17 +317,19 @@ export function startMascot(root) {
   function arrive(now) {
     const start = logoPose();
     const elapsed = now - modeStart;
+    homeBase = followPerch(homeBase) || bestPerch();
     if (!homeBase) {
-      const positions = perches();
-      homeBase = positions.reduce((nearest, point) => Math.abs(point.x - innerWidth * .42) < Math.abs(nearest.x - innerWidth * .42) ? point : nearest);
+      canvas.hidden = true;
+      modeStart = now;
+      return;
     }
     const travelTime = clamp((elapsed - 430) / 810, 0, 1);
     const u = clamp((travelTime - .1) / .81, 0, 1);
     const moving = u > 0 && u < 1;
-    const target = followPerch(homeBase);
+    const target = homeBase;
     const direction = target.x < start.x ? 1 : -1;
     render({
-      ...neutral, ...blendLocation(start, { ...target, scale: roamScale() }, u),
+      ...neutral, ...blendLocation(start, target, u),
       opacity: ease(clamp(elapsed / 390, 0, 1)),
       logoBlend: 1 - ease(clamp(travelTime * 4.7, 0, 1)),
       direction: travelTime > .09 ? direction : 1,
@@ -313,12 +378,9 @@ export function startMascot(root) {
       canvas.hidden = true;
       return;
     }
-    if (now - lastPaint >= 1000 / 36) {
-      lastPaint = now;
-      if (mode === 'intro') arrive(now);
-      else if (mode === 'exit') returnToLogo(now);
-      else roam(now);
-    }
+    if (mode === 'intro') arrive(now);
+    else if (mode === 'exit') returnToLogo(now);
+    else roam(now);
     if (!leaving) frame = requestAnimationFrame(tick);
   }
 

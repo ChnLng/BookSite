@@ -641,7 +641,7 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                     <div className="book-detail-related-copy">
                       <strong>{relatedBook.title}</strong>
                       <span className="tiny" lang={/[\u3400-\u9fff]/u.test(relatedBook.subtitle) ? "zh-Hans" : "fr"}>{relatedBook.subtitle}</span>
-                      <span className="tiny">{relatedBook.priceEur.toFixed(2)} EUR</span>
+                      <span className="tiny">{euros(relatedBook.priceEur, t("fr", "en"))}</span>
                     </div>
                   </Link>
                 ))

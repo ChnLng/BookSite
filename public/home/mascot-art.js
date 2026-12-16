@@ -35,6 +35,29 @@ function gradient(ctx, x0, y0, x1, y1, light, shade) {
   return color;
 }
 
+// A folded book bow, attached to the ear rather than the canvas.
+const page = path('M0 1 Q5 -8 16 -9 Q20 -5 17 6 Q7 5 0 8 Z');
+const lining = path('M1 1 Q8 -5 16 -5 L15 3 Q7 2 1 5Z');
+const bookmark = path('M0 3 Q4 9 10 12 L5 12 L4 16 Q0 12 -2 5Z');
+const glint = path('M0 -6 Q1 -1 5 0 Q1 1 0 6 Q-1 1 -5 0 Q-1 -1 0 -6Z');
+
+export function drawBookBow(ctx, x, y, tilt = 0) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(.26 + tilt);
+  fill(ctx, bookmark, '#7346ac', '#543078', .7);
+  for (const side of [-1, 1]) {
+    ctx.save();
+    ctx.scale(side, 1);
+    fill(ctx, page, gradient(ctx, 8, -9, 9, 7, '#c2a3ff', '#6436a0'), '#542886', 1.15);
+    fill(ctx, lining, gradient(ctx, 1, 2, 15, -3, '#4d257e', '#9264d4'));
+    ctx.restore();
+  }
+  oval(ctx, 0, 0, 4.7, 4.7, '#f4ab3d', '#a56529');
+  fill(ctx, glint, '#fff3ae');
+  ctx.restore();
+}
+
 function drawLeg(ctx, hip, phase, stride, near, crouch, front) {
   const step = Math.cos(phase) * stride;
   const lift = Math.max(0, Math.sin(phase)) * stride * .58;
@@ -81,7 +104,7 @@ function drawMovingEye(ctx, gazeX, gazeY, blink, mirror) {
   ctx.restore();
 }
 
-function drawHead(ctx, logo, front, gazeX, gazeY, blink, crouch, bob) {
+function drawHead(ctx, logo, front, gazeX, gazeY, blink, crouch, bob, atLogo) {
   ctx.save();
   ctx.translate(-31 * (1 - front), catLogoFace.y + crouch * 20 + bob);
   ctx.rotate(-.08 * (1 - front) + gazeX * .035);
@@ -111,6 +134,7 @@ function drawHead(ctx, logo, front, gazeX, gazeY, blink, crouch, bob) {
     drawMovingEye(ctx, gazeX, gazeY, blink, true);
   }
   ctx.restore();
+  if (!atLogo) drawBookBow(ctx, 32, -34);
   ctx.restore();
 }
 
@@ -139,6 +163,6 @@ export function drawKitten(ctx, logo, pose) {
   ctx.translate(front * 25, bob + crouch * 18);
   fill(ctx, chest, '#fff5ec', '#e3cabe');
   ctx.restore();
-  drawHead(ctx, logo, front, gazeX * direction, gazeY, blink, crouch, bob);
+  drawHead(ctx, logo, front, gazeX * direction, gazeY, blink, crouch, bob, atLogo);
   ctx.restore();
 }

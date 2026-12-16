@@ -1,7 +1,8 @@
-import { catArtSize, catFeet, catLogoFace } from './mascot-art.js';
+import { catArtSize, catFeet, catLogoFace, drawBookBow } from './mascot-art.js';
 
 const sourceSize = 1254;
-const ground = { x: 562, y: 1030 };
+// Midpoint of the two foreground paw contacts (1029 and 1003).
+const ground = { x: 562, y: 1016 };
 const artScale = .166;
 const columns = [125, 150, 180, 225, 250, 270, 290, 306, 322, 339, 357, 378, 399, 419, 436, 451, 467, 485, 504, 525, 551, 583, 619, 645, 656, 670, 684, 698, 743, 785, 829, 872, 918, 973, 1034, 1089, 1147, 1200, 1225];
 const rows = [150, 185, 234, 285, 335, 358, 375, 389, 404, 418, 433, 448, 465, 495, 530, 569, 610, 655, 699, 740, 782, 822, 865, 910, 951, 982, 1010, 1053, 1085];
@@ -12,10 +13,10 @@ const legs = [
   { hip: 771, paw: 826, contact: 1003, beat: .5, front: false },
 ];
 const sprites = {
-  angled: { name: 'reference', head: 383, eyes: [{ x: 315, y: 412 }, { x: 452, y: 419 }], ground, scale: artScale, legs },
-  profile: { name: 'profile', head: 355, eyes: [{ x: 232, y: 414 }], ground, scale: artScale, legs },
+  angled: { name: 'reference', bowX: 504, head: 383, eyes: [{ x: 315, y: 412 }, { x: 452, y: 419 }], ground, scale: artScale, legs },
+  profile: { name: 'profile', bowX: 436, head: 355, eyes: [{ x: 232, y: 414 }], ground, scale: artScale, legs },
   front: {
-    name: 'front', head: 587, eyes: [{ x: 509, y: 416 }, { x: 661, y: 416 }], ground: { x: 587, y: 1062 }, scale: .154,
+    name: 'front', bowX: 743, head: 587, eyes: [{ x: 509, y: 416 }, { x: 661, y: 416 }], ground: { x: 587, y: 1062 }, scale: .154,
     legs: [
       { hip: 438, paw: 439, contact: 1025, beat: .5, front: false },
       { hip: 511, paw: 511, contact: 1060, beat: .25, front: true },
@@ -75,7 +76,9 @@ function makeMesh(frame) {
       indices.push(...triangleIndices.map((index) => corners[index]));
     }
   }
-  return { points, indices: new Uint16Array(indices), vertices: new Float32Array(points.length * 4) };
+  // The local tangent of the ear follows the pitch of a leap and the head tilt.
+  const bowIndex = (rows.indexOf(285) * width + columns.indexOf(frame.bowX)) * 4;
+  return { points, bowIndex, indices: new Uint16Array(indices), vertices: new Float32Array(points.length * 4) };
 }
 
 function pawMotion(pose, leg) {
@@ -268,19 +271,30 @@ export function drawTexturedKitten(ctx, renderer, logo, pose) {
     ctx.save();
     ctx.translate(catFeet.x, catFeet.y);
     ctx.scale(pose.direction, 1 + Math.sin(pose.time * 1.63) * .018);
-    ctx.drawImage(image, -.47 * width, -.868 * height, width, height);
+    ctx.drawImage(image, -.47 * width, -.862 * height, width, height);
+    drawBookBow(ctx, -.071 * width, -.407 * height, -.25);
     ctx.restore();
     return;
   }
 
   const asset = renderer.assets[renderer.pose];
   if (renderer.surface) fillVertices(asset.mesh, pose, asset.frame);
-  if (renderer.surface?.draw(ctx, asset)) return;
+  if (renderer.surface?.draw(ctx, asset)) {
+    const { vertices: v, bowIndex: i } = asset.mesh;
+    const angle = Math.atan2(v[i + 5] - v[i - 3], (v[i + 4] - v[i - 4]) * pose.direction);
+    ctx.save();
+    ctx.translate(v[i], v[i + 1]);
+    ctx.scale(pose.direction, 1);
+    drawBookBow(ctx, 0, 0, angle);
+    ctx.restore();
+    return;
+  }
 
   const { ground, scale } = asset.frame;
   ctx.save();
   ctx.translate(catFeet.x, catFeet.y - pose.lift);
   ctx.scale(pose.direction, 1 - pose.rest * .17);
   ctx.drawImage(asset.image, -ground.x * scale, -ground.y * scale, sourceSize * scale, sourceSize * scale);
+  drawBookBow(ctx, (asset.frame.bowX - ground.x) * scale, (285 - ground.y) * scale);
   ctx.restore();
 }

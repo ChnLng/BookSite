@@ -50,6 +50,11 @@
   display: flex; text-align: left;
   color: #231634; align-items: end; isolation: isolate;
 }
+.visd-home .wheel-card :is(.perch-start,.perch-end) {
+  position:absolute; top:-1px; width:0; height:0; pointer-events:none;
+}
+.visd-home .perch-start { left:-1px; }
+.visd-home .perch-end { right:-1px; }
 .visd-home .wheel-card img { position: absolute; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; z-index: -2; inset: 0; pointer-events: none; }
 .visd-home .wheel-card.support img { object-fit: contain; padding: 21px 15px 55px; }
 .visd-home .wheel-card::before { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg,transparent 50%,#181125e8); content: ""; z-index: -1; }
@@ -132,7 +137,7 @@
 .visd-home #pointer-light.active { opacity: 1; transform: translate(-50%, -50%) scale(1); transition-duration: 420ms; }
 .visd-home.motion-paused #pointer-light { opacity: 0; }
 .visd-home.motion-paused .rail-item { animation: none; transition: none; }
-.visd-home #visd-kitten { position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 11; will-change: transform, opacity; }
+.visd-home #visd-kitten { transform-origin: 0 0; position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 11; will-change: transform, opacity; }
 .visd-home #visd-kitten[hidden] { display: none; }
 .visd-home .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) {
@@ -270,3 +275,8 @@
 
 .visd-home { overflow-x: clip; }
 @media (min-width: 981px) and (max-width: 1250px) { .visd-home .top { flex-wrap: wrap; gap: 8px; padding-block: 10px; } }
+
+/* Leave room for the mascot beneath the heading on narrow screens. */
+@media (max-width:980px) and (prefers-reduced-motion:no-preference) {
+  .visd-home .wheel { margin-top:calc(98px - var(--wheel-space,85px) / 2); }
+}

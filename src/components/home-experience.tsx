@@ -204,6 +204,8 @@ export function HomeExperience({ tools, books, latest, links }: HomeExperiencePr
                       data-front={offset === 0} data-initially-visible={initiallyVisible}
                       style={{ "--initial-offset": offset } as CSSProperties}
                       aria-label={`${t("Afficher l’aperçu", "Preview")} · ${tool.title}`} tabIndex={offset === 0 ? 0 : -1}>
+                      <span className="perch-start" aria-hidden="true" />
+                      <span className="perch-end" aria-hidden="true" />
                       <Artwork image={tool.image} loading={initiallyVisible ? undefined : "lazy"}
                         fetchPriority={offset === 0 ? "high" : undefined} />
                       <span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>

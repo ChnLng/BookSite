@@ -596,7 +596,7 @@ export default function ResourceDetailPage({
                     </div>
                     <div className="book-detail-related-copy">
                       <strong>{item.titleFr}</strong>
-                      <span className="tiny">{getPreviewAndroidApp(item.id)?.priceEur === null ? t("Essai 14 jours · modules payants", "14-day trial · paid modules") : getPlayTestingApp(item.id) || getPlayTestingApp(item.slug) ? <PlayTestingPrice priceEur={(getPlayTestingApp(item.id) || getPlayTestingApp(item.slug))!.priceEur} /> : `${item.priceEur.toFixed(2)} EUR`}</span>
+                      <span className="tiny">{getPreviewAndroidApp(item.id)?.priceEur === null ? t("Essai 14 jours · modules payants", "14-day trial · paid modules") : getPlayTestingApp(item.id) || getPlayTestingApp(item.slug) ? <PlayTestingPrice priceEur={(getPlayTestingApp(item.id) || getPlayTestingApp(item.slug))!.priceEur} /> : euros(item.priceEur, t("fr", "en"))}</span>
                     </div>
                   </Link>
                 ))
