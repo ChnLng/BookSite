@@ -793,9 +793,15 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
 
                 <div className="product-offer" style={moduleStyle("commerce", 30)}>
                   {!effectiveHasAccess && <div className="offer-amount"><strong>{euros(finalPrice, t("fr", "en"))}</strong>{hasAppliedPromo && <del>{euros(basePrice, t("fr", "en"))}</del>}<span>{bookGuides[book.id] ? t("PDF · Chinois et français", "PDF · Chinese & French") : t("Édition numérique", "Digital edition")}</span></div>}
-                  <ProductCheckout kind="book" slug={book.id} title={book.titleFr} price={finalPrice} label={onsitePurchaseLabel}
-                    promo={appliedPromo?.code} owned={effectiveHasAccess} checking={accessLoading} refresh={refreshAccess}
-                    onFree={() => {setShareUnlockPending(true); document.querySelector<HTMLDetailsElement>(".shop-share")?.setAttribute("open",""); document.querySelector<HTMLElement>(".shop-share summary")?.focus(); setPaymentError("");}} />
+                  <div className="book-buy-actions">
+                    <ProductCheckout kind="book" slug={book.id} title={book.titleFr} price={finalPrice} label={onsitePurchaseLabel}
+                      promo={appliedPromo?.code} owned={effectiveHasAccess} checking={accessLoading} refresh={refreshAccess}
+                      onFree={() => {setShareUnlockPending(true); document.querySelector<HTMLDetailsElement>(".shop-share")?.setAttribute("open",""); document.querySelector<HTMLElement>(".shop-share summary")?.focus(); setPaymentError("");}} />
+                    {(book.amazonPaperbackUrl || book.amazonEbookUrl) && <div className="other-editions" role="group" aria-label={t("Autres éditions", "Other editions")}>
+                      {book.amazonEbookUrl && <a href={book.amazonEbookUrl} target="_blank" rel="noopener noreferrer">Kindle&nbsp;↗</a>}
+                      {book.amazonPaperbackUrl && <a href={book.amazonPaperbackUrl} target="_blank" rel="noopener noreferrer">{externalPurchaseLabel === "Amazon broché" ? t(externalPurchaseLabel, "Amazon paperback") : externalPurchaseLabel}&nbsp;↗</a>}
+                    </div>}
+                  </div>
                   {!effectiveHasAccess && finalPrice > 0 && <p>{t("Carte bancaire ou PayPal · Accès depuis Ma page après paiement", "Card or PayPal · Access via My account after payment")}</p>}
                 </div>
                 {!effectiveHasAccess ? <div className="promo-panel book-detail-cta-panel" style={moduleStyle("commerce", 30)}>
@@ -858,11 +864,6 @@ export default function BookDetailPage({ initialBook = null }: { initialBook?: D
                   </div>
                 )}
 
-                {(book.amazonPaperbackUrl || book.amazonEbookUrl) && <div className="other-editions" style={moduleStyle("commerce", 30)}>
-                  <span>{t("Autres éditions", "Other editions")}</span>
-                  {book.amazonEbookUrl && <a href={book.amazonEbookUrl} target="_blank" rel="noopener noreferrer">Kindle ↗</a>}
-                  {book.amazonPaperbackUrl && <a href={book.amazonPaperbackUrl} target="_blank" rel="noopener noreferrer">{externalPurchaseLabel === "Amazon broché" ? t(externalPurchaseLabel, "Amazon paperback") : externalPurchaseLabel} ↗</a>}
-                </div>}
                 <div className="book-detail-facts" style={moduleStyle("commerce", 30)}>
                   {book.publishDate ? (
                     <div className="split-line">

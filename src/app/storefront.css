@@ -247,9 +247,30 @@ body .page-shell {width:92%;max-width:1480px;padding:0 0 52px;margin:auto;line-h
   .shop-catalogue .shop-nav {display:none}
   .shop-catalogue .catalog-grid .catalogue-filter-link[aria-current] {border-color:var(--plum)}
 }
-.other-editions {display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--text-muted)}
-.other-editions a {font-weight:700;color:var(--plum)}
-.other-editions a:hover {text-decoration:underline}
+.book-buy-actions,.other-editions {display:flex;align-items:center;gap:8px;max-width:100%}
+.book-buy-actions {width:100%}
+.book-buy-actions .order-trigger ~ .other-editions {flex:none;max-width:58%}
+.other-editions a:first-child:not(:only-child) {flex:none;white-space:nowrap}
+.product-page .book-buy-actions .order-trigger {
+  padding:11px clamp(12px,1.3vw,23px);line-height:1.28;text-wrap:balance;overflow-wrap:anywhere;
+}
+.other-editions a {
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  min-height:44px;padding:8px 13px;border:1px solid #c9bcdf;border-radius:999px;
+  color:var(--plum);background:#ffffffa8;text-decoration:none;
+  font-size:14px;line-height:1.25;font-weight:700;overflow-wrap:anywhere;
+}
+.other-editions a:hover {background:#fff;border-color:var(--plum)}
+@media (min-width:901px) and (max-width:1350px) {
+  .product-page .book-buy-actions .order-trigger {font-size:14px;padding:9px clamp(8px,calc(5vw - 37px),12px)}
+  .other-editions a {font-size:13px;padding:8px 10px}
+}
+@media (max-width:530px) {
+  .book-buy-actions {flex-direction:column;align-items:stretch}
+  .product-page .book-buy-actions .order-trigger {width:100%}
+  .book-buy-actions .order-trigger ~ .other-editions {max-width:100%}
+  .other-editions a,.other-editions a:first-child:not(:only-child) {flex:1 1 auto}
+}
 .edition-foot {column-gap:5px}
 @media(max-width:650px){.edition-foot a[target="_blank"]:nth-child(2):not(:last-child){order:3;flex:1 1 100%}}
 

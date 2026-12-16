@@ -35,27 +35,70 @@ function gradient(ctx, x0, y0, x1, y1, light, shade) {
   return color;
 }
 
-// A folded book bow, attached to the ear rather than the canvas.
-const page = path('M0 1 Q5 -8 16 -9 Q20 -5 17 6 Q7 5 0 8 Z');
-const lining = path('M1 1 Q8 -5 16 -5 L15 3 Q7 2 1 5Z');
-const bookmark = path('M0 3 Q4 9 10 12 L5 12 L4 16 Q0 12 -2 5Z');
-const glint = path('M0 -6 Q1 -1 5 0 Q1 1 0 6 Q-1 1 -5 0 Q-1 -1 0 -6Z');
+// The cape hangs from the shoulders. The two front panels stay open.
+const bookPin = path('M0 -3 Q-4 -6 -8 -5 L-8 4 Q-4 3 0 6 Q4 3 8 4 L8 -5 Q4 -6 0 -3Z');
+const frontPanel = path('M15 -7 C22 -12 27 -6 30 3 L38 28 Q27 33 19 29 C21 16 19 5 15 -7 Z');
+const frontFold = path('M23 -5 Q24 18 30 30 L21 30 Q24 16 23 -5');
+const frontEdge = path('M19 26 Q28 30 37 25');
+const nappingPanel = path('M-3 -5 C13 -4 21 -18 40 -16 Q57 -16 65 5 Q42 4 25 15 Q10 23 -3 20 Q0 5 -3 -5Z');
+const nappingEdge = path('M-2 17 C21 20 34 -1 63 2');
 
-export function drawBookBow(ctx, x, y, tilt = 0) {
+function goldEdge(ctx, shape) {
+  ctx.strokeStyle = '#ffdb87';
+  ctx.lineWidth = 1.45;
+  ctx.stroke(shape);
+}
+
+function shoulderPin(ctx, x, y) {
   ctx.save();
   ctx.translate(x, y);
-  ctx.rotate(.26 + tilt);
-  fill(ctx, bookmark, '#7346ac', '#543078', .7);
-  for (const side of [-1, 1]) {
-    ctx.save();
-    ctx.scale(side, 1);
-    fill(ctx, page, gradient(ctx, 8, -9, 9, 7, '#c2a3ff', '#6436a0'), '#542886', 1.15);
-    fill(ctx, lining, gradient(ctx, 1, 2, 15, -3, '#4d257e', '#9264d4'));
-    ctx.restore();
-  }
-  oval(ctx, 0, 0, 4.7, 4.7, '#f4ab3d', '#a56529');
-  fill(ctx, glint, '#fff3ae');
+  ctx.rotate(-.16);
+  fill(ctx, bookPin, gradient(ctx, 0, -5, 1, 5, '#fff4af', '#edaa37'), '#714124', .9);
+  ctx.strokeStyle = '#b26b21';
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  ctx.moveTo(0, -3);
+  ctx.lineTo(0, 5);
+  ctx.stroke();
   ctx.restore();
+}
+
+export function drawCape(ctx, view, pose) {
+  const wool = gradient(ctx, 3, -9, 14, 29, '#b8a1ea', '#53358d');
+  const edge = '#503179';
+  if (view === 'sleep') {
+    fill(ctx, nappingPanel, wool, edge);
+    fill(ctx, path('M3 0 Q28 -2 41 -13 Q29 3 2 12Z'), '#49317655');
+    goldEdge(ctx, nappingEdge);
+    shoulderPin(ctx, 6, 3);
+    return;
+  }
+  if (view === 'front') {
+    for (const side of [-1, 1]) {
+      ctx.save();
+      ctx.scale(side, 1);
+      fill(ctx, frontPanel, wool, edge);
+      fill(ctx, frontFold, '#44216f55');
+      goldEdge(ctx, frontEdge);
+      ctx.restore();
+    }
+    shoulderPin(ctx, 23, 1);
+    return;
+  }
+
+  // The loose hem trails the shoulder through a leap, settling after landing.
+  const air = pose.airborne * Math.sin(Math.PI * pose.jump);
+  const flutter = Math.sin(pose.time * 2.2) * 1.2 + pose.gait * Math.sin(pose.stridePhase) * 3;
+  const tip = 12 - air * 23 + flutter - pose.rest * 6;
+  const end = 43 + air * 9;
+  const hem = 23 - air * 9 - pose.crouch * 6;
+  const panel = path(`M-5 -3 Q-2 -10 8 -8 C22 -7 33 -16 ${end} ${tip}
+    C30 ${tip - 2} 19 ${hem + 6} -11 ${hem} Q-12 8 -5 -3Z`);
+  fill(ctx, panel, wool, edge);
+  fill(ctx, path(`M1 -4 Q8 7 28 ${hem - 6} Q19 ${hem} 11 ${hem - 2} Q3 12 1 -4`), '#40206559');
+  fill(ctx, path(`M-2 -4 Q-2 11 4 ${hem - 1} L-7 ${hem - 2} Q-7 6 -2 -4`), '#efe1ff40');
+  goldEdge(ctx, path(`M-11 ${hem - 3} C18 ${hem + 2} 29 ${tip - 6} ${end - 1} ${tip - 3}`));
+  shoulderPin(ctx, 1, 1);
 }
 
 function drawLeg(ctx, hip, phase, stride, near, crouch, front) {
@@ -104,7 +147,7 @@ function drawMovingEye(ctx, gazeX, gazeY, blink, mirror) {
   ctx.restore();
 }
 
-function drawHead(ctx, logo, front, gazeX, gazeY, blink, crouch, bob, atLogo) {
+function drawHead(ctx, logo, front, gazeX, gazeY, blink, crouch, bob) {
   ctx.save();
   ctx.translate(-31 * (1 - front), catLogoFace.y + crouch * 20 + bob);
   ctx.rotate(-.08 * (1 - front) + gazeX * .035);
@@ -134,7 +177,6 @@ function drawHead(ctx, logo, front, gazeX, gazeY, blink, crouch, bob, atLogo) {
     drawMovingEye(ctx, gazeX, gazeY, blink, true);
   }
   ctx.restore();
-  if (!atLogo) drawBookBow(ctx, 32, -34);
   ctx.restore();
 }
 
@@ -163,6 +205,12 @@ export function drawKitten(ctx, logo, pose) {
   ctx.translate(front * 25, bob + crouch * 18);
   fill(ctx, chest, '#fff5ec', '#e3cabe');
   ctx.restore();
-  drawHead(ctx, logo, front, gazeX * direction, gazeY, blink, crouch, bob, atLogo);
+  if (!atLogo) {
+    ctx.save();
+    ctx.translate(front > .7 ? 0 : -14, -48 + bob + crouch * 18);
+    drawCape(ctx, front > .7 ? 'front' : 'profile', pose);
+    ctx.restore();
+  }
+  drawHead(ctx, logo, front, gazeX * direction, gazeY, blink, crouch, bob);
   ctx.restore();
 }
