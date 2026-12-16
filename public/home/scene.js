@@ -372,7 +372,16 @@ export function startHomeScene(root, { tools, books, activeIndex: initial, selec
   listen(window, 'scroll', clearPointerLight, { capture: true, passive: true });
   syncMotion();
 
-  const resizeObserver = new ResizeObserver(measureWheel);
+  // Measuring also changes the wheel height. Defer those writes until
+  // after ResizeObserver finishes delivering the current layout.
+  let resizeFrame = 0;
+  const resizeObserver = new ResizeObserver(() => {
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      measureWheel();
+    });
+  });
   const intersectionObserver = new IntersectionObserver(([entry]) => {
     wheelVisible = entry.isIntersecting;
     startWheel();
@@ -393,6 +402,7 @@ export function startHomeScene(root, { tools, books, activeIndex: initial, selec
   return () => {
     controller.abort();
     resizeObserver.disconnect();
+    cancelAnimationFrame(resizeFrame);
     intersectionObserver.disconnect();
     cancelAnimationFrame(frameId);
     cancelAnimationFrame(bookFrame);
