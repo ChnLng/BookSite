@@ -207,12 +207,33 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/classes",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/boards",
       "destination": "https://ink-gallery.prsg-ai-3422.chatgpt.site/"
+    },
+    {
+      "source": "/classes",
+      "destination": "/classes/index.html"
     }
   ]
 }
