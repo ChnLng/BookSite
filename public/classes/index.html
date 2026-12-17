@@ -84,6 +84,7 @@ body.readOnly .editorOnly{display:none!important}
   <form id="form" class="stack">
     <div class="twocol"><div class="formline"><label for="date">上课日期（周二）</label><input id="date" type="date" min="2027-01-05" required></div><div class="formline"><label for="titleText">课题</label><input id="titleText" maxlength="160" required placeholder="例如：今天的节日，在法国怎么过？"></div></div>
     <div class="formline"><label for="subText">法语标题（可选）</label><input id="subText" maxlength="200" placeholder="Titre en français"></div>
+    <details class="typingPreview"><summary>拼音纠正 <span lang="fr">Corriger le pinyin</span></summary><div class="formline"><label for="pinyinCorrections">每行一个词，按「汉字 = 拼音」填写，每个字的拼音用空格分开。</label><textarea id="pinyinCorrections" rows="3" maxlength="4000" placeholder="银行 = yín háng"></textarea><p id="correctionStatus" class="status" role="status"></p></div></details>
     <div class="bodyCompose">
       <div class="formline"><label for="bodyText">教案正文</label><textarea id="bodyText" maxlength="90000" placeholder="粘贴或撰写中法内容。不同段落之间留一空行。"></textarea></div>
       <details class="typingPreview" open><summary>拼音实时预览 <span lang="fr">Aperçu du pinyin</span></summary><div id="typingPreview" class="classBody"></div></details>
@@ -2438,6 +2439,45 @@ if(wholePinyin?.addDict)wholePinyin.addDict({
  '井冈山':'jǐng gāng shān','大别山':'dà bié shān','卢沟桥':'lú gōu qiáo','恢复高考':'huī fù gāo kǎo'
 });
 const phoneticCache=new Map();
+const nodeReadings=new WeakMap(),readingScopes=new WeakMap();
+const rulesStart='[[VISDAR-PINYIN:';
+function parseCorrections(value){
+ const found=new Map(),lines=value.split(/\r?\n/);
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i].trim();if(!line)continue;
+  const pair=line.match(/^(\p{Script=Han}{1,16})\s*[=＝]\s*(.+)$/u);
+  const words=pair?.[2].normalize('NFC').toLowerCase().trim().split(/\s+/);
+  if(!pair||words.length!==[...pair[1]].length||words.some(w=>!(/^[a-züêāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜńňǹḿ]+$/u.test(w)))||found.size>=80)
+   return {rules:[...found],error:'第 '+(i+1)+' 行格式不对。请按「汉字 = 拼音」填写，每个字对应一个拼音。'};
+  found.set(pair[1],words);
+ }
+ return {rules:[...found],error:''};
+}
+function extractCorrections(text){
+ text=text||'';const end=text.indexOf('\n');
+ if(!text.startsWith(rulesStart)||end<0||!text.slice(0,end).endsWith(']]'))return {text,rules:[]};
+ try{
+  const pairs=JSON.parse(decodeURIComponent(text.slice(rulesStart.length,end-2)));
+  if(!Array.isArray(pairs)||pairs.length>80||!pairs.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&Array.isArray(x[1])&&x[1].every(y=>typeof y==='string')))throw Error();
+  const parsed=parseCorrections(pairs.map(([word,py])=>word+' = '+py.join(' ')).join('\n'));
+  if(parsed.error)throw Error();
+  return {text:text.slice(end+1),rules:parsed.rules};
+ }catch{return {text,rules:[]}}
+}
+function scopedReading(elem,rules){
+ elem.dataset.readingScope='';readingScopes.set(elem,rules);
+}
+function getOverrideOffsets(text,rules){
+ const offsets=new Map();
+ for(const [word,sounds] of [...rules].sort((a,b)=>b[0].length-a[0].length)){
+  for(let at=text.indexOf(word);at>=0;at=text.indexOf(word,at+word.length)){
+   let position=at;
+   for(const [i,c] of [...word].entries()){if(!offsets.has(position))offsets.set(position,sounds[i]);position+=c.length}
+  }
+ }
+ return offsets;
+}
+
 function rubyify(root){
  if(!wholePinyin?.pinyin||!root)return;
  function add(node){
@@ -2450,11 +2490,13 @@ function rubyify(root){
    return;
   }
   const frag=document.createDocumentFragment();
-  let lastRuby=null;
+  let lastRuby=null,cursor=0;
+  const overrides=nodeReadings.get(node)||getOverrideOffsets(node.data,readingScopes.get(node.parentElement.closest('[data-reading-scope]'))||[]);
   const onNote=!!node.parentElement.closest('.note b');
   const group=(ruby,suffix='')=>{const unit=document.createElement('span');unit.className='rubyUnit';unit.append(ruby);if(suffix)unit.append(suffix);return unit};
   for(let run of node.data.split(/(\p{Script=Han}+)/u)){
    if(!run)continue;
+   let at=cursor;cursor+=run.length;
    if(!/\p{Script=Han}/u.test(run)){
     const closing=lastRuby&&run.match(/^[ \t]*[，、。．：；,.:;]+/u);
     if(closing){
@@ -2466,7 +2508,7 @@ function rubyify(root){
    }
    const chars=[...run];let readings=phoneticCache.get(run);
    if(!readings){readings=wholePinyin.pinyin(run,{type:'array',toneType:'symbol'});if(phoneticCache.size<3000)phoneticCache.set(run,readings)}
-   for(let i=0;i<chars.length;i++){const ruby=document.createElement('ruby');ruby.append(chars[i]);const r=document.createElement('rt');const py=readings[i];r.textContent=py&&!/\p{Script=Han}/u.test(py)?py:'';ruby.append(r);frag.append(onNote?group(ruby):ruby);lastRuby=ruby}
+   for(let i=0;i<chars.length;i++){const ruby=document.createElement('ruby');ruby.append(chars[i]);const r=document.createElement('rt');const py=overrides.get(at)||readings[i];at+=chars[i].length;r.textContent=py&&!/\p{Script=Han}/u.test(py)?py:'';ruby.append(r);frag.append(onNote?group(ruby):ruby);lastRuby=ruby}
   }
   node.replaceWith(frag);
  }
@@ -2502,16 +2544,18 @@ function termIndex(items){const found=new Map();for(const item of items){const k
  const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const keys=[...found.keys()].sort((a,b)=>b.length-a.length);
  return {found,re:keys.length?new RegExp(keys.map(escape).join('|'),'giu'):null};
 }
-function attachTerms(el,s,index,seen){const str=plain(s);if(!index.re){el.textContent=str;return}let end=0;
+function attachTerms(el,s,index,seen,rules){const str=plain(s);if(!index.re){el.textContent=str;return}let end=0;
+ const readings=getOverrideOffsets(str,rules);
+ const makeText=(from,to)=>{const node=document.createTextNode(str.slice(from,to));if(readings.size)nodeReadings.set(node,new Map([...readings].filter(([i])=>i>=from&&i<to).map(([i,v])=>[i-from,v])));return node};
  for(const m of str.matchAll(index.re)){const display=m[0], k=display.toLocaleLowerCase('fr'),item=index.found.get(k),i=m.index,after=str[i+display.length]||'',before=str[i-1]||'';
   if(!item||seen.has(k)||(/^[\p{Script=Latin}\p{N}]/u.test(display)&&/[\p{Script=Latin}\p{N}]/u.test(before))||(/[\p{Script=Latin}\p{N}]$/u.test(display)&&/[\p{Script=Latin}\p{N}]/u.test(after)))continue;
-  el.append(document.createTextNode(str.slice(end,i)),link(item,false,'focusTerm',display));seen.add(k);end=i+display.length;
+  const anchor=link(item,false,'focusTerm',display);anchor.replaceChildren(makeText(i,i+display.length));el.append(makeText(end,i),anchor);seen.add(k);end=i+display.length;
  }
- el.append(document.createTextNode(str.slice(end)));
+ el.append(makeText(end,str.length));
 }
-function formatBody(text,items){const root=document.createDocumentFragment(),rows=text.split('\n'),index=termIndex(items),seen=new Set();let spot=root, para=[];
+function formatBody(text,items,rules=[]){const root=document.createDocumentFragment(),rows=text.split('\n'),index=termIndex(items),seen=new Set();let spot=root, para=[];
  const anchors=by('nav',null,'pills');anchors.setAttribute('aria-label','章节快捷导航');let topics=0;
- const write=()=>{if(!para.length)return;const p=by('p');attachTerms(p,para.join(' '),index,seen);spot.append(p);para=[]};
+ const write=()=>{if(!para.length)return;const p=by('p');attachTerms(p,para.join(' '),index,seen,rules);spot.append(p);para=[]};
  for(let i=0;i<rows.length;i++){const raw=rows[i].trim();if(!raw){write();continue}
   if(/^\d+\.\s+\d{4}\s*年/.test(raw)){write();const d=by('details');const sum=by('summary',plain(raw));d.append(sum);root.append(d);spot=d;topics++;const jump=by('button',String(topics)+'　'+plain(raw).split(/[,，]/)[0].replace(/^\d+\.\s*/,''));jump.type='button';jump.onclick=()=>{d.open=true;d.scrollIntoView({block:'start'});sum.focus({preventScroll:true})};anchors.append(jump);if(topics===1)d.open=true;continue}
   if(raw.startsWith('|')&&raw.endsWith('|')){write();const block=[];while(i<rows.length&&rows[i].trim().startsWith('|')){const cells=rows[i].trim().split('|').slice(1,-1).map(s=>s.trim());if(!cells.every(c=>/^:?-{2,}:?$/.test(c)))block.push(cells);i++}i--;const wrap=by('div',null,'tableWrap'),tab=by('table');for(const [n,list] of block.entries()){const tr=by('tr');for(const val of list){const cell=by(n?'td':'th');const parts=val.split(/<br\s*\/?\s*>/i);if(parts.length===2){tab.classList.add('bilingualCompare');cell.textContent=plain(parts[0]);const translated=by('span',plain(parts[1]),'cellFrench');translated.lang='fr';cell.append(translated);}else cell.textContent=plain(val);tr.append(cell)}tab.append(tr)}wrap.append(tab);spot.append(wrap);continue}
@@ -2535,11 +2579,12 @@ else window.addEventListener('resize',fitLessonTitle);
 document.fonts?.ready.then(fitLessonTitle);
 document.fonts?.load('16px VisdLessonKai','汉字').then(fitLessonTitle,()=>{});
 function viewLesson(d){const n=entries()[d],items=keywords(n);
+ const content=extractCorrections(n?.body);scopedReading($('lessonTitle'),content.rules);scopedReading($('lessonBody'),content.rules);
  $('lessonDate').textContent=pretty.format(when(d));$('lessonDate').dateTime=d;const heading=by('span',n?.title||'待备课');$('lessonTitle').replaceChildren(heading);rubyify(heading);fitLessonTitle();$('lessonSub').textContent=n?.subtitle||'';
  $('lessonBody').replaceChildren();$('wordList').replaceChildren();$('fallbackList').replaceChildren();$('legend').replaceChildren();
  $('wordBox').hidden=!items.length;$('legend').hidden=!items.length;$('emptyLesson').hidden=!!n;$('edit').hidden=!n||!canEdit();$('fill').hidden=!canEdit();
  $('edit').onclick=$('fill').onclick=()=>location.hash='edit-'+d;
- if(n)$('lessonBody').append(formatBody(n.body,items));
+ if(n)$('lessonBody').append(formatBody(content.text,items,content.rules));
  for(const kind of kinds){const itemsOfKind=items.filter(o=>o.kind===kind);if(!itemsOfKind.length)continue;
   const flag=by('span',kindNames[kind],'term');flag.dataset.kind=kind;$('legend').append(flag);
   const group=by('div'),label=by('h3',kindNames[kind]),list=by('div',null,'pills');group.append(label,list);$('wordList').append(group);
@@ -2551,15 +2596,16 @@ let typingPreviewTimer;
 function renderTypingPreview(){
  if($('editor').hidden)return;
  const target=$('typingPreview'),title=$('titleText').value.trim(),body=$('bodyText').value.trim();
+ const corrected=parseCorrections($('pinyinCorrections').value);$('correctionStatus').textContent=corrected.error;scopedReading(target,corrected.rules);
  target.replaceChildren();
  if(title)target.append(by('p',title,'previewTitle'));
  if(body){
-  target.append(formatBody(body,[]));
+  target.append(formatBody(body,[],corrected.rules));
   for(const section of target.querySelectorAll('details'))section.open=true;
  }else if(!title)target.append(by('p','输入汉字后，拼音会显示在每个字上方。','muted'));
  rubyify(target);
 }
-for(const id of ['titleText','bodyText']){
+for(const id of ['titleText','bodyText','pinyinCorrections']){
  const input=$(id);
  const queuePreview=e=>{
   if(e.isComposing)return;
@@ -2568,7 +2614,7 @@ for(const id of ['titleText','bodyText']){
  };
  input.addEventListener('input',queuePreview);input.addEventListener('compositionend',queuePreview);
 }
-function edit(d){const n=entries()[d];editing=n?d:null;$('editTitle').textContent=n?'编辑教案':'新增教案';$('date').value=d;$('date').readOnly=!!n;$('titleText').value=n?.title||'';$('subText').value=n?.subtitle||'';$('bodyText').value=n?.body||'';const groups=getGroups(n);for(const kind of kinds)$('words-'+kind).value=groups[kind].join('\n');$('editorBack').href=n?'#cours-'+d:'#calendrier';$('formStatus').textContent='';renderTypingPreview()}
+function edit(d){const n=entries()[d];editing=n?d:null;$('editTitle').textContent=n?'编辑教案':'新增教案';$('date').value=d;$('date').readOnly=!!n;$('titleText').value=n?.title||'';$('subText').value=n?.subtitle||'';const content=extractCorrections(n?.body);$('bodyText').value=content.text;$('pinyinCorrections').value=content.rules.map(([word,py])=>word+' = '+py.join(' ')).join('\n');const groups=getGroups(n);for(const kind of kinds)$('words-'+kind).value=groups[kind].join('\n');$('editorBack').href=n?'#cours-'+d:'#calendrier';$('formStatus').textContent='';renderTypingPreview()}
 function route(){const hash=location.hash.slice(1),d=hash.slice(5);$('global').textContent='';const isL=hash.startsWith('cours-')&&validDate(hash.slice(6)),isE=hash.startsWith('edit-')&&validDate(d)&&canEdit();$('calendar').hidden=isL||isE;$('lesson').hidden=!isL;$('editor').hidden=!isE;if(isL)viewLesson(hash.slice(6));else if(isE)edit(d);else renderCalendar();window.scrollTo(0,0)}
 function persist(nextState){localStorage.setItem(storageKey,JSON.stringify(nextState));edits=nextState}
 const pinStorage='visdar-classes-pin-v1';
@@ -2686,7 +2732,11 @@ $('form').addEventListener('submit',async e=>{
  e.preventDefault();if(!canEdit()||publishBusy)return;const d=$('date').value,st=$('formStatus');
  if(!validDate(d)){st.textContent='请选择 2027 年 1 月 5 日起的周二。';return}
  if(!editing&&entries()[d]){st.textContent='这个日期已有教案。请打开那张便签后编辑，避免覆盖。';return}
- const n=clean({date:d,title:$('titleText').value,subtitle:$('subText').value,body:$('bodyText').value,groups:Object.fromEntries(kinds.map(kind=>[kind,$('words-'+kind).value.split(/[\n；;]/)]))});
+ const corrected=parseCorrections($('pinyinCorrections').value);
+ if(corrected.error){$('pinyinCorrections').closest('details').open=true;st.textContent=corrected.error;return}
+ const original=$('bodyText').value,body=corrected.rules.length?rulesStart+encodeURIComponent(JSON.stringify(corrected.rules))+']]\n'+original:original;
+ if(body.length>90000){st.textContent='正文与拼音纠正合计过长，请缩短后再保存。';return}
+ const n=clean({date:d,title:$('titleText').value,subtitle:$('subText').value,body,groups:Object.fromEntries(kinds.map(kind=>[kind,$('words-'+kind).value.split(/[\n；;]/)]))});
  if(!n){st.textContent='请填写课题。';return}
  if(official&&e.submitter?.id==='publishLesson'){
   publishBusy=true;$('publishLesson').disabled=$('saveDraft').disabled=true;st.textContent='正在发布到浏览版…';
