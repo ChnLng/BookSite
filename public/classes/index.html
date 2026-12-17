@@ -54,7 +54,7 @@ body.readOnly .editorOnly{display:none!important}
 </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="#calendrier" aria-label="周二时事教案"><img src="https://www.visdar.fr/images/logo.png" width="44" height="44" alt=""><span class="brandTitle">周二时事教案</span></a><div class="headActions"><button id="present">投影模式</button><button id="qrOpen">浏览二维码</button><button id="editorLock" class="editorOnly">编辑入口</button><button id="backup" class="editorOnly" hidden>备份</button><button id="add" class="primary editorOnly" hidden>＋ 新增教案</button></div></header>
+<header class="wrap"><a class="brand" href="#calendrier" aria-label="周二时事教案"><img src="https://www.visdar.fr/images/logo.png" width="44" height="44" alt=""><span class="brandTitle">周二时事教案</span></a><div class="headActions"><button id="present">投影模式</button><button id="qrOpen">浏览二维码</button><button id="editorLock" class="editorOnly">编辑入口</button><button id="backup" class="editorOnly" hidden>备份</button><button id="quickPin" class="editorOnly" hidden>设置本机 PIN</button><button id="add" class="primary editorOnly" hidden>＋ 新增教案</button></div></header>
 <main class="wrap">
 <section id="calendar">
   <div class="intro"><h1 class="fr" lang="fr">L’actualité du mardi</h1></div>
@@ -83,8 +83,8 @@ body.readOnly .editorOnly{display:none!important}
 </main>
 
 <dialog id="qrDialog"><h2>扫码浏览　Lecture seule</h2><p>此二维码只打开浏览版，不带密码，也不能编辑。仅显示已发布的教案。</p><canvas id="qrCanvas" width="216" height="216" aria-label="只读浏览二维码"></canvas><div class="actions"><a id="qrLink" class="plainLink" target="_blank" rel="noopener noreferrer">打开浏览版</a><button type="button" id="qrClose">关闭</button></div></dialog>
-<dialog id="unlockDialog"><h2>解锁编辑</h2><form id="unlockForm" class="stack"><div class="formline"><label for="editorKey">编辑密码</label><input id="editorKey" type="password" maxlength="128" autocomplete="off" required></div><p id="unlockStatus" class="status" role="status"></p><div class="actions"><button type="submit" class="primary" id="unlockSubmit">解锁</button><button type="button" id="unlockClose">取消</button></div></form></dialog>
-<dialog id="backupDialog"><h2>教案备份</h2><p>导出的是这个浏览器保存的教案。导入会合并日期；同一天以导入的版本为准。</p><div class="actions"><button id="export" class="primary">导出 JSON</button><button id="import">导入 JSON</button><button id="closeBackup">关闭</button></div><input id="file" type="file" accept=".json,application/json" hidden><p id="backupStatus" class="status" role="status"></p></dialog>
+<dialog id="unlockDialog"><h2>解锁编辑</h2><form id="unlockForm" class="stack"><div class="formline"><label id="unlockLabel" for="editorKey">编辑密码</label><input id="editorKey" type="password" maxlength="128" autocomplete="off" required></div><p id="unlockStatus" class="status" role="status"></p><div class="actions"><button type="submit" class="primary" id="unlockSubmit">解锁</button><button type="button" id="usePassword" hidden>改用原密码</button><button type="button" id="unlockClose">取消</button></div></form></dialog>
+<dialog id="pinDialog"><h2>设置本机 PIN</h2><form id="pinForm" class="stack"><p class="instructions">只在你自己的浏览器使用。清除网站数据或换浏览器后，可用原密码重新设置。</p><div class="formline"><label for="newPin">四位数字</label><input id="newPin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required></div><p id="pinStatus" class="status" role="status"></p><div class="actions"><button type="submit" class="primary" id="pinSave">保存 PIN</button><button type="button" id="pinForget" hidden>移除 PIN</button><button type="button" id="pinClose">取消</button></div></form></dialog><dialog id="backupDialog"><h2>教案备份</h2><p>导出的是这个浏览器保存的教案。导入会合并日期；同一天以导入的版本为准。</p><div class="actions"><button id="export" class="primary">导出 JSON</button><button id="import">导入 JSON</button><button id="closeBackup">关闭</button></div><input id="file" type="file" accept=".json,application/json" hidden><p id="backupStatus" class="status" role="status"></p></dialog>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2538,9 +2538,49 @@ function next(){const occupied=entries();return allDates().find(d=>!occupied[d])
 function edit(d){const n=entries()[d];editing=n?d:null;$('editTitle').textContent=n?'编辑教案':'新增教案';$('date').value=d;$('date').readOnly=!!n;$('titleText').value=n?.title||'';$('subText').value=n?.subtitle||'';$('bodyText').value=n?.body||'';const groups=getGroups(n);for(const kind of kinds)$('words-'+kind).value=groups[kind].join('\n');$('editorBack').href=n?'#cours-'+d:'#calendrier';$('formStatus').textContent=''}
 function route(){const hash=location.hash.slice(1),d=hash.slice(5);$('global').textContent='';const isL=hash.startsWith('cours-')&&validDate(hash.slice(6)),isE=hash.startsWith('edit-')&&validDate(d)&&canEdit();$('calendar').hidden=isL||isE;$('lesson').hidden=!isL;$('editor').hidden=!isE;if(isL)viewLesson(hash.slice(6));else if(isE)edit(d);else renderCalendar();window.scrollTo(0,0)}
 function persist(nextState){localStorage.setItem(storageKey,JSON.stringify(nextState));edits=nextState}
+const pinStorage='visdar-classes-pin-v1';
+const pinRe=/^[0-9]{4}$/;
+const canSavePin=()=>Boolean(window.crypto?.subtle)&&official&&!readOnly;
+const pinBytes=arr=>btoa(String.fromCharCode(...new Uint8Array(arr)));
+const readPinBytes=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+function storedPIN(){
+ try{const p=JSON.parse(localStorage.getItem(pinStorage));return p&&typeof p.salt==='string'&&typeof p.iv==='string'&&typeof p.data==='string'&&Number.isInteger(p.failures)?p:null}catch{return null}
+}
+async function derivePIN(value,salt){
+ const subtle=window.crypto.subtle;
+ const material=await subtle.importKey('raw',new TextEncoder().encode(value),'PBKDF2',false,['deriveKey']);
+ return subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+let pinMode=false;
+function setPINMode(on){
+ pinMode=on;const input=$('editorKey');input.value='';input.maxLength=on?4:128;
+ input.inputMode=on?'numeric':'text';$('unlockLabel').textContent=on?'本机四位 PIN':'编辑密码';$('usePassword').hidden=!on;
+}
+$('usePassword').onclick=()=>{setPINMode(false);$('unlockStatus').textContent='';$('editorKey').focus()};
+$('quickPin').onclick=()=>{
+ if(!editorKey||!canSavePin())return;
+ $('newPin').value='';$('pinStatus').textContent='';$('pinForget').hidden=!storedPIN();$('pinDialog').showModal();$('newPin').focus();
+};
+$('pinClose').onclick=()=>$('pinDialog').close();
+$('pinDialog').addEventListener('close',()=>{$('newPin').value=''});
+$('pinForget').onclick=()=>{try{localStorage.removeItem(pinStorage);$('pinDialog').close()}catch{$('pinStatus').textContent='无法移除本机 PIN。'}};
+$('pinForm').onsubmit=async e=>{
+ e.preventDefault();const pin=$('newPin').value,key=editorKey,out=$('pinStatus');
+ if(!key||!canSavePin()||!pinRe.test(pin)){out.textContent='请输入四位数字。';return}
+ $('pinSave').disabled=true;
+ try{
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const derived=await derivePIN(pin,salt),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},derived,new TextEncoder().encode(key));
+  if(editorKey!==key||!$('pinDialog').open)return;
+  localStorage.setItem(pinStorage,JSON.stringify({salt:pinBytes(salt),iv:pinBytes(iv),data:pinBytes(data),failures:0}));
+  $('pinDialog').close();
+ }catch{out.textContent='没有保存成功，原密码仍可使用。'}
+ finally{$('pinSave').disabled=false}
+};
 function refreshEditing(){
  for(const id of ['add','backup'])$(id).hidden=!canEdit();
  $('editorLock').hidden=!official||readOnly;
+ $('quickPin').hidden=!editorKey||!canSavePin();
  $('editorLock').textContent=editorKey?'锁定编辑':'编辑入口';
  $('publishLesson').hidden=!official;
  $('saveDraft').textContent=official?'保存草稿':'保存教案';
@@ -2561,14 +2601,40 @@ async function readPublished(){
 $('editorLock').onclick=()=>{
  if(readOnly||!official)return;
  if(editorKey){editorKey='';refreshEditing();if(location.hash.startsWith('#edit-'))location.hash='calendrier';else route();return}
- $('editorKey').value='';$('unlockStatus').textContent='';$('unlockDialog').showModal();$('editorKey').focus();
+ setPINMode(canSavePin()&&!!storedPIN());$('unlockStatus').textContent='';$('unlockDialog').showModal();$('editorKey').focus();
 };
 $('unlockClose').onclick=()=>{$('editorKey').value='';$('unlockDialog').close()};
+$('unlockDialog').addEventListener('close',()=>{$('editorKey').value=''});
 $('unlockForm').onsubmit=async e=>{
- e.preventDefault();if(readOnly||!official)return;const input=$('editorKey'),key=input.value.trim(),out=$('unlockStatus');
- if(!key)return;$('unlockSubmit').disabled=true;out.textContent='';
- try{await cloudEdit('verify',key);editorKey=key;input.value='';$('unlockDialog').close();refreshEditing();route()}
- catch(err){out.textContent=err.status===401||err.status===403?'密码不正确。':'暂时无法验证密码，请稍后重试。'}
+ e.preventDefault();if(readOnly||!official||$('unlockSubmit').disabled)return;
+ const input=$('editorKey'),out=$('unlockStatus'),given=input.value.trim(),usePIN=pinMode;
+ if(!given)return;
+ if(usePIN&&!pinRe.test(given)){out.textContent='请输入四位 PIN。';return}
+ if(!usePIN&&pinRe.test(given)){out.textContent='请先使用原编辑密码登录，再设置本机 PIN。';return}
+ $('unlockSubmit').disabled=true;out.textContent='';let key=given,box;
+ try{
+  if(usePIN){
+   box=storedPIN();
+   if(!box){setPINMode(false);out.textContent='请改用原编辑密码。';return}
+   try{
+    const derived=await derivePIN(given,readPinBytes(box.salt));
+    key=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:readPinBytes(box.iv)},derived,readPinBytes(box.data)));
+   }catch{
+    box.failures+=1;
+    if(box.failures>=5){localStorage.removeItem(pinStorage);setPINMode(false);out.textContent='PIN 输错五次，已移除。请用原编辑密码重新设置。'}
+    else{localStorage.setItem(pinStorage,JSON.stringify(box));out.textContent='PIN 不正确。'}
+    return;
+   }
+  }
+  await cloudEdit('verify',key);
+  if(!$('unlockDialog').open)return;
+  editorKey=key;
+  if(box?.failures){box.failures=0;try{localStorage.setItem(pinStorage,JSON.stringify(box))}catch{}}
+  $('unlockDialog').close();refreshEditing();route();
+ }catch(err){
+  if(usePIN&&err.status===401){try{localStorage.removeItem(pinStorage)}catch{}setPINMode(false);out.textContent='本机 PIN 已失效，请用原密码重新设置。'}
+  else out.textContent=err.status===401||err.status===403?'密码不正确。':'暂时无法解锁，请稍后重试。';
+ }
  finally{$('unlockSubmit').disabled=false}
 };
 $('qrOpen').onclick=()=>{
