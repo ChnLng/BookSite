@@ -18,6 +18,15 @@ ruby{ruby-position:over;ruby-align:center;white-space:nowrap}rt{font-size:.52em;
 .term[data-kind=place],.focusTerm[data-kind=place]{--term-bg:#dbeee7;--term-ink:#235a4a}
 .legend{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 1.15rem}.legend .term{font-size:.92em;pointer-events:none}
 .keywordFields .formline textarea{min-height:6rem}
+.bodyCompose{display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;min-width:0}
+.typingPreview{min-width:0;padding:.65rem .8rem;border:1px solid var(--edge);border-radius:.65rem;background:#fff}
+.typingPreview>summary{cursor:pointer;font-weight:650;line-height:1.75}
+.typingPreview>summary>span{display:inline-block;margin-inline-start:.35rem;color:var(--sub);font-weight:500}
+#typingPreview{max-height:23rem;overflow:auto;overscroll-behavior:contain}
+#typingPreview>nav{display:none}
+#typingPreview .previewTitle{margin:.48rem 0 .1rem;font-weight:800;overflow-wrap:anywhere}
+@media(min-width:920px){.bodyCompose{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+
 .keyGroups>div{margin:.65rem 0}.keyGroups h3{margin:.1rem 0 .45rem}
 
 #qrCanvas{display:block;width:min(216px,100%);height:auto;padding:0;background:#fff;margin:.65rem auto 1rem;image-rendering:pixelated}
@@ -75,7 +84,10 @@ body.readOnly .editorOnly{display:none!important}
   <form id="form" class="stack">
     <div class="twocol"><div class="formline"><label for="date">上课日期（周二）</label><input id="date" type="date" min="2027-01-05" required></div><div class="formline"><label for="titleText">课题</label><input id="titleText" maxlength="160" required placeholder="例如：今天的节日，在法国怎么过？"></div></div>
     <div class="formline"><label for="subText">法语标题（可选）</label><input id="subText" maxlength="200" placeholder="Titre en français"></div>
-    <div class="formline"><label for="bodyText">教案正文</label><textarea id="bodyText" maxlength="90000" placeholder="粘贴或撰写中法内容。不同段落之间留一空行。"></textarea></div>
+    <div class="bodyCompose">
+      <div class="formline"><label for="bodyText">教案正文</label><textarea id="bodyText" maxlength="90000" placeholder="粘贴或撰写中法内容。不同段落之间留一空行。"></textarea></div>
+      <details class="typingPreview" open><summary>拼音实时预览 <span lang="fr">Aperçu du pinyin</span></summary><div id="typingPreview" class="classBody"></div></details>
+    </div>
     <div class="formline"><span>课堂要问的重点</span><p class="instructions">每行一个词，或写「显示的词 | 更具体的搜索词」。未填的词不会加颜色。</p><div class="twocol keywordFields" id="keywordFields"></div></div>
     <p id="formStatus" class="status" role="status"></p><div class="actions"><button type="submit" id="saveDraft">保存草稿</button><button type="submit" id="publishLesson" class="primary">发布到浏览版</button></div>
   </form>
@@ -2535,7 +2547,28 @@ function viewLesson(d){const n=entries()[d],items=keywords(n);
  }
 }
 function next(){const occupied=entries();return allDates().find(d=>!occupied[d])||iso(new Date(+when(allDates().at(-1))+7*day))}
-function edit(d){const n=entries()[d];editing=n?d:null;$('editTitle').textContent=n?'编辑教案':'新增教案';$('date').value=d;$('date').readOnly=!!n;$('titleText').value=n?.title||'';$('subText').value=n?.subtitle||'';$('bodyText').value=n?.body||'';const groups=getGroups(n);for(const kind of kinds)$('words-'+kind).value=groups[kind].join('\n');$('editorBack').href=n?'#cours-'+d:'#calendrier';$('formStatus').textContent=''}
+let typingPreviewTimer;
+function renderTypingPreview(){
+ if($('editor').hidden)return;
+ const target=$('typingPreview'),title=$('titleText').value.trim(),body=$('bodyText').value.trim();
+ target.replaceChildren();
+ if(title)target.append(by('p',title,'previewTitle'));
+ if(body){
+  target.append(formatBody(body,[]));
+  for(const section of target.querySelectorAll('details'))section.open=true;
+ }else if(!title)target.append(by('p','输入汉字后，拼音会显示在每个字上方。','muted'));
+ rubyify(target);
+}
+for(const id of ['titleText','bodyText']){
+ const input=$(id);
+ const queuePreview=e=>{
+  if(e.isComposing)return;
+  clearTimeout(typingPreviewTimer);
+  typingPreviewTimer=setTimeout(renderTypingPreview,170);
+ };
+ input.addEventListener('input',queuePreview);input.addEventListener('compositionend',queuePreview);
+}
+function edit(d){const n=entries()[d];editing=n?d:null;$('editTitle').textContent=n?'编辑教案':'新增教案';$('date').value=d;$('date').readOnly=!!n;$('titleText').value=n?.title||'';$('subText').value=n?.subtitle||'';$('bodyText').value=n?.body||'';const groups=getGroups(n);for(const kind of kinds)$('words-'+kind).value=groups[kind].join('\n');$('editorBack').href=n?'#cours-'+d:'#calendrier';$('formStatus').textContent='';renderTypingPreview()}
 function route(){const hash=location.hash.slice(1),d=hash.slice(5);$('global').textContent='';const isL=hash.startsWith('cours-')&&validDate(hash.slice(6)),isE=hash.startsWith('edit-')&&validDate(d)&&canEdit();$('calendar').hidden=isL||isE;$('lesson').hidden=!isL;$('editor').hidden=!isE;if(isL)viewLesson(hash.slice(6));else if(isE)edit(d);else renderCalendar();window.scrollTo(0,0)}
 function persist(nextState){localStorage.setItem(storageKey,JSON.stringify(nextState));edits=nextState}
 const pinStorage='visdar-classes-pin-v1';
