@@ -2469,8 +2469,13 @@ function fitLessonTitle(){
  const title=$('lessonTitle'),label=title.firstElementChild,room=title.clientWidth;
  if(!label||!room)return;
  label.style.removeProperty('--fit-size');
- const natural=label.getBoundingClientRect().width;
- if(natural>room)label.style.setProperty('--fit-size',Math.floor(parseFloat(getComputedStyle(label).fontSize)*(room-2)/natural*100)/100+'px');
+ if(label.getBoundingClientRect().width<=room)return;
+ let low=1,high=parseFloat(getComputedStyle(label).fontSize);
+ for(let i=0;i<12;i++){
+  const size=(low+high)/2;label.style.setProperty('--fit-size',size+'px');
+  if(label.getBoundingClientRect().width<=room-2)low=size;else high=size;
+ }
+ label.style.setProperty('--fit-size',Math.floor(low*100)/100+'px');
 }
 if(window.ResizeObserver)new ResizeObserver(fitLessonTitle).observe($('lesson'));
 else window.addEventListener('resize',fitLessonTitle);
