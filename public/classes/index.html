@@ -39,6 +39,12 @@ body.readOnly .editorOnly{display:none!important}
 
 #lessonTitle{--heading-size:clamp(1.65rem,4vw,2.8rem);min-inline-size:0;white-space:nowrap}
 #lessonTitle>span{display:inline-block;font-size:var(--fit-size,var(--heading-size));vertical-align:top}
+.lessonTop{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(.35rem,2vw,.85rem)}
+.lessonTop>a{grid-column:1;grid-row:1;white-space:nowrap}
+.lessonTop>#edit{grid-column:2;grid-row:1;justify-self:start}
+.lessonTop>#lessonDate{grid-column:3;grid-row:1;justify-self:end;text-align:right;white-space:nowrap;font-size:clamp(.75rem,2.8vw,.9rem)}
+@media(max-width:520px){.lessonTop{grid-template-columns:auto minmax(0,1fr)}.lessonTop>#lessonDate{grid-column:2}.lessonTop>#edit{grid-column:1 / -1;grid-row:2}}
+
 
 </style>
 </head>
@@ -52,8 +58,8 @@ body.readOnly .editorOnly{display:none!important}
   <div class="footer editorOnly">浏览者只能阅读。编辑入口需要密码；保存草稿只留在本机，选择「发布到浏览版」才会让扫码的人看到。</div>
 </section>
 <section id="lesson" class="panel" hidden>
-  <div class="panelTop"><a href="#calendrier">返回便签</a><button id="edit" class="editorOnly">编辑本节</button></div>
-  <p id="lessonDate" class="date"></p><h1 id="lessonTitle"></h1><p id="lessonSub" class="frSub" lang="fr"></p>
+  <div class="panelTop lessonTop"><a href="#calendrier">返回便签</a><button id="edit" class="editorOnly">编辑本节</button><time id="lessonDate" class="date" lang="fr"></time></div>
+  <h1 id="lessonTitle"></h1><p id="lessonSub" class="frSub" lang="fr"></p>
   <div id="legend" class="legend" aria-label="颜色图例"></div><article id="lessonBody" class="classBody"></article>
   <section id="wordBox" class="keywordBox"><h2>关键词　Mots-clés</h2><p class="muted">彩色词直接打开 Google 搜索结果。需要 AI 解说时，可选下方的 Mode IA。</p><div id="wordList" class="keyGroups"></div><details id="fallback"><summary>Google Mode IA</summary><div id="fallbackList" class="pills keywords"></div></details></section>
   <div id="emptyLesson" hidden><p>还没有教案。</p><button id="fill" class="primary editorOnly">填写这节课</button></div>
@@ -2511,7 +2517,7 @@ if(window.ResizeObserver)new ResizeObserver(fitLessonTitle).observe($('lesson'))
 else window.addEventListener('resize',fitLessonTitle);
 document.fonts?.ready.then(fitLessonTitle);
 function viewLesson(d){const n=entries()[d],items=keywords(n);
- $('lessonDate').textContent=pretty.format(when(d));const heading=by('span',n?.title||'待备课');$('lessonTitle').replaceChildren(heading);rubyify(heading);fitLessonTitle();$('lessonSub').textContent=n?.subtitle||'';
+ $('lessonDate').textContent=pretty.format(when(d));$('lessonDate').dateTime=d;const heading=by('span',n?.title||'待备课');$('lessonTitle').replaceChildren(heading);rubyify(heading);fitLessonTitle();$('lessonSub').textContent=n?.subtitle||'';
  $('lessonBody').replaceChildren();$('wordList').replaceChildren();$('fallbackList').replaceChildren();$('legend').replaceChildren();
  $('wordBox').hidden=!items.length;$('legend').hidden=!items.length;$('emptyLesson').hidden=!!n;$('edit').hidden=!n||!canEdit();$('fill').hidden=!canEdit();
  $('edit').onclick=$('fill').onclick=()=>location.hash='edit-'+d;
