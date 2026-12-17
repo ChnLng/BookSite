@@ -26,6 +26,10 @@ body.readOnly .editorOnly{display:none!important}
 .note,.note>*{min-inline-size:0;max-inline-size:100%}
 .note b{display:block;width:100%;white-space:normal;overflow-wrap:anywhere}
 .note b .rubyUnit{display:inline-block;white-space:nowrap}
+[lang=zh-CN],.classBody,.note{line-break:strict}
+.classBody :is(p,summary,td,th),.note b{line-break:strict;overflow-wrap:normal;word-break:normal}
+.rubyUnit{display:inline-block;white-space:nowrap}
+
 #lessonTitle{--heading-size:clamp(1.65rem,4vw,2.8rem);min-inline-size:0;white-space:nowrap}
 #lessonTitle>span{display:inline-block;font-size:var(--fit-size,var(--heading-size));vertical-align:top}
 
@@ -2407,13 +2411,32 @@ const phoneticCache=new Map();
 function rubyify(root){
  if(!wholePinyin?.pinyin||!root)return;
  function add(node){
-  if(node.nodeType!==3||!node.parentElement||node.parentElement.closest('ruby,script,style,textarea,input,option,[data-no-pinyin]')||!/\p{Script=Han}/u.test(node.data))return;
+  if(node.nodeType!==3||!node.parentElement||node.parentElement.closest('ruby,script,style,textarea,input,option,[data-no-pinyin]'))return;
+  if(!/\p{Script=Han}/u.test(node.data)){
+   if(node.parentElement.closest('.classBody,.fr,.frSub')){
+    const fixed=node.data.replace(/[ \t\u00a0]+(?=[:;])/g,'\u202f');
+    if(fixed!==node.data)node.data=fixed;
+   }
+   return;
+  }
   const frag=document.createDocumentFragment();
-  for(const run of node.data.split(/(\p{Script=Han}+)/u)){
-   if(!run)continue;if(!/\p{Script=Han}/u.test(run)){frag.append(run);continue}
+  let lastRuby=null;
+  const onNote=!!node.parentElement.closest('.note b');
+  const group=(ruby,suffix='')=>{const unit=document.createElement('span');unit.className='rubyUnit';unit.append(ruby);if(suffix)unit.append(suffix);return unit};
+  for(let run of node.data.split(/(\p{Script=Han}+)/u)){
+   if(!run)continue;
+   if(!/\p{Script=Han}/u.test(run)){
+    const closing=lastRuby&&run.match(/^[ \t]*[，、。．：；,.:;]+/u);
+    if(closing){
+     if(onNote)lastRuby.parentElement.append(closing[0]);else lastRuby.replaceWith(group(lastRuby.cloneNode(true),closing[0]));
+     run=run.slice(closing[0].length);
+    }
+    if(run)frag.append(run.replace(/[ \t]+(?=[:;])/g,'\u202f'));
+    lastRuby=null;continue;
+   }
    const chars=[...run];let readings=phoneticCache.get(run);
    if(!readings){readings=wholePinyin.pinyin(run,{type:'array',toneType:'symbol'});if(phoneticCache.size<3000)phoneticCache.set(run,readings)}
-   for(let i=0;i<chars.length;i++){const ruby=document.createElement('ruby');ruby.append(chars[i]);const r=document.createElement('rt');const py=readings[i];r.textContent=py&&!/\p{Script=Han}/u.test(py)?py:'';ruby.append(r);if(node.parentElement.closest('.note b')){const unit=document.createElement('span');unit.className='rubyUnit';unit.append(ruby);frag.append(unit)}else frag.append(ruby)}
+   for(let i=0;i<chars.length;i++){const ruby=document.createElement('ruby');ruby.append(chars[i]);const r=document.createElement('rt');const py=readings[i];r.textContent=py&&!/\p{Script=Han}/u.test(py)?py:'';ruby.append(r);frag.append(onNote?group(ruby):ruby);lastRuby=ruby}
   }
   node.replaceWith(frag);
  }
