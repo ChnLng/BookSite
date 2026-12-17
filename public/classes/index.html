@@ -23,6 +23,10 @@ ruby{ruby-position:over;ruby-align:center;white-space:nowrap}rt{font-size:.52em;
 #qrCanvas{display:block;width:min(216px,100%);height:auto;padding:0;background:#fff;margin:.65rem auto 1rem;image-rendering:pixelated}
 .plainLink{color:var(--accent);font-weight:650}
 body.readOnly .editorOnly{display:none!important}
+.brandTitle{font-size:clamp(1.34rem,3.8vw,2.1rem);line-height:1.55;white-space:nowrap;letter-spacing:-.02em}
+#calendar .intro{padding-block:.15rem .65rem}
+#calendar .intro h1.fr{font:italic clamp(1.18rem,2.6vw,1.8rem)/1.22 Georgia,serif;letter-spacing:normal;margin:.25rem 0 .4rem}
+
 /* Keep annotated text inside the note without splitting a hanzi from its pinyin. */
 .note,.note>*{min-inline-size:0;max-inline-size:100%}
 .note b{display:block;width:100%;white-space:normal;overflow-wrap:anywhere}
@@ -50,10 +54,10 @@ body.readOnly .editorOnly{display:none!important}
 </style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="#calendrier"><img src="https://www.visdar.fr/images/logo.png" width="44" height="44" alt=""><span>Visd AR</span></a><div class="headActions"><button id="present">投影模式</button><button id="qrOpen">浏览二维码</button><button id="editorLock" class="editorOnly">编辑入口</button><button id="backup" class="editorOnly" hidden>备份</button><button id="add" class="primary editorOnly" hidden>＋ 新增教案</button></div></header>
+<header class="wrap"><a class="brand" href="#calendrier" aria-label="周二时事教案"><img src="https://www.visdar.fr/images/logo.png" width="44" height="44" alt=""><span class="brandTitle">周二时事教案</span></a><div class="headActions"><button id="present">投影模式</button><button id="qrOpen">浏览二维码</button><button id="editorLock" class="editorOnly">编辑入口</button><button id="backup" class="editorOnly" hidden>备份</button><button id="add" class="primary editorOnly" hidden>＋ 新增教案</button></div></header>
 <main class="wrap">
 <section id="calendar">
-  <div class="intro"><h1>周二时事教案</h1><span class="fr" lang="fr">L’actualité du mardi</span></div>
+  <div class="intro"><h1 class="fr" lang="fr">L’actualité du mardi</h1></div>
   <div class="bar"><div id="filters" class="pills" aria-label="按月份筛选"></div><span class="muted" id="counter"></span></div>
   <div id="cards" class="grid"></div>
   <div class="footer editorOnly">浏览者只能阅读。编辑入口需要密码；保存草稿只留在本机，选择「发布到浏览版」才会让扫码的人看到。</div>
