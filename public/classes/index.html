@@ -22,6 +22,13 @@ ruby{ruby-position:over;ruby-align:center;white-space:nowrap}rt{font-size:.52em;
 #qrCanvas{display:block;width:min(216px,100%);height:auto;padding:0;background:#fff;margin:.65rem auto 1rem;image-rendering:pixelated}
 .plainLink{color:var(--accent);font-weight:650}
 body.readOnly .editorOnly{display:none!important}
+/* Keep annotated text inside the note without splitting a hanzi from its pinyin. */
+.note,.note>*{min-inline-size:0;max-inline-size:100%}
+.note b{display:block;width:100%;white-space:normal;overflow-wrap:anywhere}
+.note b .rubyUnit{display:inline-block;white-space:nowrap}
+#lessonTitle{--heading-size:clamp(1.65rem,4vw,2.8rem);min-inline-size:0;white-space:nowrap}
+#lessonTitle>span{display:inline-block;font-size:var(--fit-size,var(--heading-size));vertical-align:top}
+
 </style>
 </head>
 <body>
@@ -2406,7 +2413,7 @@ function rubyify(root){
    if(!run)continue;if(!/\p{Script=Han}/u.test(run)){frag.append(run);continue}
    const chars=[...run];let readings=phoneticCache.get(run);
    if(!readings){readings=wholePinyin.pinyin(run,{type:'array',toneType:'symbol'});if(phoneticCache.size<3000)phoneticCache.set(run,readings)}
-   for(let i=0;i<chars.length;i++){const ruby=document.createElement('ruby');ruby.append(chars[i]);const r=document.createElement('rt');const py=readings[i];r.textContent=py&&!/\p{Script=Han}/u.test(py)?py:'';ruby.append(r);frag.append(ruby)}
+   for(let i=0;i<chars.length;i++){const ruby=document.createElement('ruby');ruby.append(chars[i]);const r=document.createElement('rt');const py=readings[i];r.textContent=py&&!/\p{Script=Han}/u.test(py)?py:'';ruby.append(r);if(node.parentElement.closest('.note b')){const unit=document.createElement('span');unit.className='rubyUnit';unit.append(ruby);frag.append(unit)}else frag.append(ruby)}
   }
   node.replaceWith(frag);
  }
@@ -2458,8 +2465,18 @@ function formatBody(text,items){const root=document.createDocumentFragment(),row
   if(raw.startsWith('#')){write();const h=by('h3');h.textContent=plain(raw.replace(/^#+\s*/,''));spot.append(h);continue}
   para.push(raw);
  }write();if(topics>1)root.prepend(anchors);return root}
+function fitLessonTitle(){
+ const title=$('lessonTitle'),label=title.firstElementChild,room=title.clientWidth;
+ if(!label||!room)return;
+ label.style.removeProperty('--fit-size');
+ const natural=label.getBoundingClientRect().width;
+ if(natural>room)label.style.setProperty('--fit-size',Math.floor(parseFloat(getComputedStyle(label).fontSize)*(room-2)/natural*100)/100+'px');
+}
+if(window.ResizeObserver)new ResizeObserver(fitLessonTitle).observe($('lesson'));
+else window.addEventListener('resize',fitLessonTitle);
+document.fonts?.ready.then(fitLessonTitle);
 function viewLesson(d){const n=entries()[d],items=keywords(n);
- $('lessonDate').textContent=pretty.format(when(d));$('lessonTitle').textContent=n?.title||'待备课';$('lessonSub').textContent=n?.subtitle||'';
+ $('lessonDate').textContent=pretty.format(when(d));const heading=by('span',n?.title||'待备课');$('lessonTitle').replaceChildren(heading);rubyify(heading);fitLessonTitle();$('lessonSub').textContent=n?.subtitle||'';
  $('lessonBody').replaceChildren();$('wordList').replaceChildren();$('fallbackList').replaceChildren();$('legend').replaceChildren();
  $('wordBox').hidden=!items.length;$('legend').hidden=!items.length;$('emptyLesson').hidden=!!n;$('edit').hidden=!n||!canEdit();$('fill').hidden=!canEdit();
  $('edit').onclick=$('fill').onclick=()=>location.hash='edit-'+d;
