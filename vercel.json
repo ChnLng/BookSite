@@ -228,6 +228,10 @@
   ],
   "rewrites": [
     {
+      "source": "/jeux/tulufan",
+      "destination": "/jeux/tulufan/index.html"
+    },
+    {
       "source": "/boards",
       "destination": "https://ink-gallery.prsg-ai-3422.chatgpt.site/"
     },
