@@ -57,3 +57,63 @@ ruby{font-family:"Visd Oasis Kai","KaiTi","Kaiti SC",serif}rt{font-family:system
   .brand{gap:5px;padding-inline:6px}
   .brand a{width:26px;height:26px}
 }
+/* Every dialog fits the viewport without scrolling. The panel stays put. */
+.panel.center,.panel.intro{overflow:clip}
+.panelFit{width:100%;min-width:0;transform-origin:top center;transform:scale(var(--fit-scale,1))}
+#bag:not([hidden]),.intro:not([hidden]){display:block;overflow:clip}
+#intro .panelFit{display:flex;align-items:center;gap:clamp(8px,2vw,16px)}
+#intro{height:min(205px,calc(54svh - 20px));min-height:0}
+#bag .panelContent{overflow:visible;scrollbar-gutter:auto}
+#mapCanvas{max-height:min(260px,43svh)}
+@media(max-height:520px) and (orientation:landscape){
+ .panel{padding-block:12px;padding-inline:16px}
+ #bag,#map,#menu{height:calc(100svh - 76px);top:55svh}
+ #intro{height:min(174px,calc(54svh - 12px))}
+ #mapCanvas{max-height:37svh}
+}
+/* The route stays in the corner while the cart is moving. */
+.mapDock{position:fixed;z-index:3;top:var(--map-top,75px);left:max(12px,env(safe-area-inset-left));width:clamp(163px,23vw,255px);pointer-events:none}
+.mapToggle{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;min-height:34px;padding:3px 10px;background:#1f372bdd;border-color:#deb77b8a;box-shadow:0 3px 13px #12221740;font-size:.81rem}
+#mapGlyph{font-size:1.04em}
+.mapBody{pointer-events:none;margin-top:3px;padding:4px 5px 5px;background:#233b30ed;border:1px solid #d5aa727f;border-radius:10px;overflow:clip;box-shadow:0 8px 20px #14281e50}
+.mapDock #mapCanvas{display:block;width:100%;height:auto;max-height:none;object-fit:contain;margin:0;border-radius:6px;aspect-ratio:510/228}
+.mapDock #mapLegend{margin:4px 2px 0;font-size:clamp(.65rem,1.26vw,.76rem);line-height:1.15;overflow-wrap:normal}
+@media(max-width:500px){.mapDock{width:clamp(145px,44vw,175px)}}
+@media(max-height:360px) and (orientation:landscape){.mapDock{width:152px}.mapDock #mapLegend{display:none}}
+#menu,#intro,#bag{overflow:clip;scrollbar-gutter:auto}
+#map.mapDock{height:auto;max-height:none;overflow:clip}
+#map.mapDock{top:var(--map-top,75px)}
+/* A bare speaker icon next to pinyin, with a larger invisible hit area. */
+.tile,.slotContainer,.slot{position:relative}
+.slotContainer>.slot{width:100%}
+.sound-button{position:absolute;z-index:2;top:3px;left:calc(50% + .87em);width:23px;height:24px;min-height:0;padding:4px;background:none;border:0;border-radius:4px;color:#ffdda4;display:grid;place-items:center;touch-action:manipulation}
+.sound-button svg{width:14px;height:14px;display:block}
+.sound-button:hover{background:none;color:#fff4d8}
+.sound-button:active{color:#fff}
+.inventoryTile{padding:0}
+.inventoryTile .tilePick{display:block;width:100%;height:100%;min-height:0;padding:8px 7px;border:0;background:none;color:inherit;font-weight:400;border-radius:inherit}
+.inventoryTile:has([aria-pressed=true]){background:#72512e;border-color:#ffdc94}
+.soundCredits{display:inline-block;margin-top:8px;font-size:.73rem;color:#ffe1a3}
+@media(max-width:500px){
+ .inventoryTile .tilePick{padding:5px}
+ .tile,.slot{min-width:53px}
+ .sound-button{left:calc(50% + .79em);width:20px;padding:3px}
+ .sound-button svg{width:13px;height:13px}
+}
+@media(max-height:520px) and (orientation:landscape) and (min-width:485px){
+ #bag .panelContent{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);align-items:start;gap:4px 11px}
+ #bag .panelTop h2{font-size:1.04rem}#bag .panelTop button{min-height:32px;width:32px;font-size:1.15rem}
+ #bag #hint,#bag .resultList{grid-column:1/-1;margin:0}
+ #bag #hint{min-block-size:0;font-size:.77rem}
+ #bag .resultList{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #bag .equation{grid-column:1;max-width:none;gap:4px;margin:0}
+ #bag .slot,#bag .tile{min-width:0}
+ #bag .tile,#bag .tilePick{padding:3px}
+ #bag .tile ruby,#bag .slot ruby{font-size:1.28rem}
+ #bag .tile small,#bag .slot small{font-size:.57rem;line-height:1.05;overflow-wrap:anywhere;margin-top:3px}
+ #bag .slot{min-height:57px}
+ #bag .sound-button{left:calc(50% + .60em);top:1px;width:17px;padding:1px;height:18px}
+ #bag .sound-button svg{width:11px;height:11px}
+ #bag #inventory{grid-column:2;grid-row:3 / span 2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0}
+ #bag #clear{grid-column:1;justify-self:start;margin:0;min-height:29px;font-size:.69rem;padding:4px 7px}
+}

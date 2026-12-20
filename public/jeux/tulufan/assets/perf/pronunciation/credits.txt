@@ -1,0 +1,19 @@
+Audio-CMN (2015) — Chen Wang (speaker), Hugo Pierre Lopez (project and audio preparation).
+Source: https://github.com/hugolpz/audio-cmn
+License: Creative Commons Attribution-ShareAlike 4.0 International
+License text: https://creativecommons.org/licenses/by-sa/4.0/
+The published MP3 files are unmodified. Local filenames are shortened.
+
+Recordings:
+cao3.mp3 (cǎo): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cao3.mp3
+hua4.mp3 (huà): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-hua4.mp3
+mu4.mp3 (mù): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-mu4.mp3
+tian2.mp3 (tián): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-tian2.mp3
+zao3.mp3 (zǎo): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-zao3.mp3
+cai3.mp3 (cǎi): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cai3.mp3
+ming2.mp3 (míng): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-ming2.mp3
+hua1.mp3 (huā): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-hua1.mp3
+miao2.mp3 (miáo): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-miao2.mp3
+cai4.mp3 (cài): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cai4.mp3
+meng2.mp3 (méng): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-meng2.mp3
+lin2.mp3 (lín): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-lin2.mp3
