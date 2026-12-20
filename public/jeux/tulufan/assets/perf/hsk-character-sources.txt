@@ -1,8 +1,0 @@
-Turpan - La clé de l'herbe | Lexical sources
-Character levels: Chinese Test HSK Exam Syllabus, published November 2025 / implementation July 2026.
-https://download.chinesetest.cn/newhsk-site/Syllabus/H_DG_1110.pdf
-The internal sources compared for this subset were Visd AR's red-lantern data and its complete HSK 1–6 character tables. The 31 taught characters belong to Kangxi radical 140 (艹 at the top); this is not a list of words containing the stroke pattern. Readings are selected for the words taught, not exhaustive historical readings.
-Radical identification was checked against the Unicode Character Database (Unihan, kRSUnicode, Unicode 17).
-https://unicode.org/reports/tr38/
-https://www.unicode.org/license.txt
-The short French and English teaching glosses and graphic split cards are maintained locally in grass-hsk.mjs.

@@ -1,0 +1,5 @@
+Turpan - La clé de l'herbe | Lexical sources
+This game includes a selection of sinogrammes with the radical 艹. Play levels, short teaching glosses and graphic split cards are maintained by Visd AR.
+Radical identification was checked against the Unicode Character Database (Unihan, kRSUnicode, Unicode 17).
+https://unicode.org/reports/tr38/
+https://www.unicode.org/license.txt
