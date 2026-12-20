@@ -289,11 +289,37 @@ export function startHomeScene(root, { tools, books, activeIndex: initial, selec
     const [insideCover, firstRight, secondLeft, secondRight] = book.pages;
     const base = artwork(secondRight);
     base.className = 'float-base';
+    const right = artwork(firstRight);
+    const left = artwork(secondLeft);
+    const inside = artwork(insideCover);
     const page = element('div', 'float-sheet second');
-    page.append(artwork(firstRight), artwork(secondLeft));
+    page.append(right, left);
     const cover = element('div', 'float-sheet cover');
-    cover.append(artwork(book.image), artwork(insideCover));
+    cover.append(artwork(book.image), inside);
     binding.append(base, page, cover);
+    // Flat spreads share one bitmap. The gutter has no gap even when drift puts
+    // the book on a fractional screen pixel; only the turning leaves remain 3D.
+    function joinSpread(leftPage, rightPage, timing) {
+      const canvas = element('canvas', 'float-spread ' + timing);
+      const width = 427, height = 640;
+      canvas.width = width * 2;
+      canvas.height = height;
+      canvas.setAttribute('aria-hidden', 'true');
+      binding.append(canvas);
+      void Promise.all([leftPage.decode(), rightPage.decode()]).then(() => {
+        if (!float.isConnected || controller.signal.aborted) return;
+        const ctx = canvas.getContext('2d', { alpha: false });
+        if (!ctx) return;
+        ctx.drawImage(leftPage, 0, 0, width, height);
+        ctx.drawImage(rightPage, width, 0, width, height);
+        const clock = float.getAnimations().find((animation) => animation.animationName === 'visd-float-book');
+        const elapsed = typeof clock?.currentTime === 'number' ? clock.currentTime : 0;
+        canvas.style.animationDelay = '-' + elapsed + 'ms';
+        canvas.classList.add('is-ready');
+      }).catch(() => { /* Keep the original page layers if a sample cannot load. */ });
+    }
+    joinSpread(inside, right, 'first');
+    joinSpread(left, base, 'last');
     float.append(binding);
     listen(float, 'animationend', (event) => {
       if (event.target !== float || event.animationName !== 'visd-float-book' || !float.isConnected) return;

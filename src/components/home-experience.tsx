@@ -85,7 +85,7 @@ export function HomeExperience({ tools, books, latest, links }: HomeExperiencePr
   useEffect(() => {
     const node = root.current;
     if (!node) return;
-    const modulePath = "/home/scene.js";
+    const modulePath = "/home/scene.js?v=spread-join";
     let disposed = false;
     let cleanup: (() => void) | undefined;
     void import(/* webpackIgnore: true */ modulePath).then(({ startHomeScene }: { startHomeScene: StartScene }) => {
@@ -150,7 +150,20 @@ export function HomeExperience({ tools, books, latest, links }: HomeExperiencePr
     <div className="visd-home" ref={root} onKeyDown={(event) => { if (event.key === "Escape" && drawerOpen) closeDrawer(); }}>
       <div id="pointer-light" aria-hidden="true" />
       <header className="top">
-        <a className="brand" href="#accueil">
+        <a
+          className="brand"
+          href="/"
+          aria-label={t("Visd AR · Accueil", "Visd AR · Home")}
+          onClick={(event) => {
+            if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            if (window.location.search || window.location.hash) {
+              window.history.replaceState(window.history.state, "", "/");
+            }
+            window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+            window.location.reload();
+          }}
+        >
           <Artwork image="/images/logo.png" />
           <span>Visd <span className="brand-ar">AR</span><small>{t("Hub bilingue 🇨🇳 Chinois - Français 🇫🇷", "Bilingual hub 🇨🇳 Chinese – French 🇫🇷")}</small></span>
         </a>

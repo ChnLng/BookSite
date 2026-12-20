@@ -106,6 +106,14 @@
 .visd-home .float-sheet img:last-child { transform: rotateY(180deg); }
 .visd-home .float-sheet.second { animation: visd-turn-page 12s ease-in-out both; z-index: 2; }
 .visd-home .float-sheet.cover { z-index: 3; animation: visd-turn-cover 12s ease-in-out both, visd-cover-stack 12s step-end both; }
+.visd-home .float-spread {
+  position: absolute; top: 0; left: -100%; width: 200%; max-width: none; height: 100%;
+  opacity: 0; transform: translateZ(.62px); z-index: 4; pointer-events: none;
+}
+.visd-home .float-spread.first.is-ready { animation: visd-flat-first 12s step-end both; }
+.visd-home .float-spread.last.is-ready { animation: visd-flat-last 12s step-end both; }
+@keyframes visd-flat-first { 0% { opacity: 0; } 41% { opacity: 1; } 49%,100% { opacity: 0; } }
+@keyframes visd-flat-last { 0% { opacity: 0; } 79%,100% { opacity: 1; } }
 @keyframes visd-cover-stack { 0% { z-index: 3; } 50%,100% { z-index: 1; } }
 @keyframes visd-float-book {
   0%,100% { opacity: 0; }

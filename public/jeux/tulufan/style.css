@@ -33,3 +33,6 @@ ruby{font-family:"Visd Oasis Kai","KaiTi","Kaiti SC",serif}rt{font-family:system
   #intro{top:35svh;max-height:calc(65svh - 13px)}
   #hint{min-block-size:4.35em}
 }
+#bag:not([hidden]){display:flex;flex-direction:column;overflow:hidden}
+#bag .panelTop{flex:none;padding-bottom:5px}
+#bag .panelContent{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 2px 3px}
