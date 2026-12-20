@@ -19,3 +19,17 @@ button{color:inherit;cursor:pointer;background:#293f34;border:1px solid #f4cf996
 @media(prefers-reduced-motion:reduce){.intro{animation:none}}
 @font-face{font-family:"Visd Oasis Kai";src:url("/jeux/tulufan/assets/perf/tulufan-kai.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+5316,U+5410,U+65E9,U+660E,U+6728,U+6797,U+7530,U+756A,U+8279,U+82B1,U+82D7,U+8349,U+83DC,U+840C,U+91C7,U+9C81}
 ruby{font-family:"Visd Oasis Kai","KaiTi","Kaiti SC",serif}rt{font-family:system-ui,sans-serif}
+/* A dialog keeps its size and anchor when a hint wraps or the result changes. */
+.center{top:50svh;max-height:none;scrollbar-gutter:stable;overscroll-behavior:contain}
+#bag{height:min(554px,calc(100svh - 102px));overflow-y:auto}
+#menu{height:min(346px,calc(100svh - 102px));overflow-y:auto}
+#map{height:min(422px,calc(100svh - 102px));overflow-y:auto}
+#intro{top:46svh;min-height:min(188px,calc(100svh - 190px));max-height:calc(54svh - 13px);overflow:auto}
+#hint{min-block-size:3.1em}
+@media(max-width:500px){
+  #bag{height:min(580px,calc(100svh - 104px))}
+  #menu{height:min(375px,calc(100svh - 104px))}
+  #map{height:min(375px,calc(100svh - 104px))}
+  #intro{top:35svh;max-height:calc(65svh - 13px)}
+  #hint{min-block-size:4.35em}
+}
