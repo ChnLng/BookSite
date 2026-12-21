@@ -7,7 +7,7 @@
   <meta name="description" content="Explorez les jeux de Visd AR. Entrez dans l’oasis de Turpan pour une promenade à la recherche de composants de sinogrammes.">
   <title>Galerie des jeux | Visd AR</title>
   <link rel="icon" href="/images/logo.png">
-  <link rel="stylesheet" href="/jeux/gallery.css?v=1">
+  <link rel="stylesheet" href="/jeux/gallery.css?v=2">
 </head>
 <body>
   <main>
@@ -18,19 +18,26 @@
         <h1>Galerie des jeux</h1>
       </div>
     </header>
-    <section class="grid" aria-label="Turpan et ses paysages">
-      <a class="tile playable" href="/jeux/tulufan">
-        <img src="/jeux/thumbs/01-turpan.webp" alt="Vue de l’oasis entière en miniature, posée sur un socle" width="872" height="592" fetchpriority="high">
-        <div class="caption"><div><h2><ruby>吐<rt>tǔ</rt></ruby><ruby>鲁<rt>lǔ</rt></ruby><ruby>番<rt>fān</rt></ruby><span>Turpan</span></h2><p>La clé de l’herbe</p></div><span class="cta" aria-hidden="true">Entrer <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M2.5 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+    <section class="grid" aria-label="Collection de jeux">
+      <a class="tile playable" href="/jeux/tulufan" aria-label="Entrer dans Turpan, La clé de l’herbe">
+        <img src="/jeux/thumbs/01-turpan-transparent.webp" alt="" width="872" height="592" fetchpriority="high">
+        <canvas aria-hidden="true"></canvas>
       </a>
-      <figure class="tile"><img src="/jeux/thumbs/02-treille.webp" alt="" width="872" height="592"><figcaption class="caption"><h2>Le chemin sous la treille</h2><p>Vue de Turpan</p></figcaption></figure>
-      <figure class="tile"><img src="/jeux/thumbs/03-canal.webp" alt="" width="872" height="592"><figcaption class="caption"><h2>Le canal de l’oasis</h2><p>Vue de Turpan</p></figcaption></figure>
-      <figure class="tile"><img src="/jeux/thumbs/04-sechoir.webp" alt="" width="872" height="592"><figcaption class="caption"><h2>Le séchoir à raisins</h2><p>Vue de Turpan</p></figcaption></figure>
-      <figure class="tile"><img src="/jeux/thumbs/05-cour.webp" alt="" width="872" height="592" loading="lazy"><figcaption class="caption"><h2>Les jarres de la cour</h2><p>Vue de Turpan</p></figcaption></figure>
-      <figure class="tile"><img src="/jeux/thumbs/06-vignes.webp" alt="" width="872" height="592" loading="lazy"><figcaption class="caption"><h2>Le jardin des vignes</h2><p>Vue de Turpan</p></figcaption></figure>
-      <figure class="tile"><img src="/jeux/thumbs/07-fleurs.webp" alt="" width="872" height="592" loading="lazy"><figcaption class="caption"><h2>Les fleurs du sentier</h2><p>Vue de Turpan</p></figcaption></figure>
-      <figure class="tile"><img src="/jeux/thumbs/08-verger.webp" alt="" width="872" height="592" loading="lazy"><figcaption class="caption"><h2>Le verger</h2><p>Vue de Turpan</p></figcaption></figure>
+      <div class="tile empty" aria-hidden="true"></div>
+      <div class="tile empty" aria-hidden="true"></div>
+      <div class="tile empty" aria-hidden="true"></div>
+      <div class="tile empty" aria-hidden="true"></div>
+      <div class="tile empty" aria-hidden="true"></div>
+      <div class="tile empty" aria-hidden="true"></div>
+      <div class="tile empty" aria-hidden="true"></div>
     </section>
   </main>
+  <script type="module">
+    const card=document.querySelector('.playable');
+    let ready;
+    const enter=()=>{ ready ??= import('/jeux/gallery-preview.js?v=2').then(m=>m.mount(card)).catch(()=>{ready=null}); };
+    card.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')enter()});
+    card.addEventListener('focus',enter);
+  </script>
 </body>
 </html>
