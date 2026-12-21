@@ -12,8 +12,8 @@ button{color:inherit;cursor:pointer;background:#293f34;border:1px solid #f4cf996
 .center{position:fixed;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);width:min(94vw,630px);max-height:calc(100dvh - 100px);overflow:auto}
 .eyebrow{font-size:.77rem;letter-spacing:.14em;color:var(--gold)}h1,h2,p{margin:0}h1{font-size:clamp(1.7rem,5vw,3rem);line-height:1.2;font-family:Georgia,serif;font-weight:500;margin:18px 0 14px}h1 span{display:block;font-size:.7em;margin-top:8px}h2{font-size:1.3rem}rt{font-size:.51em;font-weight:400;color:#ffe1a3}p{margin-top:8px}.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.small{font-size:.85rem;color:#f2deb9}.intro{position:fixed;left:clamp(12px,7vw,100px);top:45%;z-index:4;width:min(90vw,455px);display:flex;gap:16px;align-items:center;animation:intro .45s ease-out}.intro button{margin-top:12px}@keyframes intro{from{transform:translateX(-22px);opacity:0}to{transform:none;opacity:1}}
 #hud{position:fixed;z-index:3;right:12px;bottom:max(15px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:5px;padding:5px;max-width:65vw}#hud button{font-size:.88rem}
-#touch{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(15px,env(safe-area-inset-bottom));z-index:6;display:grid;grid-template-columns:repeat(3,44px);gap:4px;padding:5px;touch-action:none;-webkit-touch-callout:none}
-#touch button{width:44px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;line-height:1;font-size:1.35rem;user-select:none;-webkit-user-select:none;touch-action:none}
+#touch{position:fixed;left:var(--ride-left);bottom:var(--ride-bottom);z-index:6;display:grid;grid-template-columns:repeat(3,var(--drive-key));gap:var(--drive-gap);padding:6px;touch-action:none;-webkit-touch-callout:none}
+#touch button{width:var(--drive-key);height:var(--drive-key);min-height:var(--drive-key);padding:0;display:grid;place-items:center;line-height:1;font-size:clamp(1.45rem,calc(var(--usable-width) * .058),2rem);user-select:none;-webkit-user-select:none;touch-action:none}
 #touch [data-key="ArrowUp"]{grid-column:2;background:#f8cc8d;color:#292821}
 #touch [data-key="ArrowLeft"]{grid-column:1;grid-row:2}
 #touch [data-key="ArrowDown"]{grid-column:2;grid-row:2}
@@ -209,4 +209,18 @@ ruby,.component-shape{font-family:"Visd Oasis Characters","Visd Oasis Kai","KaiT
 .contextForm{display:inline-block;width:1em;height:.87em;fill:currentColor;vertical-align:-.045em;overflow:visible}.hskCard .contextForm{width:1.04em;height:.91em}.partTip .contextForm{width:1.32em;height:1.1em}
 .tile .glyph-reading>.componentGroup>.contextForm,.slot .glyph-reading>.componentGroup>.contextForm{width:1.75rem;height:1.48rem}
 
-@media (max-width:500px){#hud{right:max(10px,env(safe-area-inset-right));max-width:calc(100vw - 172px - max(10px,env(safe-area-inset-right)) - env(safe-area-inset-left));justify-content:flex-end}}
+/* Keep the pad inside the part of the screen the player actually sees. */
+:root{
+ --usable-width:calc(var(--visible-width,100vw) - env(safe-area-inset-left) - env(safe-area-inset-right));
+ --drive-key:clamp(54px,calc(var(--usable-width) * .15),66px);
+ --drive-gap:6px;
+ --pad-width:calc(3 * var(--drive-key) + 2 * var(--drive-gap) + 14px);
+ --ride-left:calc(var(--view-left,0px) + 17px + env(safe-area-inset-left));
+ --ride-right:calc(var(--view-right,0px) + 17px + env(safe-area-inset-right));
+ --ride-bottom:calc(var(--view-bottom,0px) + 20px + env(safe-area-inset-bottom));
+}
+@media (max-width:849px), (any-pointer:coarse){
+ #hud{right:var(--ride-right);bottom:var(--ride-bottom);max-width:calc(var(--usable-width) - var(--pad-width) - 46px);justify-content:flex-end}
+ #notice{bottom:calc(var(--ride-bottom) + 2 * var(--drive-key) + var(--drive-gap) + 21px)}
+}
+:root[data-tight-ride] #hud{bottom:calc(var(--ride-bottom) + 2 * var(--drive-key) + var(--drive-gap) + 22px);max-width:calc(var(--usable-width) - 34px)}
