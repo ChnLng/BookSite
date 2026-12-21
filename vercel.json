@@ -228,6 +228,10 @@
   ],
   "rewrites": [
     {
+      "source": "/jeux",
+      "destination": "/jeux/index.html"
+    },
+    {
       "source": "/jeux/tulufan",
       "destination": "/jeux/tulufan/index.html"
     },
