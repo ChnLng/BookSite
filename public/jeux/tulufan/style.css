@@ -226,3 +226,84 @@ ruby,.component-shape{font-family:"Visd Oasis Characters","Visd Oasis Kai","KaiT
  #notice{bottom:calc(var(--ride-bottom) + var(--stick-size) + 21px)}
 }
 :root[data-tight-ride] #hud{bottom:calc(var(--ride-bottom) + var(--stick-size) + 22px);max-width:calc(var(--usable-width) - 34px)}
+
+/* Large touch controls and the same agate panel for stage selection. */
+.brand .game-name{font-size:clamp(20px,2rem,30px)}
+.brand .game-name>.game-hanzi{font-size:.94em}
+.game-name>#brandName{font-size:.67em}
+h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
+.game-name>#title{font-size:.60em}
+#rankSelect{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:76px;width:auto;max-width:none;min-height:44px;padding:2px 9px;margin-left:3px;font-size:1rem}
+#rankSelect>span{display:inline;margin:0;font:inherit;color:#ffe1a3}
+#rankSelect ruby{white-space:nowrap;line-height:1.04}
+#rankDialog{height:min(278px,calc(100svh - 104px));z-index:7}
+#rankOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#rankOptions .stageTile{min-height:76px;display:grid;place-content:center;row-gap:5px}
+#rankOptions .stageTile ruby{font-size:1.55rem}
+#rankOptions .stageTile small{font-size:.85rem}
+#rankOptions .stageTile[aria-pressed=true]{background:#72512e;border-color:#ffdc94}
+#hskLevels button{min-height:44px}
+#hud{align-items:center}
+.hudSecondary{display:flex;gap:5px}
+#bagBtn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:6px 12px;color:#ffe3a5;border-color:#c49c64;background:linear-gradient(125deg,#615333,#32483b)}
+#bagBtn[data-coach]{outline:2px solid #ffdc94;outline-offset:2px}
+#bagBtn b{font-variant-numeric:tabular-nums}
+#bagCoach{position:fixed;z-index:4;right:var(--ride-right);bottom:calc(var(--ride-bottom) + 71px);width:min(280px,calc(var(--usable-width) - 34px));padding:10px 13px;border-radius:13px;font-size:.88rem;line-height:1.35;pointer-events:none}
+#bagCoach strong{color:#ffd99d}
+#bagCoach[data-phase=open]::after{position:absolute;content:"";bottom:-6px;right:27px;width:10px;height:10px;transform:rotate(45deg);border-right:1px solid #d59b5e;border-bottom:1px solid #d59b5e;background:#243427}
+@media(min-width:850px) and (any-pointer:fine) and (not (any-pointer:coarse)){#bagCoach[data-phase=open]::after{right:auto;left:46px}}
+@media(max-width:849px),(any-pointer:coarse){
+ :root{--stick-size:clamp(162px,calc(var(--usable-width) * .53),196px)}
+ #hud{flex-direction:column;align-items:stretch;max-width:none;width:max(112px,min(170px,calc(var(--usable-width) - var(--stick-size) - 42px)))}
+ #hud button{min-height:44px}
+ #hud #bagBtn{min-height:60px;font-size:clamp(.88rem,3.7vw,1.08rem);padding:4px;gap:5px}
+ #hud .hudSecondary button{flex:1;min-width:0;padding:3px;font-size:clamp(.64rem,2.7vw,.87rem)}
+ #bagCoach{bottom:calc(var(--ride-bottom) + 132px);width:min(238px,calc(var(--usable-width) - 34px))}
+ .mapDock{width:clamp(176px,55vw,254px)}
+ .mapToggle{min-height:43px;padding:4px 12px;font-size:.91rem}
+ .mapDock #mapLegend{font-size:.75rem}
+}
+@media(max-width:560px){
+ header{gap:5px}
+ .brand:has(#rankSelect:not([hidden])){gap:6px}
+ .brand .game-name,.brand:has(#rankSelect:not([hidden])) .game-name{font-size:clamp(17px,5.6vw,25px);column-gap:.38em}
+ .brand:has(#rankSelect:not([hidden])) #brandName,.brand #brandName{font-size:clamp(11px,3.36vw,17px)}
+ .brand:has(#rankSelect:not([hidden])) a{width:25px;height:25px}
+ .langs button{min-width:32px;padding-inline:5px}
+ #rankSelect{min-width:55px;min-height:37px;font-size:.84rem;margin-left:4px;padding-inline:5px}
+ h1.game-name{font-size:clamp(1.75rem,7.1vw,2.5rem)}
+}
+@media(max-width:460px){
+ .brand:has(#rankSelect:not([hidden])) .game-name{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;row-gap:3px}
+ #rankSelect{grid-column:2;justify-self:start;margin-left:0;min-height:34px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ :root{--stick-size:clamp(127px,calc(var(--visible-height,100svh) * .46),190px);--ride-bottom:calc(var(--view-bottom,0px) + 13px + env(safe-area-inset-bottom))}
+ .mapDock{width:clamp(160px,calc(var(--visible-height,100svh) * .56),240px)}
+ .mapDock #mapLegend{display:none}
+ .mapToggle{min-height:38px}
+ #rankDialog{height:min(260px,calc(100svh - 82px));top:55svh}
+ #rankOptions .stageTile{min-height:63px}
+}
+:root[data-tight-ride]{--stick-size:clamp(115px,calc(var(--usable-width) * .50),162px)}
+:root[data-tight-ride] #hud{bottom:calc(var(--ride-bottom) + var(--stick-size) + 12px)}
+:root[data-tight-ride] #bagCoach{bottom:calc(var(--ride-bottom) + var(--stick-size) + 144px)}
+@media(max-width:849px),(any-pointer:coarse){.mapDock{width:clamp(182px,55vw,254px)}}
+@media(max-height:500px) and (orientation:landscape){.mapDock{width:clamp(177px,calc(var(--visible-height,100svh) * .56),240px)}}
+/* Steering has its own high-contrast palette, separate from the scenery HUD. */
+#touch{border:1.5px solid #ace9f4;background:#0b1c35;box-shadow:0 6px 22px #091a2cb2}
+#joystick{background:radial-gradient(circle,#304b77 0 34%,#20365c 35% 64%,#112445 65%);box-shadow:inset 0 0 0 5px #83d6ec50}
+.stick-axis{color:#f5fcff;font-weight:840;text-shadow:0 1px 2px #071729}
+.stick-axis.north{color:#f5fcff}
+.stick-thumb{border:2px solid #ecfdff;background:radial-gradient(circle at 34% 26%,#ecfdff 0,#abdff0 45%,#76b6d5 100%);box-shadow:0 4px 11px #07182ebf,inset 0 0 0 4px #578eae50}
+#joystick[data-active] .stick-thumb{background:radial-gradient(circle at 34% 26%,#fff 0,#bceefa 46%,#79bbdc 100%)}
+@media(max-width:385px){
+ header .langs{flex-direction:column;gap:2px}
+ header .langs button{min-width:36px;min-height:36px;padding:3px 5px}
+ .brand:has(#rankSelect:not([hidden])) #brandName,.brand #brandName{font-size:clamp(10px,3.8vw,13px)}
+}
+@media(max-width:385px){
+ h1.game-name{font-size:clamp(1.47rem,7.2vw,1.77rem);gap:.39em}
+}
+
+@media(min-width:561px){#menu{width:min(94vw,680px)}}
