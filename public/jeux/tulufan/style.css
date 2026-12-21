@@ -193,7 +193,6 @@ ruby,.component-shape{font-family:"Visd Oasis Characters","Visd Oasis Kai","KaiT
 
 #rankSelect{pointer-events:auto;cursor:pointer;min-height:30px}
 .componentGroup{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;white-space:nowrap}
-.componentGroup>span[aria-hidden]{color:#e0bb82;font-size:1.02em}
 .componentCaption{display:block;color:#f5dbb1;margin:2px auto 0;font-size:.57rem;line-height:1.15;max-width:16em}
 
 .partTip{position:fixed;z-index:40;pointer-events:auto;max-width:min(273px,calc(100vw - 20px));padding:10px 12px;border:1px solid #e8bc78b8;border-radius:10px;background:#1a3027f3;color:#fff4db;box-shadow:0 6px 21px #15251c4d;font-size:.77rem;line-height:1.35}
