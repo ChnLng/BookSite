@@ -196,7 +196,7 @@ ruby,.component-shape{font-family:"Visd Oasis Characters","Visd Oasis Kai","KaiT
 .componentGroup>span[aria-hidden]{color:#e0bb82;font-size:1.02em}
 .componentCaption{display:block;color:#f5dbb1;margin:2px auto 0;font-size:.57rem;line-height:1.15;max-width:16em}
 
-.partTip{position:fixed;z-index:40;pointer-events:none;max-width:min(273px,calc(100vw - 20px));padding:10px 12px;border:1px solid #e8bc78b8;border-radius:10px;background:#1a3027f3;color:#fff4db;box-shadow:0 6px 21px #15251c4d;font-size:.77rem;line-height:1.35}
+.partTip{position:fixed;z-index:40;pointer-events:auto;max-width:min(273px,calc(100vw - 20px));padding:10px 12px;border:1px solid #e8bc78b8;border-radius:10px;background:#1a3027f3;color:#fff4db;box-shadow:0 6px 21px #15251c4d;font-size:.77rem;line-height:1.35}
 .partTip>span,.partTip>strong{display:block}.partTip strong{color:#ffdc9c;margin-bottom:4px}.partTip strong>.componentGroup{display:inline-flex}
 .partTipExample{padding-top:7px;color:#ffe1a3}.partTipExample ruby{font-size:.98rem}.partTipExample rt{font-size:.59em}
 [data-part-tip][tabindex="0"]:focus-visible{outline:2px solid #87ead4;border-radius:3px}
