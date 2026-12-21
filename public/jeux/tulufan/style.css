@@ -201,3 +201,4 @@ ruby,.component-shape{font-family:"Visd Oasis Characters","Visd Oasis Kai","KaiT
 [data-part-tip][tabindex="0"]:focus-visible{outline:2px solid #87ead4;border-radius:3px}
 
 .contextForm{display:inline-block;width:1em;height:.87em;fill:currentColor;vertical-align:-.045em;overflow:visible}.hskCard .contextForm{width:1.04em;height:.91em}.partTip .contextForm{width:1.32em;height:1.1em}
+.tile .glyph-reading>.componentGroup>.contextForm,.slot .glyph-reading>.componentGroup>.contextForm{width:1.75rem;height:1.48rem}
