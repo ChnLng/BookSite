@@ -307,3 +307,20 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
 }
 
 @media(min-width:561px){#menu{width:min(94vw,680px)}}
+
+/* The first pickup is required; the readable callout remains usable after looking away. */
+.grassCue{z-index:7;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:min(310px,calc(var(--usable-width,100vw) - 25px));max-width:none;padding:12px;border:1.5px solid #ffdc93;background:#193227ed;box-shadow:0 6px 25px #0e2018aa,0 0 0 2px #f4cb7830;font-size:clamp(.84rem,2.9vw,.98rem);line-height:1.27}
+.grassCopy{display:grid;gap:5px}
+.grassCopy strong{color:#ffe09f;font-size:clamp(1rem,3.8vw,1.22rem);line-height:1.14}
+.grassCue::after{border-color:#ffdc93;background:#193227ed;width:12px;height:12px}
+.grassCue[data-side=none]::after{display:none}
+#grassTake{display:grid;place-items:center;justify-items:center;gap:4px;padding:7px 8px;min-width:76px;color:#332315;background:#ffd88d;border-color:#fff1c8;font-size:.81rem;line-height:1.05;white-space:nowrap;touch-action:manipulation}
+#grassTake:hover{background:#ffebb9}
+#grassTake ruby{font-size:2rem;color:#44260b}
+#grassTake rt{color:#573619}
+#touch[data-locked]{opacity:.47}
+#touch[data-locked] #joystick{cursor:default}
+#faceForward{position:fixed;z-index:6;top:var(--map-top,75px);right:var(--ride-right);display:grid;place-items:center;width:44px;height:44px;padding:0;border-color:#ace9f4;background:#20365c;color:#f5fcff;box-shadow:0 3px 14px #0b1c357d;font-size:1.55rem;line-height:1;touch-action:manipulation}
+#faceForward:hover{background:#304b77}
+@media(max-width:385px){#faceForward{top:max(var(--map-top,75px),calc(env(safe-area-inset-top) + 99px))}}
+#grassTake{pointer-events:auto}
