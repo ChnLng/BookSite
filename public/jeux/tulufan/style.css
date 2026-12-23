@@ -347,3 +347,12 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
 #rankSelect .rankTranslation,#rankOptions .rankTranslation,#hskLevels .rankTranslation{display:inline-block;margin:0;font-family:system-ui,sans-serif;line-height:1.15;max-width:100%;text-align:center;flex:0 1 auto}
 #rankOptions .stageTile{display:flex;align-items:center;justify-content:center;min-width:0}
 #hskLevels button{display:flex;justify-content:center;align-items:center;min-width:0;white-space:normal}
+
+/* A fullscreen game: mobile touches control the scene, not browser magnification.
+   Keep vertical scrolling for genuinely scrollable panels and desktop zoom. */
+@media (any-pointer:coarse), (pointer:coarse) {
+ html,body {touch-action:pan-y;overscroll-behavior:none}
+ .panel,.panelContent,#bag .panelContent,#hud,header,#map,.grassCue,#partTip {touch-action:pan-y}
+ button,a {touch-action:manipulation}
+ #world,#touch,#joystick {touch-action:none}
+}
