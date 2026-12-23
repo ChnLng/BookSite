@@ -324,3 +324,26 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
 #faceForward:hover{background:#304b77}
 @media(max-width:385px){#faceForward{top:max(var(--map-top,75px),calc(env(safe-area-inset-top) + 99px))}}
 #grassTake{pointer-events:auto}
+
+/* v32: ride messages are laid out above the real video-safe control region. */
+@media(max-width:849px),(any-pointer:coarse){
+ #bagCoach{bottom:var(--ride-popup-bottom,calc(var(--ride-bottom) + var(--stick-size) + 12px));width:min(238px,calc(var(--usable-width) - 34px))}
+ :root[data-tight-ride] #bagCoach{bottom:var(--ride-popup-bottom,calc(var(--ride-bottom) + var(--stick-size) + 144px))}
+ #notice{bottom:var(--ride-notice-bottom,calc(var(--ride-bottom) + var(--stick-size) + 21px))}
+}
+/* Stage names: Chinese and pinyin above a short localized poetic caption. */
+#rankSelect .rankCaption{display:grid;justify-items:center;gap:2px;min-width:0}
+#rankSelect .rankCaption>span{display:flex;justify-content:center;line-height:1.04}
+#rankSelect .rankCaption small,#hskLevels .rankTranslation{display:block;color:inherit;font-family:system-ui,sans-serif;font-size:.67rem;font-weight:600;line-height:1.1;white-space:normal;text-align:center}
+#rankSelect{min-width:90px;max-width:145px}
+#hskLevels button{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;align-content:center;gap:2px;white-space:normal}
+#hskLevels .rankTranslation{grid-column:1/-1}
+@media(max-width:560px){#rankSelect{min-width:80px;max-width:116px;padding-inline:5px}#rankSelect .rankCaption small,#hskLevels .rankTranslation{font-size:.62rem}}
+@media(max-width:350px){#rankSelect{min-width:73px;max-width:106px}#rankSelect .rankCaption small,#hskLevels .rankTranslation{font-size:.59rem}}
+/* Chinese base-text baseline, half-em gap; translations naturally wrap below. */
+#rankSelect .rankCaption,#rankOptions .rankCaption,#hskLevels .rankCaption{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.5em;row-gap:2px;max-width:100%;min-width:0}
+#rankSelect .rankHanzi,#rankOptions .rankHanzi,#hskLevels .rankHanzi{display:inline-block;white-space:nowrap;line-height:1.04;flex:none}
+#rankOptions .rankCaption{width:100%}
+#rankSelect .rankTranslation,#rankOptions .rankTranslation,#hskLevels .rankTranslation{display:inline-block;margin:0;font-family:system-ui,sans-serif;line-height:1.15;max-width:100%;text-align:center;flex:0 1 auto}
+#rankOptions .stageTile{display:flex;align-items:center;justify-content:center;min-width:0}
+#hskLevels button{display:flex;justify-content:center;align-items:center;min-width:0;white-space:normal}
