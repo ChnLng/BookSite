@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { loadCachedPublicDisplayBooks } from "@/lib/books-public-server";
 import { loadPublicResourcesForSeo } from "@/lib/resources-public-server";
+import { readOffers } from "@/lib/parrainage-server";
+import { offerPath, publicOffers } from "@/lib/parrainage";
 import { learningArticles } from "@/lib/learning-articles";
 
 export const revalidate = 3600;
@@ -12,7 +14,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     loadPublicResourcesForSeo(),
   ]);
 
+  const referrals = await readOffers().then(data=>data.offers).catch(()=>[]);
+  const referralUrls = (["fr","en"] as const).flatMap(lang=>[offerPath(lang),...publicOffers(referrals,lang).map(o=>offerPath(lang,o.slug))]);
   return [
+    ...referralUrls.map(path=>({url:siteUrl+path,changeFrequency:"weekly" as const,priority:0.65})),
     { url: siteUrl, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/catalogue`, changeFrequency: "weekly", priority: 0.9 },
     { url: `${siteUrl}/applications-android-chinois`, changeFrequency: "weekly", priority: 0.9 },

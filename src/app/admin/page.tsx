@@ -11,6 +11,7 @@ import { AdminGuard } from "@/components/admin-guard";
 import { AdminInbox } from "@/components/admin-inbox";
 import { AdminPlayCodeInventory } from "@/components/admin-play-code-inventory";
 import { AdminAndroidCatalogues } from "@/components/admin-android-catalogues";
+import { AdminParrainagePanel } from "@/components/admin-parrainage-panel";
 import { AdminPartnerLinksPanel } from "@/components/admin-partner-links-panel";
 import { AdminProductDocumentsPanel } from "@/components/admin-product-documents-panel";
 import { AdminReviewManagement } from "@/components/admin-review-management";
@@ -160,6 +161,7 @@ const adminSections = [
   { key: "testing", label: "测试与兑换码", subtitle: "Tests Google Play", group: "用户与反馈", description: "管理 Google Play 代码库存、有效期、自动分配和历史测试申请。" },
   { key: "messages", label: "联系留言", subtitle: "Messages privés", group: "用户与反馈", description: "查看发给管理员的联系留言及测试申请。" },
   { key: "reviews", label: "留言与评价", subtitle: "Livre d’or & avis", group: "用户与反馈", description: "分别筛选首页公开留言、图书评价与工具评价，管理内容是否显示。" },
+  { key: "parrainage", label: "推荐码管理", subtitle: "Parrainage", group: "推广与合作", description: "新增、编辑推荐链接和优惠信息，设置公开或隐藏。" },
   { key: "partners", label: "外部链接", subtitle: "Liens externes", group: "推广与合作", description: "管理外部链接、图标和显示顺序，与 Ads 展示广告分开。" },
   { key: "advertising", label: "展示广告", subtitle: "Ads · Adsterra", group: "推广与合作", description: "查看本站广告配置，进入 Adsterra 管理广告内容与收益。" },
 ] as const;
@@ -607,6 +609,7 @@ function AdminPageContent() {
       categories: categories.length,
       resources: resourceCount,
       partners: partnerCount,
+      parrainage: "",
       promo: promoCodes.length,
       downloads: downloads.reduce((sum,row) => sum + Number(row.download_count || 0), 0),
       donations: donations.length,
@@ -1463,6 +1466,7 @@ function AdminPageContent() {
           {activeSection === "androidCatalogues" ? <AdminAndroidCatalogues /> : null}
 
           {activeSection === "partners" ? <AdminPartnerLinksPanel /> : null}
+          {activeSection === "parrainage" ? <AdminParrainagePanel /> : null}
 
           {activeSection === "books" ? (
             <>

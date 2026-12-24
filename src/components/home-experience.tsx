@@ -287,7 +287,7 @@ export function HomeExperience({ tools, books, latest, links }: HomeExperiencePr
         </section>}
         <footer className="footer bottom-panel" id="footer-rules">
           <div className="bottom-heading"><span className="bottom-icon" aria-hidden="true"><Ticket /></span><h2>{t("Informations", "Information")}</h2></div>
-          <div id="info-links">{infoLinks.map((item) => <button type="button" key={item.id} onClick={() => setActiveInfo(item)}>{item.label}</button>)}</div>
+          <div id="info-links">{infoLinks.map((item) => <button type="button" key={item.id} onClick={() => setActiveInfo(item)}>{item.label}</button>)}<a href="/parrainage" style={{fontWeight:600,textDecoration:"underline"}}>{t("Parrainages et bons plans", "Referral offers")}</a></div>
         </footer>
       </div>
 
