@@ -1,0 +1,1 @@
+Draco 3D geometry decoder, Copyright Google LLC. Apache License, Version 2.0. Bundled with Three.js r180. Source: https://github.com/google/draco

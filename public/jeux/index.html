@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9e9de">
-  <meta name="description" content="Explorez les jeux de Visd AR. Entrez dans l’oasis de Turpan pour une promenade à la recherche de composants de sinogrammes.">
+  <meta name="description" content="Explorez les scènes en 3D de Visd AR : Turpan, Nanjing, Chengdu et Ordos.">
   <title>Galerie des jeux | Visd AR</title>
   <link rel="icon" href="/images/logo.png">
-  <link rel="stylesheet" href="/jeux/gallery.css?v=2">
+  <link rel="stylesheet" href="/jeux/gallery.css?v=3">
 </head>
 <body>
   <main>
@@ -19,25 +19,28 @@
       </div>
     </header>
     <section class="grid" aria-label="Collection de jeux">
-      <a class="tile playable" href="/jeux/tulufan" aria-label="Entrer dans Turpan, La clé de l’herbe">
+      <a class="tile playable" data-city="tulufan" data-model="/jeux/thumbs/turpan-miniature.glb" href="/jeux/tulufan" aria-label="Entrer dans Turpan, La clé de l’herbe">
         <img src="/jeux/thumbs/01-turpan-transparent.webp" alt="" width="872" height="592" fetchpriority="high">
-        <canvas aria-hidden="true"></canvas>
+        <canvas class="scene-preview" aria-hidden="true"></canvas>
       </a>
-      <div class="tile empty" aria-hidden="true"></div>
-      <div class="tile empty" aria-hidden="true"></div>
-      <div class="tile empty" aria-hidden="true"></div>
+      <a class="tile playable" data-city="nanjing" data-model="/jeux/nanjing/scene.glb" href="/jeux/nanjing" aria-label="Explorer Nanjing">
+        <img src="/jeux/nanjing/overview.webp" alt="" width="872" height="592" loading="eager">
+        <canvas class="scene-preview" aria-hidden="true"></canvas>
+      </a>
+      <a class="tile playable" data-city="chengdu" data-model="/jeux/chengdu/scene.glb" href="/jeux/chengdu" aria-label="Explorer Chengdu">
+        <img src="/jeux/chengdu/overview.webp" alt="" width="872" height="592" loading="eager">
+        <canvas class="scene-preview" aria-hidden="true"></canvas>
+      </a>
+      <a class="tile playable" data-city="eerduosi" data-model="/jeux/eerduosi/scene.glb" href="/jeux/eerduosi" aria-label="Explorer Ordos">
+        <img src="/jeux/eerduosi/overview.webp" alt="" width="872" height="592" loading="eager">
+        <canvas class="scene-preview" aria-hidden="true"></canvas>
+      </a>
       <div class="tile empty" aria-hidden="true"></div>
       <div class="tile empty" aria-hidden="true"></div>
       <div class="tile empty" aria-hidden="true"></div>
       <div class="tile empty" aria-hidden="true"></div>
     </section>
   </main>
-  <script type="module">
-    const card=document.querySelector('.playable');
-    let ready;
-    const enter=()=>{ ready ??= import('/jeux/gallery-preview.js?v=2').then(m=>m.mount(card)).catch(()=>{ready=null}); };
-    card.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')enter()});
-    card.addEventListener('focus',enter);
-  </script>
+  <script type="module" src="/jeux/gallery-cities.js?v=3"></script>
 </body>
 </html>

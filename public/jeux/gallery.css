@@ -21,16 +21,22 @@ h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size
   box-shadow: inset 0 1px 0 #ffffff9e, 0 5px 16px #2b3a2609;
 }
 .tile.empty { border-color: #9faf9d53; background: #ffffff20; box-shadow: inset 0 1px 0 #ffffff5e; }
-.tile img, .tile canvas {
+.tile img, .tile canvas.scene-preview {
   position: absolute; inset: 0; display: block; width: 100%; height: 100%;
   object-fit: contain; pointer-events: none; transition: opacity .2s ease;
 }
 .tile img { opacity: .73; }
-.tile canvas { opacity: 0; }
-.tile[data-preview] canvas { opacity: .91; }
+.tile canvas.scene-preview { opacity: 0; }
+.tile[data-preview] canvas.scene-preview { opacity: .91; }
 .tile[data-preview] img { opacity: 0; }
 .playable { outline-offset: 3px; cursor: pointer; border-color: #81998591; }
 .playable:hover, .playable:focus-visible { border-color: #5e846a; background: #f9fff54f; }
 .playable:focus-visible, .brand:focus-visible { outline: 3px solid #287457; }
 @media (max-width: 840px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media (prefers-reduced-motion: reduce) { .tile img, .tile canvas { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tile img, .tile canvas.scene-preview { transition: none; } }
+
+@font-face { font-family: "Visd City Kai"; src: url("/jeux/city-preview/fonts/cities-kai.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+.tile .gold-name { z-index: 3; position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 1; }
+.tile.playable { touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; }
+.tile.playable img { -webkit-user-drag: none; }
+.tile[data-spinning] { cursor: grabbing; }

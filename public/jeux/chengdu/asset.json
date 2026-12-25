@@ -1,0 +1,5 @@
+{
+  "actor": true,
+  "groundY": 0.09,
+  "notes": "Editable source scene V1 converted to geometry assets. Tricycle independently centered at origin, wheel bottom Y=0, forward -Z. Static rider remains beside original layby. Static world retains original route map coordinates; Blender +Y maps to Three.js -Z. Procedural paving/wood/earth adapted as tiled base-color textures; original FBX textures resized 1K/2K. No embedded animations, lighting, camera or collision."
+}

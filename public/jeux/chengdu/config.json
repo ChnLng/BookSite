@@ -1,0 +1,291 @@
+{
+  "city": "chengdu",
+  "zh": "成都",
+  "pinyin": "Chéngdū",
+  "fr": "La clé de la bouche",
+  "en": "The Mouth Radical",
+  "cityFr": "Chengdu",
+  "cityEn": "Chengdu",
+  "spawn": [
+    0,
+    -39
+  ],
+  "paths": [
+    {
+      "id": "north-south-spine",
+      "width": 5.4,
+      "points": [
+        [
+          0,
+          -39
+        ],
+        [
+          0,
+          -18
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          37
+        ]
+      ]
+    },
+    {
+      "id": "wide-alley",
+      "width": 6.2,
+      "points": [
+        [
+          -43,
+          18
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          43,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "west-service",
+      "width": 4.8,
+      "points": [
+        [
+          -43,
+          18
+        ],
+        [
+          -43,
+          0
+        ],
+        [
+          -43,
+          -18
+        ],
+        [
+          -43,
+          -32
+        ]
+      ]
+    },
+    {
+      "id": "east-service",
+      "width": 4.8,
+      "points": [
+        [
+          43,
+          18
+        ],
+        [
+          43,
+          0
+        ],
+        [
+          43,
+          -18
+        ],
+        [
+          43,
+          -32
+        ]
+      ]
+    },
+    {
+      "id": "south-service",
+      "width": 5.0,
+      "points": [
+        [
+          -43,
+          -32
+        ],
+        [
+          0,
+          -32
+        ],
+        [
+          43,
+          -32
+        ]
+      ]
+    }
+  ],
+  "groundSize": [
+    110,
+    94
+  ],
+  "heading": [
+    0,
+    21
+  ],
+  "landmarks": [
+    {
+      "id": "tea",
+      "label": "盖碗茶院",
+      "center": [
+        -20,
+        30
+      ]
+    },
+    {
+      "id": "opera",
+      "label": "川剧戏台",
+      "center": [
+        22,
+        30
+      ]
+    },
+    {
+      "id": "food",
+      "label": "小吃巷",
+      "center": [
+        -20,
+        9
+      ]
+    },
+    {
+      "id": "mask",
+      "label": "脸谱工坊",
+      "center": [
+        19,
+        9
+      ]
+    },
+    {
+      "id": "market",
+      "label": "巴适市集",
+      "center": [
+        -20,
+        -9
+      ]
+    },
+    {
+      "id": "garden",
+      "label": "竹林庭院",
+      "center": [
+        20,
+        -9
+      ]
+    },
+    {
+      "id": "well",
+      "label": "井巷古井",
+      "center": [
+        -20,
+        -24
+      ]
+    }
+  ],
+  "lesson": {
+    "radical": "口",
+    "part": "乞",
+    "character": "吃",
+    "pinyin": "chī",
+    "fr": "manger",
+    "en": "to eat",
+    "side": "left",
+    "sampleOnly": true
+  },
+  "footPaths": [
+    {
+      "id": "narrow-alley",
+      "width": 3.3,
+      "points": [
+        [
+          -43,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          43,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "well-alley",
+      "width": 3.0,
+      "points": [
+        [
+          -43,
+          -18
+        ],
+        [
+          0,
+          -18
+        ],
+        [
+          43,
+          -18
+        ]
+      ]
+    },
+    {
+      "id": "tea-yard-access",
+      "width": 2.0,
+      "points": [
+        [
+          -20,
+          18
+        ],
+        [
+          -20,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "theater-access",
+      "width": 2.2,
+      "points": [
+        [
+          22,
+          18
+        ],
+        [
+          22,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "south-nook",
+      "width": 2.2,
+      "points": [
+        [
+          -20,
+          -18
+        ],
+        [
+          -20,
+          -24
+        ]
+      ]
+    },
+    {
+      "id": "courtyard-passage",
+      "width": 2.0,
+      "points": [
+        [
+          32,
+          0
+        ],
+        [
+          32,
+          18
+        ]
+      ]
+    }
+  ]
+}

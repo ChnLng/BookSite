@@ -236,6 +236,18 @@
       "destination": "/jeux/tulufan/index.html"
     },
     {
+      "source": "/jeux/nanjing",
+      "destination": "/jeux/nanjing/index.html"
+    },
+    {
+      "source": "/jeux/chengdu",
+      "destination": "/jeux/chengdu/index.html"
+    },
+    {
+      "source": "/jeux/eerduosi",
+      "destination": "/jeux/eerduosi/index.html"
+    },
+    {
       "source": "/boards",
       "destination": "https://ink-gallery.prsg-ai-3422.chatgpt.site/"
     },
