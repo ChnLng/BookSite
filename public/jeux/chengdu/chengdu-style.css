@@ -29,3 +29,9 @@ body[data-city="chengdu"] #sampleCount{font-variant-numeric:tabular-nums}
 }
 body.bag-open #joystick,body.bag-open #lowerRight,body.bag-open #guide,body.bag-open #lesson,body.bag-open #maparea{visibility:hidden}
 #tag[hidden]{display:none!important;margin:0!important;padding:0!important}
+body.ready #guide{display:none!important}
+#driverBubble{position:fixed;z-index:3;box-sizing:border-box;width:205px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 13px;border:1px solid #d5bd85;border-radius:14px;background:#fff2d6ee;color:#293d34;font:600 13px/1.26 system-ui;box-shadow:0 4px 12px #17281f55;pointer-events:none}
+#driverBubble[hidden]{display:none!important}#driverBubble:after{content:'';position:absolute;left:var(--tail-x,50%);bottom:-7px;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:#fff2d6;border-right:1px solid #d5bd85;border-bottom:1px solid #d5bd85}#driverBubble.tail-hidden:after{display:none}
+@media(max-width:450px){#driverBubble{width:160px;height:72px;font-size:11px;padding:7px 10px}}
+@media(max-height:450px) and (orientation:landscape){#driverBubble{width:165px;height:53px;font-size:11px;padding:5px 8px}}
+body.bag-open #driverBubble{display:none!important}
