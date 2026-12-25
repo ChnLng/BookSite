@@ -378,3 +378,30 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
  #rankSelect{min-width:76px;max-width:116px;flex:none;margin-left:0;padding-inline:5px}
 }
 #bagCoach[data-phase=assemble]::after{position:absolute;content:"";bottom:-6px;right:27px;width:10px;height:10px;transform:rotate(45deg);border-right:1px solid #d59b5e;border-bottom:1px solid #d59b5e;background:#243427}
+
+/* Web map placement: same upper-right dock as the other city scenes.
+   The language-row measurement is independent of the larger title block. */
+:root{--right-map-width:clamp(163px,23vw,255px);--right-map-inset:max(12px,env(safe-area-inset-right))}
+#map.mapDock{left:auto;right:var(--right-map-inset);top:var(--right-map-top,var(--map-top,75px));width:var(--right-map-width);text-align:right}
+#map .mapBody{margin-top:var(--right-map-body-gap,3px);text-align:left}
+#faceForward{right:calc(var(--right-map-inset) + var(--right-map-width) + 8px);top:var(--map-top,75px)}
+@media(max-width:849px),(any-pointer:coarse){:root{--right-map-width:clamp(182px,55vw,254px)}}
+@media(max-height:500px) and (orientation:landscape){
+ :root{--right-map-width:clamp(160px,calc(var(--visible-height,100svh) * .48),205px)}
+ /* A short screen needs separate horizontal columns for map and pouch hints. */
+ #bagCoach{right:calc(var(--right-map-inset) + var(--right-map-width) + 10px);width:min(238px,calc(var(--usable-width) - var(--right-map-width) - 34px))}
+}
+@media(max-width:350px) and (max-height:650px) and (orientation:portrait){
+ :root{--right-map-width:145px}
+ .mapDock #mapLegend{font-size:.68rem}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .grassCue{width:min(264px,calc(var(--usable-width,100vw) - 25px));gap:7px;padding:8px;font-size:.81rem;line-height:1.24}
+ .grassCopy{gap:4px}.grassCopy strong{font-size:1rem}
+ #faceForward{right:auto;left:var(--ride-left)}
+}
+@media(max-width:350px) and (max-height:650px) and (orientation:portrait){
+ .grassCue{gap:6px;padding:7px;font-size:.76rem;line-height:1.22}
+ .grassCopy{gap:3px}.grassCopy strong{font-size:.92rem}
+ #grassTake{font-size:.74rem;min-width:72px;padding:5px 6px}
+}

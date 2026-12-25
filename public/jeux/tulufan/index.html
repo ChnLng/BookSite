@@ -1,4 +1,4 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#233329"><meta name="description" content="Parcourez une oasis de Turpan et composez des sinogrammes. Une exploration interactive de Visd AR."><title>Turpan - La clé de l'herbe | Visd AR</title><link rel="stylesheet" href="/jeux/tulufan/style.css?v=39"></head><body>
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#233329"><meta name="description" content="Parcourez une oasis de Turpan et composez des sinogrammes. Une exploration interactive de Visd AR."><title>Turpan - La clé de l'herbe | Visd AR</title><link rel="stylesheet" href="/jeux/tulufan/style.css?v=41-web"></head><body>
 <canvas id="world" aria-label="Oasis de Turpan"></canvas>
 <header><div class="brand"><a id="gameGallery" href="/jeux" aria-label="Retour aux jeux" title="Retour aux jeux"><img src="/images/logo.png" alt=""></a><div class="game-name"><span class="game-hanzi"><ruby>吐<rt>tǔ</rt></ruby><ruby>鲁<rt>lǔ</rt></ruby><ruby>番<rt>fān</rt></ruby></span><span id="brandName">Turpan - La clé de l'herbe</span><button id="rankSelect" type="button" aria-haspopup="dialog" aria-controls="rankDialog" aria-expanded="false" hidden></button></div></div><div class="langs"><button id="fr" aria-pressed="true">FR</button><button id="en" aria-pressed="false">EN</button></div></header><script>const galleryHome=document.getElementById("gameGallery");const galleryLabel=()=>{const label=document.documentElement.lang==="en"?"Back to games":"Retour aux jeux";galleryHome.setAttribute("aria-label",label);galleryHome.title=label};galleryLabel();new MutationObserver(galleryLabel).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});</script>
 <main><section id="menu" class="panel center"><div class="panelFit"><div class="eyebrow">VISD AR　<span id="label">EXPLORATION 3D</span></div><h1 class="game-name"><span class="game-hanzi"><ruby>吐<rt>tǔ</rt></ruby><ruby>鲁<rt>lǔ</rt></ruby><ruby>番<rt>fān</rt></ruby></span><span id="title">Turpan - La clé de l'herbe</span></h1><p id="subtitle">En charrette, explorez l’oasis, recueillez des composants et composez des sinogrammes.</p><p id="status" role="status">Chargement de l’oasis…</p><div class="row"><button id="new" class="primary" disabled>Nouvelle partie</button><button id="resume" hidden>Continuer</button><button id="hskHome">草字头</button></div><p id="controlsHelp" class="small"></p><a id="soundCredits" class="soundCredits" href="/jeux/tulufan/assets/perf/pronunciation/credits.txt" target="_blank" rel="noopener">Crédits audio</a></div></section>
@@ -19,5 +19,22 @@
 <aside id="map" class="mapDock" aria-labelledby="mapTitle" hidden>
 <button id="mapBtn" type="button" class="mapToggle" aria-controls="mapBody" aria-expanded="true"><span id="mapTitle">Carte</span><span id="mapGlyph" aria-hidden="true">−</span></button>
 <div id="mapBody" class="mapBody"><canvas id="mapCanvas" width="510" height="228"></canvas><p id="mapLegend" class="small"></p></div>
-</aside></main><div id="assemblyCoach" aria-hidden="true" hidden><svg viewBox="0 0 32 36"><path fill="#fff0c8" stroke="#84501e" stroke-width="1.7" stroke-linejoin="round" d="M12 19V6a3 3 0 0 1 6 0v10l1-2a3 3 0 0 1 5 1l2 1c3 0 4 2 4 5v4c0 6-5 10-10 10h-3c-3 0-5-2-7-5l-7-9c-2-3 2-6 4-4l5 4z"/></svg></div>
+</aside><script>
+(()=>{const root=document.documentElement,lang=document.querySelector('header .langs'),brand=document.querySelector('header .brand'),map=document.getElementById('map'),button=document.getElementById('mapBtn');
+function alignMap(){
+ const l=lang.getBoundingClientRect(),b=brand.getBoundingClientRect(),m=map.getBoundingClientRect(),q=button.getBoundingClientRect();
+ const right=l.right,buttonWidth=q.width||l.width,buttonHeight=q.height||43;
+ // Place the toggle immediately under FR/EN, unless its wider hitbox would
+ // collide with the title. Map image itself always starts below the title.
+ let top=l.bottom+7;
+ if(right-buttonWidth<b.right+4&&top<b.bottom+4)top=Math.max(top,b.bottom+7);
+ const mapWidth=m.width||Math.min(255,innerWidth*.55);
+ const gap=right-mapWidth<b.right+4?Math.max(3,b.bottom+4-(top+buttonHeight)):3;
+ root.style.setProperty('--right-map-inset',Math.max(0,innerWidth-right)+'px');
+ root.style.setProperty('--right-map-top',Math.round(top)+'px');
+ root.style.setProperty('--right-map-body-gap',Math.ceil(gap)+'px');
+}
+let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;alignMap()})};const observer=new ResizeObserver(schedule);for(const el of [lang,brand,button])observer.observe(el);addEventListener('resize',schedule);window.visualViewport?.addEventListener('resize',schedule);alignMap();
+})();
+</script></main><div id="assemblyCoach" aria-hidden="true" hidden><svg viewBox="0 0 32 36"><path fill="#fff0c8" stroke="#84501e" stroke-width="1.7" stroke-linejoin="round" d="M12 19V6a3 3 0 0 1 6 0v10l1-2a3 3 0 0 1 5 1l2 1c3 0 4 2 4 5v4c0 6-5 10-10 10h-3c-3 0-5-2-7-5l-7-9c-2-3 2-6 4-4l5 4z"/></svg></div>
 <script type="module" src="/jeux/tulufan/game.js?v=40-web"></script></body></html>
