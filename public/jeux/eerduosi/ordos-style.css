@@ -178,3 +178,6 @@ body[data-city="eerduosi"] #guide.thought-mode #status{display:inline-block;back
 body[data-city="eerduosi"] #maparea{top:var(--map-anchor-top,64px);right:var(--map-anchor-right,12px);pointer-events:none}
 body[data-city="eerduosi"] #maparea>#maptoggle,body[data-city="eerduosi"] #maparea>#mapbox{pointer-events:auto}
 body[data-city="eerduosi"] #maparea>#mapbox{margin-top:var(--map-box-gap,0px)}
+
+body[data-city="eerduosi"] #audienceSit{background:#e8c983;color:#22322d;border:1px solid #fff0c8;min-height:42px;font-weight:700}
+body[data-city="eerduosi"] #audienceSit[hidden]{display:none}
