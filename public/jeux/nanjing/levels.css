@@ -63,3 +63,12 @@ body[data-city=nanjing] #starterHelp.thought-reveal .thought-text{
  body[data-city=nanjing] #guide.thought-reveal #hint,
  body[data-city=nanjing] #starterHelp.thought-reveal .thought-text{animation:none!important;opacity:1!important}
 }
+
+/* Chinese and French punctuation remains with the preceding word or glyph.
+   No emergency character-by-character wrapping on learning text. */
+body[data-city=nanjing],body[data-city=nanjing] :is(#heading,#starterGate,#guide,#nanjingBag,#pickup,.level-panel,.level-select){
+ line-break:strict;word-break:normal;overflow-wrap:normal;
+}
+body[data-city=nanjing] :is(#subtitle,.starter-label,#nanjingBag .bag-part,.bag-part span,#guide #hint,.level-foreign){
+ line-break:strict;word-break:normal;overflow-wrap:normal;
+}

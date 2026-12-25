@@ -445,3 +445,11 @@ header .brand>#brandSubtitle{grid-column:1/-1;grid-row:2;font-size:15.2px;font-w
  header .brand #rankSelect{margin-left:2px;min-width:51px;flex-shrink:0}
 }
 @media(max-width:339px){header .brand{column-gap:5px}header .brand .game-name>#brandName{font-size:12px}header .brand>#brandSubtitle{font-size:11px}}
+
+/* Printed punctuation must travel with its preceding word/character. */
+#donkeyBubble .donkey-copy,#grassCue,#bagCoach,#notice,#hint,#menu p,#rankDialog,#hsk,#partTip,.game-name,#brandSubtitle,#mapLegend,.bagSectionLabel{
+ line-break:strict;word-break:normal;overflow-wrap:normal;
+}
+
+body{line-break:strict;word-break:normal}
+#bag .tile small,#bag .slot small,.hskCard small{line-break:strict;word-break:normal;overflow-wrap:break-word}

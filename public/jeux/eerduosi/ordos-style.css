@@ -198,3 +198,11 @@ body[data-city="eerduosi"] #guide.thought-mode #hint.thought-enter #hintLabel{an
 @media(prefers-reduced-motion:reduce){body[data-city="eerduosi"] #guide.thought-mode #hint.thought-enter,body[data-city="eerduosi"] #guide.thought-mode #hint.thought-enter #hintLabel{animation:none;clip-path:none;opacity:1;}}
 /* A little gap below the body leaves both thought dots unobstructed. */
 body[data-city="eerduosi"] #guide.thought-mode #hint:not([hidden]) + #status{margin-top:19px;}
+
+/* Text stays together at punctuation (French narrow NBSP, CJK strict
+   kinsoku). Normal word boundaries instead of arbitrary glyph wrapping. */
+body[data-city="eerduosi"]{line-break:strict;word-break:normal;overflow-wrap:normal;}
+body[data-city="eerduosi"] :is(button,#subtitle,.starter-label,.level-foreign,.ordos-piece-pinyin,.ordos-piece-label,#hintLabel,.ordos-inventory-instructions,.ordos-result-text,.ordos-empty,.ordos-no-result,.ordos-modal-tally){line-break:strict;word-break:normal;overflow-wrap:normal;hyphens:auto;}
+body[data-city="eerduosi"] :is(#zh,.level-hanzi,.starter-glyph){line-break:strict;word-break:normal;overflow-wrap:normal;hyphens:none;}
+body[data-city="eerduosi"] .ordos-piece-label{min-width:0;}
+@media(max-width:350px){body[data-city="eerduosi"] .ordos-piece-label{font-size:.58rem;}body[data-city="eerduosi"] #guide.thought-mode #hint{padding-inline:11px;}body[data-city="eerduosi"] .ordos-inventory-instructions{font-size:.70rem;}}
