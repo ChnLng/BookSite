@@ -112,3 +112,51 @@ body[data-city="eerduosi"] #grassBrake{background:#a95028;color:#fff4d8;border:1
 body[data-city="eerduosi"] #grassBrake[hidden]{display:none}
 body[data-city="eerduosi"] #grassMode{font-size:.77rem;line-height:1.1;color:#e8c87d}
 @font-face{font-family:CityKai;src:url("/jeux/eerduosi/ordos-glyphs.ttf?v=fx-2") format("truetype");font-display:swap;unicode-range:U+4EE4,U+9752}
+@font-face{font-family:CityLevelsKai;src:url('/jeux/eerduosi/levels-kai.ttf?v=levels-1') format('truetype');font-display:swap;}
+.level-select,.level-option{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;column-gap:.45em;row-gap:2px;color:#ffefcf;border:1px solid #97815d;border-radius:8px;background:#283c37;font:600 12px system-ui;cursor:pointer;padding:5px 8px;line-height:1.15;text-align:center;min-height:42px}
+.level-select{inline-size:198px;block-size:56px;max-width:min(220px,100%);flex:0 1 auto;min-width:0;align-content:center}.level-select:focus-visible,.level-option:focus-visible{outline:2px solid #ffdc93;outline-offset:2px}
+.level-zh{display:inline-flex;align-items:flex-end;gap:1px;white-space:nowrap;line-height:1}.level-unit{display:inline-flex;flex-direction:column;align-items:center;min-width:1em}.level-pinyin{font:500 9px system-ui;color:#f5ddaa;line-height:1.1;margin-bottom:1px}.level-hanzi{font:500 19px CityLevelsKai,CityKai,serif;color:#ffedc8;line-height:1.05}
+.level-foreign{font-size:11px;line-height:1.16;min-width:0;overflow-wrap:normal}.level-arrow{font-size:15px;line-height:1.1}
+.level-panel{position:fixed;z-index:100;box-sizing:border-box;display:grid;grid-template-columns:1fr;gap:5px;max-width:calc(100vw - 16px);border:1px solid #a48b56;border-radius:12px;padding:8px;background:#203832f5;box-shadow:0 8px 26px #071a15a8}.level-panel[hidden]{display:none}
+.level-option{width:100%;min-height:46px;justify-content:flex-start;background:#314942;padding:7px 10px}.level-option[aria-pressed=true]{border-color:#f5ce78;background:#5b4c28}.level-option .level-foreign{font-size:12px;line-height:1.2}
+.level-component-graphic,.level-assembly-diagram{display:inline-block;width:2em;height:2em;vertical-align:middle;overflow:visible}
+@media(max-width:450px){.level-select{padding:4px 6px;inline-size:150px;block-size:54px;max-width:min(168px,100%)}.level-hanzi{font-size:17px}.level-foreign{font-size:10px}.level-option{min-height:40px;padding:5px 7px}.level-panel{gap:4px;padding:6px;}}
+@media(max-height:400px){.level-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.level-option{min-height:36px;font-size:10px;padding:4px}.level-option .level-foreign{font-size:10px}.level-hanzi{font-size:15px}.level-pinyin{font-size:8px}}
+#subtitleRow{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
+#levelMount{display:inline-flex;min-width:0}
+#heading{max-width:min(760px,calc(100vw - 120px))}
+#lesson.ordos-live-collection{width:auto;max-width:210px;padding:8px 10px}
+.ordos-inventory-open{border:1px solid #d5b875;border-radius:8px;padding:7px 10px;font-weight:650;color:#ffefcf;background:#304b43;min-height:38px;white-space:nowrap}
+.ordos-inventory-count{font-size:.72rem;color:#ffe9b8;margin-top:3px;line-height:1.2}
+.ordos-inventory-panel{position:fixed;z-index:90;left:50%;transform:translateX(-50%);top:calc(var(--hudtop,116px) + 10px);width:min(580px,calc(100vw - 24px));max-height:calc(100dvh - var(--hudtop,116px) - 168px);padding:10px;border:1px solid #cdb37499;border-radius:14px;background:#243d37ed;color:#fff4d7;display:flex;flex-direction:column;gap:7px;box-shadow:0 12px 35px #06191090;overflow:hidden}
+.ordos-inventory-panel[hidden]{display:none}
+.ordos-inventory-header{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.ordos-inventory-header h2{margin:0;font-size:1rem}
+.ordos-modal-tally{font-size:.75rem;color:#f2d794}
+.ordos-close{font-size:1.4rem;line-height:1;min-width:35px;min-height:35px;padding:0}
+.ordos-slots{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:nowrap}
+.ordos-slot{width:57px;height:53px;display:grid;place-items:center;flex:none;border:1px dashed #e2c47f;background:#182e2a;padding:3px}
+.ordos-placeholder{font:30px CityLevelsKai,serif;color:#ddc27f}
+.ordos-plus{font-size:1.2rem;color:#ffdf91}
+.ordos-combine{background:#d7ad58;color:#1c342c;font-weight:750;border-color:#ffe5a0;padding:7px 11px;min-height:38px}
+.ordos-combine:disabled{opacity:.45}
+.ordos-inventory-instructions{margin:0;font-size:.73rem;line-height:1.25;color:#e8d9af;text-align:center}
+.ordos-inventory-grid{display:grid;grid-template-columns:repeat(var(--cards,4),minmax(0,1fr));gap:5px;min-height:0}
+.ordos-inventory-item{min-width:0;display:grid;place-items:center;padding:4px 2px;background:#365247;border:1px solid #a68e60;border-radius:8px;color:#ffdf92;min-height:77px;line-height:1.02;overflow:hidden}
+.ordos-inventory-item[aria-pressed=true]{background:#66542b;border-color:#ffdf85;box-shadow:inset 0 0 0 1px #ffdf85}
+.ordos-piece{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:100%;gap:2px;color:#f3cb73}
+.ordos-piece-shape{width:32px;height:32px;max-width:100%;display:inline-grid;place-items:center}
+.ordos-piece-shape.level-zh{width:auto;height:auto}
+.ordos-piece-shape .level-hanzi{font-size:28px}
+.ordos-piece-pinyin,.ordos-piece-label{display:block;color:#ffefd1;line-height:1.08;max-width:100%;text-align:center;overflow-wrap:anywhere;font-size:.65rem}
+.ordos-pager{display:flex;gap:6px;align-items:center;justify-content:center}
+.ordos-pager button{min-height:30px;padding:4px 9px}
+.ordos-clear{font-size:.72rem}
+.ordos-results{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;min-height:0}
+.ordos-result-text{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:1rem}
+.ordos-result-text .level-assembly-diagram{width:77px;height:77px;color:#fff5d5}
+.ordos-no-result,.ordos-empty{font-size:.85rem;color:#ffe0a2;text-align:center}
+@media(max-width:700px){#heading{max-width:calc(100% - 88px)}#subtitleRow{gap:4px}#subtitleRow #subtitle{font-size:.76rem}#levelMount .level-select{min-height:36px;font-size:10px}#lesson.ordos-live-collection{width:min(180px,calc(100vw - 155px));top:calc(var(--hudtop,126px) + 8px);padding:5px 7px}.ordos-inventory-open{padding:5px 7px;font-size:.76rem;min-height:33px}.ordos-inventory-count{font-size:.63rem}#maparea{top:calc(var(--hudtop,126px) + 8px)}.ordos-inventory-panel{top:calc(var(--hudtop,126px) + 5px);max-height:calc(100dvh - var(--hudtop,126px) - 160px);gap:5px;padding:7px}}
+@media(max-height:680px) and (orientation:portrait){.ordos-inventory-panel{top:calc(var(--hudtop,126px) + 3px);max-height:calc(100dvh - var(--hudtop,126px) - 141px);gap:3px;padding:5px}.ordos-inventory-item{min-height:58px;padding:2px}.ordos-piece-shape{width:23px;height:23px}.ordos-piece-label{font-size:.59rem}.ordos-piece-pinyin{font-size:.59rem}.ordos-inventory-instructions{font-size:.62rem}.ordos-slot{height:42px;width:44px}.ordos-inventory-header h2{font-size:.82rem}.ordos-modal-tally{font-size:.60rem}.ordos-result-text .level-assembly-diagram{width:60px;height:60px}}
+@media(max-height:460px) and (orientation:landscape){.ordos-inventory-panel{left:50%;top:calc(var(--hudtop,90px) + 3px);width:calc(100vw - 250px);max-height:calc(100dvh - var(--hudtop,90px) - 12px);padding:5px;gap:3px}.ordos-inventory-item{min-height:53px}.ordos-piece-shape{width:24px;height:24px}.ordos-piece-label{font-size:.56rem}.ordos-inventory-instructions{font-size:.62rem}.ordos-slot{height:42px;width:42px}.ordos-result-text .level-assembly-diagram{width:60px;height:60px}}
+.ordos-inventory-count span{display:block}

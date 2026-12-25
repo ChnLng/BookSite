@@ -1,3 +1,30 @@
 /* The lacquer box is a physical scene object; no screen-space bag graphic. */
 body[data-city="chengdu"] #lesson .glyph{line-height:1.08}
 body[data-city="chengdu"] #sampleCount{font-variant-numeric:tabular-nums}
+@font-face{font-family:CityLevelsKai;src:url('/jeux/city-preview/fonts/cities-levels-kai.ttf') format('truetype');font-display:swap;}
+.level-select,.level-option{display:flex;align-items:flex-end;justify-content:center;flex-wrap:wrap;column-gap:.45em;row-gap:2px;color:#ffefcf;border:1px solid #97815d;border-radius:8px;background:#283c37;font:600 12px system-ui;cursor:pointer;padding:5px 8px;line-height:1.15;text-align:center;min-height:42px}
+.level-select{inline-size:198px;block-size:56px;max-width:min(220px,100%);flex:0 1 auto;min-width:0;align-content:center}.level-select:focus-visible,.level-option:focus-visible{outline:2px solid #ffdc93;outline-offset:2px}
+.level-zh{display:inline-flex;align-items:flex-end;gap:1px;white-space:nowrap;line-height:1}.level-unit{display:inline-flex;flex-direction:column;align-items:center;min-width:1em}.level-pinyin{font:500 9px system-ui;color:#f5ddaa;line-height:1.1;margin-bottom:1px}.level-hanzi{font:500 19px CityLevelsKai,CityKai,serif;color:#ffedc8;line-height:1.05}
+.level-foreign{font-size:11px;line-height:1.16;min-width:0;overflow-wrap:normal}.level-arrow{font-size:15px;line-height:1.1}
+.level-panel{position:fixed;z-index:100;box-sizing:border-box;display:grid;grid-template-columns:1fr;gap:5px;max-width:calc(100vw - 16px);border:1px solid #a48b56;border-radius:12px;padding:8px;background:#203832f5;box-shadow:0 8px 26px #071a15a8}.level-panel[hidden]{display:none}
+.level-option{width:100%;min-height:46px;justify-content:flex-start;background:#314942;padding:7px 10px}.level-option[aria-pressed=true]{border-color:#f5ce78;background:#5b4c28}.level-option .level-foreign{font-size:12px;line-height:1.2}
+.level-component-graphic,.level-assembly-diagram{display:inline-block;width:2em;height:2em;vertical-align:middle;overflow:visible}
+@media(max-width:450px){.level-select{padding:4px 6px;inline-size:150px;block-size:54px;max-width:min(168px,100%)}.level-hanzi{font-size:17px}.level-foreign{font-size:10px}.level-option{min-height:40px;padding:5px 7px}.level-panel{gap:4px;padding:6px;}}
+@media(max-height:400px){.level-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.level-option{min-height:36px;font-size:10px;padding:4px}.level-option .level-foreign{font-size:10px}.level-hanzi{font-size:15px}.level-pinyin{font-size:8px}}
+#titleLine{flex-wrap:wrap;row-gap:4px;max-width:100%}#heading{min-width:0}#titleLine .level-select{margin-inline-start:.35em}
+#lesson{max-width:180px}#bagButton{width:100%;margin-top:7px;min-height:42px}
+#bagPanel{position:fixed;z-index:110;left:50%;top:50%;transform:translate(-50%,-50%);width:min(490px,calc(100vw - 20px));max-height:calc(100dvh - 16px);box-sizing:border-box;border:1px solid #d5ab61;border-radius:16px;background:#1f3633e8;color:#fff4dc;box-shadow:0 12px 40px #0008;padding:12px;display:grid;gap:6px;overflow:hidden;overscroll-behavior:contain}
+#bagPanel[hidden]{display:none}#bagPanel header{display:flex;justify-content:space-between;align-items:center;gap:10px}#bagPanel h2{margin:0;font-size:18px}#bagPanel p,#bagCounter{margin:0;font-size:12px;line-height:1.28}#bagPanel button{background:#324e42;color:#ffefcf;border:1px solid #b89454;border-radius:9px;padding:7px 10px;cursor:pointer;font:600 12px system-ui}
+#bagPanel button:disabled{opacity:.42}#bagRadical{display:flex;justify-content:center}.bag-radical{display:flex;gap:10px;align-items:center;color:#ffdc81}.bag-radical .level-hanzi{font-size:30px}
+#bagInventory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.bag-item{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:74px;padding:5px!important;gap:2px}.bag-item[aria-pressed=true]{background:#69502d!important;border-color:#ffe19b!important}.bag-item svg{width:36px;height:36px;color:#edc267}.bag-item small{text-align:center;font-size:10px;line-height:1.1;overflow-wrap:anywhere}
+#bagPager{display:flex;align-items:center;justify-content:center;gap:10px}#bagRecipe{display:grid;gap:5px}.bag-equation{display:flex;align-items:center;justify-content:center;gap:10px;color:#f5d378}.bag-equation svg,.bag-equation .level-hanzi,.bag-unknown{width:45px;height:45px;font-size:36px}.bag-result,.bag-compose{display:flex;justify-content:center;align-items:center;gap:8px}.bag-result{font-size:14px}.bag-result .level-hanzi{font-size:30px}.bag-hear{font-size:18px!important;border:0!important;background:none!important}.bag-compose{width:100%}
+@media(max-width:450px){#titleLine .level-select{max-width:148px;margin-left:0}#lesson{max-width:142px;font-size:11px}#bagPanel{padding:9px;gap:5px}.bag-item{min-height:61px}.bag-item svg{width:30px;height:30px}}
+@media(max-height:450px){#bagPanel{width:min(660px,calc(100vw - 16px));padding:6px;gap:3px}#bagInventory{grid-template-columns:repeat(4,minmax(0,1fr))}.bag-item{min-height:45px;gap:1px}.bag-item svg{width:25px;height:25px}#bagPanel h2{font-size:14px}#bagPanel p{font-size:10px}.bag-equation svg,.bag-equation .level-hanzi,.bag-unknown{width:32px;height:32px;font-size:27px}}
+@media(max-height:450px) and (orientation:landscape){
+ #bagPanel{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto auto auto auto auto;align-content:center;column-gap:12px}
+ #bagPanel header{grid-column:1/3;grid-row:1}#bagCounter{grid-column:1/3;grid-row:2}#bagInstructions{grid-column:1/3;grid-row:3}
+ #bagRadical{grid-column:1;grid-row:4}#bagInventory{grid-column:1;grid-row:5;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #bagPager{grid-column:1;grid-row:6}#bagRecipe{grid-column:2;grid-row:4/7;align-content:center}#bagNotice{grid-column:1/3;grid-row:7}
+ #bagPanel button{min-height:30px;padding:4px 6px;font-size:10px}#bagPanel .bag-item{padding:3px!important;min-height:42px}
+}
+body.bag-open #joystick,body.bag-open #lowerRight,body.bag-open #guide,body.bag-open #lesson,body.bag-open #maparea{visibility:hidden}
