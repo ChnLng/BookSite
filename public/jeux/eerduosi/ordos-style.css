@@ -164,8 +164,8 @@ body[data-city="eerduosi"] #tag{display:none!important}
 
 /* Personal inner voice, not an external speaker or dialogue overlay. */
 body[data-city="eerduosi"] #guide.thought-mode{background:transparent;padding:0;box-shadow:none;}
-body[data-city="eerduosi"] #guide.thought-mode #hint{position:relative;display:grid;place-items:center;box-sizing:border-box;min-height:44px;width:100%;padding:6px 14px;border:1px solid #d5ba85;border-radius:22px;background:#fff2d6ed;color:#3f352b;font-weight:600;line-height:1.26;box-shadow:0 3px 9px #30240e25;}
-body[data-city="eerduosi"] #guide.thought-mode #hint:before,body[data-city="eerduosi"] #guide.thought-mode #hint:after{content:"";position:absolute;background:#fff2d6;border:1px solid #d5ba85;border-radius:50%;pointer-events:none;}
+body[data-city="eerduosi"] #guide.thought-mode #hint{position:relative;display:grid;place-items:center;box-sizing:border-box;min-height:44px;width:100%;padding:6px 14px;border:1px solid #ded5c7;border-radius:22px;background:rgba(255,253,248,.93);color:#3f352b;font-weight:600;line-height:1.26;box-shadow:0 3px 9px #30240e25;}
+body[data-city="eerduosi"] #guide.thought-mode #hint:before,body[data-city="eerduosi"] #guide.thought-mode #hint:after{content:"";position:absolute;background:rgba(255,253,248,.93);border:1px solid #ded5c7;border-radius:50%;pointer-events:none;}
 body[data-city="eerduosi"] #guide.thought-mode #hint:before{width:7px;height:7px;left:30px;top:-9px;}
 body[data-city="eerduosi"] #guide.thought-mode #hint:after{width:4px;height:4px;left:22px;top:-15px;}
 body[data-city="eerduosi"] #guide.thought-mode #hint[hidden]{display:none;}
@@ -184,3 +184,17 @@ body[data-city="eerduosi"] #audienceSit[hidden]{display:none}
 
 body[data-city="eerduosi"] #trayTake{background:#e8c983;color:#22322d;border:1px solid #fff0c8;min-height:42px;font-weight:700}
 body[data-city="eerduosi"] #trayTake[hidden]{display:none}
+
+/* One entrance per actual thought: full shape and its two dots wipe from the
+   speaker-facing lower-left. Text fades only after the shape is open. */
+body[data-city="eerduosi"] #guide.thought-mode #hint{height:60px;min-height:60px;}
+body[data-city="eerduosi"] #guide.thought-mode #hint:before{top:auto;bottom:-9px;}
+body[data-city="eerduosi"] #guide.thought-mode #hint:after{top:auto;bottom:-15px;}
+body[data-city="eerduosi"] #guide.thought-mode #hint.thought-enter{animation:ordos-thought-wipe 260ms ease-out both;}
+body[data-city="eerduosi"] #guide.thought-mode #hint.thought-enter #hintLabel{animation:ordos-thought-text 180ms ease-out 260ms both;}
+@keyframes ordos-thought-wipe{from{clip-path:circle(0px at 24px calc(100% + 16px));}to{clip-path:circle(150% at 24px calc(100% + 16px));}}
+@keyframes ordos-thought-text{from{opacity:0;}to{opacity:1;}}
+@media(max-height:490px) and (orientation:landscape){body[data-city="eerduosi"] #guide.thought-mode #hint{height:60px;min-height:60px;}}
+@media(prefers-reduced-motion:reduce){body[data-city="eerduosi"] #guide.thought-mode #hint.thought-enter,body[data-city="eerduosi"] #guide.thought-mode #hint.thought-enter #hintLabel{animation:none;clip-path:none;opacity:1;}}
+/* A little gap below the body leaves both thought dots unobstructed. */
+body[data-city="eerduosi"] #guide.thought-mode #hint:not([hidden]) + #status{margin-top:19px;}

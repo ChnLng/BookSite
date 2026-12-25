@@ -408,11 +408,23 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
 
 /* Real donkey guide: cream dialog, side anchored to the animated head.
    No changes to the measured map/header or control rectangles. */
-#donkeyBubble{position:fixed;z-index:5;box-sizing:border-box;width:205px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 13px;border:1px solid #d5bd85;border-radius:14px;background:#fff2d6ee;color:#293d34;font:600 13px/1.26 system-ui;box-shadow:0 4px 12px #17281f55;pointer-events:none}
+#donkeyBubble{position:fixed;z-index:5;isolation:isolate;box-sizing:border-box;width:205px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 13px;border:1px solid transparent;border-radius:14px;background:none;color:#293d34;font:600 13px/1.26 system-ui;pointer-events:none}
 #donkeyBubble[hidden]{display:none!important}
-#donkeyBubble:after{position:absolute;content:"";width:12px;height:12px;top:var(--donkey-tail-y,50%);background:#fff2d6;transform:translateY(-50%) rotate(45deg);border:0}
-#donkeyBubble[data-side=right]:after{left:-7px;border-left:1px solid #d5bd85;border-bottom:1px solid #d5bd85}
-#donkeyBubble[data-side=left]:after{right:-7px;border-right:1px solid #d5bd85;border-top:1px solid #d5bd85}
+/* Each side uses one complete original vector silhouette. The illustration
+   extends beyond the text-safe body, so the tip consumes no text space.
+   No separate shape exists to move, overlap or darken its translucent fill. */
+#donkeyBubble::before{position:absolute;content:"";z-index:-1;inset:-1px -11px -1px -1px;background:url("/jeux/tulufan/bubble-right.svg?v=48") center/100% 100% no-repeat;filter:drop-shadow(0 3px 4px #17281f55);pointer-events:none}
+#donkeyBubble[data-side=right]::before{left:-11px;right:-1px;background-image:url("/jeux/tulufan/bubble-left.svg?v=48")}
+#donkeyBubble::after{content:none}
+#donkeyBubble .donkey-copy{display:block;position:relative;min-width:0;opacity:1}
+#donkeyBubble.donkey-enter[data-side=left]::before{animation:donkeyWipeFromRight 250ms cubic-bezier(.2,.7,.25,1) both}
+#donkeyBubble.donkey-enter[data-side=right]::before{animation:donkeyWipeFromLeft 250ms cubic-bezier(.2,.7,.25,1) both}
+#donkeyBubble.donkey-enter .donkey-copy{animation:donkeyWordsFade 175ms 250ms ease-out both}
+@keyframes donkeyWipeFromLeft{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes donkeyWipeFromRight{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes donkeyWordsFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#donkeyBubble.donkey-enter::before,#donkeyBubble.donkey-enter .donkey-copy{animation:none!important;clip-path:none;opacity:1}}
+
 :root.donkey-speaking #bagCoach,:root.donkey-speaking #notice,:root.donkey-dust #bagCoach,:root.donkey-dust #notice{visibility:hidden!important}
 @media(max-width:450px){#donkeyBubble{width:154px;height:68px;font-size:11px;padding:7px 10px}}
 @media(max-width:360px){#donkeyBubble{width:128px;height:72px;font-size:11px;padding:6px 8px}}

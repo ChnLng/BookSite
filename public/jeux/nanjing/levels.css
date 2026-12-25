@@ -23,15 +23,15 @@ body[data-city=nanjing] .level-select .level-arrow{bottom:4px}
 @media(max-height:500px){#nanjingBag .bag-slot .level-hanzi{font-size:29px}}
 
 /* Quiet first-person thought, not a speech pointer to a guide or avatar. */
-body[data-city=nanjing] #guide{box-sizing:border-box;display:grid;place-items:center;width:min(340px,calc(100vw - 370px));height:64px;min-height:64px;max-height:64px;padding:8px 14px;bottom:calc(16px + env(safe-area-inset-bottom));background:#fff2d6ee;border:1px solid #d5bd85;border-radius:20px;box-shadow:0 3px 12px #17281f55;text-align:center;color:#293d34}
-body[data-city=nanjing] #guide::before,body[data-city=nanjing] #guide::after{content:'';position:absolute;display:block;background:#fff2d6ee;border:1px solid #d5bd85;border-radius:50%;pointer-events:none}
+body[data-city=nanjing] #guide{box-sizing:border-box;display:grid;place-items:center;width:min(340px,calc(100vw - 370px));height:64px;min-height:64px;max-height:64px;padding:8px 14px;bottom:calc(16px + env(safe-area-inset-bottom));background:rgba(255,253,248,.95);border:1px solid #d5bd85;border-radius:20px;box-shadow:0 3px 12px #17281f55;text-align:center;color:#293d34}
+body[data-city=nanjing] #guide::before,body[data-city=nanjing] #guide::after{content:'';position:absolute;display:block;background:rgba(255,253,248,.95);border:1px solid #d5bd85;border-radius:50%;pointer-events:none}
 body[data-city=nanjing] #guide::before{width:7px;height:7px;left:15px;bottom:-6px}
 body[data-city=nanjing] #guide::after{width:4px;height:4px;left:7px;bottom:-10px}
 body[data-city=nanjing] #guide[hidden],body.loading[data-city=nanjing] #guide,body.error[data-city=nanjing] #guide,body.gate-locked[data-city=nanjing] #guide{display:none!important}
 body[data-city=nanjing] #guide #hint{font:600 .85rem/1.26 system-ui,sans-serif;color:#293d34;overflow-wrap:normal}
 body[data-city=nanjing] #guide #status{display:none}
-body[data-city=nanjing] #starterHelp{box-sizing:border-box;position:relative;background:#fff2d6ee;color:#293d34;border:1px solid #d5bd85;border-radius:13px;font-weight:600;min-height:34px;display:grid;place-items:center;padding:5px 9px;margin:0 auto 8px;max-width:none}
-body[data-city=nanjing] #starterHelp::before,body[data-city=nanjing] #starterHelp::after{content:'';position:absolute;border-radius:50%;background:#fff2d6ee;border:1px solid #d5bd85;pointer-events:none}
+body[data-city=nanjing] #starterHelp{box-sizing:border-box;position:relative;background:rgba(255,253,248,.95);color:#293d34;border:1px solid #d5bd85;border-radius:13px;font-weight:600;min-height:34px;display:grid;place-items:center;padding:5px 9px;margin:0 auto 8px;max-width:none}
+body[data-city=nanjing] #starterHelp::before,body[data-city=nanjing] #starterHelp::after{content:'';position:absolute;border-radius:50%;background:rgba(255,253,248,.95);border:1px solid #d5bd85;pointer-events:none}
 body[data-city=nanjing] #starterHelp::before{width:4px;height:4px;left:12px;bottom:-5px}body[data-city=nanjing] #starterHelp::after{width:2px;height:2px;left:6px;bottom:-7px}
 @media(max-width:700px){body[data-city=nanjing] #guide{width:min(290px,calc(100vw - 28px));height:58px;min-height:58px;max-height:58px;bottom:calc(145px + env(safe-area-inset-bottom));padding:6px 12px}body[data-city=nanjing] #guide #hint{font-size:.77rem}body[data-city=nanjing] #pickup{bottom:calc(214px + env(safe-area-inset-bottom))}body[data-city=nanjing] #starterHelp{min-height:38px;margin-bottom:8px}}
 @media(max-height:490px) and (orientation:landscape){body[data-city=nanjing] #guide{height:50px;min-height:50px;max-height:50px;bottom:13px;width:min(300px,calc(100vw - 270px));padding:5px 10px}body[data-city=nanjing] #guide #hint{font-size:.71rem}body[data-city=nanjing] #pickup{bottom:80px}body[data-city=nanjing] #starterHelp{min-height:28px;padding:4px 6px}}
@@ -39,3 +39,27 @@ body[data-city=nanjing] #starterHelp::before{width:4px;height:4px;left:12px;bott
    on tight screens only its panel steps below the title if necessary. */
 body[data-city=nanjing] #maparea{top:var(--nanjingMapTop,62px);right:var(--nanjingMapRight,12px)}
 body[data-city=nanjing] #mapbox{margin-top:var(--nanjingMapGap,0px)}
+/* A thought grows from the small outer dot, then its actual text fades in.
+   Clip-path affects only painting, not the fixed bubble box or control layout. */
+@keyframes nanjing-thought-wipe {
+ from{clip-path:circle(0px at 7px calc(100% + 10px))}
+ to{clip-path:circle(180% at 7px calc(100% + 10px))}
+}
+@keyframes nanjing-thought-text {
+ from{opacity:0}
+ to{opacity:1}
+}
+body[data-city=nanjing] #guide.thought-reveal,
+body[data-city=nanjing] #starterHelp.thought-reveal{
+ animation:nanjing-thought-wipe 260ms cubic-bezier(.22,.62,.32,1) both;
+}
+body[data-city=nanjing] #guide.thought-reveal #hint,
+body[data-city=nanjing] #starterHelp.thought-reveal .thought-text{
+ animation:nanjing-thought-text 175ms 260ms ease-out both;
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-city=nanjing] #guide.thought-reveal,
+ body[data-city=nanjing] #starterHelp.thought-reveal{animation:none!important;clip-path:none!important}
+ body[data-city=nanjing] #guide.thought-reveal #hint,
+ body[data-city=nanjing] #starterHelp.thought-reveal .thought-text{animation:none!important;opacity:1!important}
+}

@@ -30,26 +30,28 @@ body[data-city="chengdu"] #sampleCount{font-variant-numeric:tabular-nums}
 body.bag-open #joystick,body.bag-open #lowerRight,body.bag-open #guide,body.bag-open #lesson,body.bag-open #maparea{visibility:hidden}
 #tag[hidden]{display:none!important;margin:0!important;padding:0!important}
 body.ready #guide{display:none!important}
-#driverBubble{position:fixed;z-index:3;box-sizing:border-box;width:205px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 13px;border:1px solid #d5bd85;border-radius:14px;background:#fff2d6ee;color:#293d34;font:600 13px/1.26 system-ui;box-shadow:0 4px 12px #17281f55;pointer-events:none}
-#driverBubble[hidden]{display:none!important}#driverBubble:after{content:'';position:absolute;left:var(--tail-x,50%);bottom:-7px;transform:translateX(-50%) rotate(45deg);width:12px;height:12px;background:#fff2d6;border-right:1px solid #d5bd85;border-bottom:1px solid #d5bd85}#driverBubble.tail-hidden:after{display:none}
+#driverBubble{position:fixed;z-index:3;box-sizing:border-box;width:205px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 13px;border:1px solid #d8d2c7;border-radius:14px;background:rgba(255,253,248,.92);color:#293d34;font:600 13px/1.26 system-ui;box-shadow:0 4px 12px #17281f55;pointer-events:none}
+#driverBubble[hidden]{display:none!important}
 @media(max-width:450px){#driverBubble{width:160px;height:72px;font-size:11px;padding:7px 10px}}
 @media(max-height:450px) and (orientation:landscape){#driverBubble{width:165px;height:53px;font-size:11px;padding:5px 8px}}
 body.bag-open #driverBubble{display:none!important}
-#driverBubble.tail-side-left:after,#driverBubble.tail-side-right:after{top:var(--tail-y,50%);bottom:auto;transform:translateY(-50%) rotate(45deg);border:0}
-#driverBubble.tail-side-left:after{left:-7px;right:auto;border-left:1px solid #d5bd85;border-bottom:1px solid #d5bd85}
-#driverBubble.tail-side-right:after{right:-7px;left:auto;border-right:1px solid #d5bd85;border-top:1px solid #d5bd85}
-
 /* Map control remains directly below the language nav; only map content clears the heading when necessary. */
 body[data-city="chengdu"] #maparea{top:var(--maptop,calc(59px + env(safe-area-inset-top)));right:var(--mapright,calc(12px + env(safe-area-inset-right)));row-gap:var(--mapgap,5px);pointer-events:none}
 body[data-city="chengdu"] #maptoggle,body[data-city="chengdu"] #mapbox{pointer-events:auto}
 
-/* A real side-pointing speech tail: one open outline, no seam across its base.
-   The body keeps its original translucent colour, size and text. */
-#driverBubble.tail-side-left,#driverBubble.tail-side-right{--tail-center:clamp(22px,var(--tail-y,50%),calc(100% - 22px));border-color:transparent;background-clip:padding-box;box-shadow:none;filter:drop-shadow(0 4px 5px #17281f55)}
-#driverBubble.tail-side-left::before,#driverBubble.tail-side-right::before{content:'';position:absolute;inset:-1px;border:1px solid #d5bd85;border-radius:inherit;pointer-events:none;mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-size:100% 100%,3px 17px;mask-repeat:no-repeat;mask-composite:exclude}
-#driverBubble.tail-side-left::before{mask-position:0 0,left calc(var(--tail-center) - 8px)}
-#driverBubble.tail-side-right::before{mask-position:0 0,right calc(var(--tail-center) - 8px)}
-#driverBubble.tail-side-left::after,#driverBubble.tail-side-right::after{top:var(--tail-center);bottom:auto;transform:translateY(-50%);width:19px;height:18px;border:0;background-color:transparent;background-repeat:no-repeat;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 18'%3E%3Cpath d='M19 1 L1 9 L19 17 Z' fill='%23fff2d6' fill-opacity='.9333'/%3E%3Cpath d='M19 1 L1 9 L19 17' fill='none' stroke='%23d5bd85' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E")}
-#driverBubble.tail-side-left::after{left:-19px;right:auto}
-#driverBubble.tail-side-right::after{left:auto;right:-19px;transform:translateY(-50%) scaleX(-1)}
-#driverBubble.tail-hidden::before{mask:none}#driverBubble.tail-hidden::after{display:none}
+/* A complete transparent SVG silhouette for either side; the live text stays HTML.
+   No separate triangle, border mask, or overlapping graphics. */
+#driverBubble.tail-side-left,#driverBubble.tail-side-right{border-color:transparent;background:none;box-shadow:none;isolation:isolate;filter:drop-shadow(0 4px 5px #17281f55)}
+#driverBubble.tail-side-left::before,#driverBubble.tail-side-right::before{content:'';position:absolute;inset:-1px;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:100% 100%;border:0;border-radius:0;mask:none}
+#driverBubble.tail-side-left::before{left:-20px;background-image:url('/jeux/chengdu/bubble-left.svg?v=1')}
+#driverBubble.tail-side-right::before{right:-20px;background-image:url('/jeux/chengdu/bubble-right.svg?v=1')}
+#driverBubble.tail-side-left::after,#driverBubble.tail-side-right::after{display:none!important;content:none!important}
+
+#driverBubbleText{display:block;width:100%;text-align:center;opacity:1}
+#driverBubble.bubble-enter.tail-side-left::before{animation:bubbleRevealFromLeft 260ms cubic-bezier(.2,.65,.3,1) both}
+#driverBubble.bubble-enter.tail-side-right::before{animation:bubbleRevealFromRight 260ms cubic-bezier(.2,.65,.3,1) both}
+#driverBubble.bubble-enter #driverBubbleText{animation:bubbleTextReveal 180ms ease-out 260ms both}
+@keyframes bubbleRevealFromLeft{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes bubbleRevealFromRight{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes bubbleTextReveal{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#driverBubble.bubble-enter::before,#driverBubble.bubble-enter #driverBubbleText{animation:none!important;clip-path:none!important;opacity:1!important}}
