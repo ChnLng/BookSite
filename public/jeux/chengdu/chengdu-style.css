@@ -28,3 +28,4 @@ body[data-city="chengdu"] #sampleCount{font-variant-numeric:tabular-nums}
  #bagPanel button{min-height:30px;padding:4px 6px;font-size:10px}#bagPanel .bag-item{padding:3px!important;min-height:42px}
 }
 body.bag-open #joystick,body.bag-open #lowerRight,body.bag-open #guide,body.bag-open #lesson,body.bag-open #maparea{visibility:hidden}
+#tag[hidden]{display:none!important;margin:0!important;padding:0!important}
