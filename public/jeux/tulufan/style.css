@@ -453,3 +453,9 @@ header .brand>#brandSubtitle{grid-column:1/-1;grid-row:2;font-size:15.2px;font-w
 
 body{line-break:strict;word-break:normal}
 #bag .tile small,#bag .slot small,.hskCard small{line-break:strict;word-break:normal;overflow-wrap:break-word}
+
+/* Recenter and map share one stable row directly under language controls. */
+#map .mapActions{display:flex;justify-content:flex-end;align-items:stretch;gap:7px;pointer-events:none}
+#map .mapActions #faceForward{position:static;inset:auto;z-index:auto;pointer-events:auto;display:grid;place-items:center;min-height:0;height:var(--map-button-height,44px);width:var(--map-button-height,44px);aspect-ratio:1;align-self:stretch;flex:none;padding:0;border-radius:11px}
+#map .mapActions #faceForward[hidden]{display:none}
+#map .mapActions .mapToggle{flex:none}
