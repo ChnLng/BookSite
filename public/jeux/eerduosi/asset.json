@@ -1,5 +1,6 @@
 {
-  "actor": true,
+  "actor": false,
+  "grassCombined": true,
   "groundY": 0.074,
-  "notes": "Early static exploration scene. Mobile-size textures and batched geometry; Tripo static fountain arches and mist are visual placeholders, not real-time water. Horse actor moves as a static mesh without skeletal animation. The bottle remains on its original pedestal."
+  "notes": "Editable creative composite of Ordos elements. Static horse parked beside stable. Lake fountain visual arches and mist are static. Dedicated grass slope; first-person walking and seated tray descent. Separate real locations, not actual surveyed adjacency."
 }
