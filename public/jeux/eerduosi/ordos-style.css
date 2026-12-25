@@ -111,3 +111,4 @@ body.loading #starterGate,body.error #starterGate{display:none}
 body[data-city="eerduosi"] #grassBrake{background:#a95028;color:#fff4d8;border:1px solid #e6c095;min-height:48px;min-width:76px;font-weight:700;touch-action:none}
 body[data-city="eerduosi"] #grassBrake[hidden]{display:none}
 body[data-city="eerduosi"] #grassMode{font-size:.77rem;line-height:1.1;color:#e8c87d}
+@font-face{font-family:CityKai;src:url("/jeux/eerduosi/ordos-glyphs.ttf?v=fx-2") format("truetype");font-display:swap;unicode-range:U+4EE4,U+9752}

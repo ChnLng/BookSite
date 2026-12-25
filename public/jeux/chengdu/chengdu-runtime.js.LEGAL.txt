@@ -1,0 +1,12 @@
+Bundled license information:
+
+three/build/three.core.js:
+three/build/three.module.js:
+  /**
+   * @license
+   * Copyright 2010-2025 Three.js Authors
+   * SPDX-License-Identifier: MIT
+   */
+
+three/examples/jsm/libs/opentype.module.js:
+  /*! https://mths.be/codepointat v0.2.0 by @mathias */
