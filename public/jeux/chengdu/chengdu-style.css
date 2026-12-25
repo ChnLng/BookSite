@@ -59,3 +59,10 @@ body[data-city="chengdu"] #maptoggle,body[data-city="chengdu"] #mapbox{pointer-e
 /* CJK/Latin typography: never isolate closing punctuation on a new line. */
 body[data-city="chengdu"],body[data-city="chengdu"] *{line-break:strict;word-break:normal;overflow-wrap:normal}
 body[data-city="chengdu"] #subtitle,body[data-city="chengdu"] .starter-label,body[data-city="chengdu"] .bag-item small{overflow-wrap:normal;word-break:normal;line-break:strict}
+
+/* A short, region-specific opening description above the existing starter rule. */
+body[data-city="chengdu"] #starterIntro{margin:0 auto 7px;max-width:48ch;color:#f5ebd7;font:400 .78rem/1.26 system-ui,sans-serif;text-align:center;line-break:strict;word-break:normal;overflow-wrap:normal}
+body[data-city="chengdu"] #starterHelp{color:#f5d99e;font-weight:600}
+@media(max-width:700px){body[data-city="chengdu"] #starterIntro{font-size:.72rem;line-height:1.26;margin-bottom:6px}}
+@media(max-width:350px) and (max-height:650px) and (orientation:portrait){body[data-city="chengdu"] #starterIntro{font-size:.69rem;line-height:1.23;margin-bottom:4px}}
+@media(max-height:490px) and (orientation:landscape){body[data-city="chengdu"] #starterIntro{font-size:.66rem;line-height:1.20;margin-bottom:4px}}

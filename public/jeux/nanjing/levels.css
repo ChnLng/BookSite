@@ -72,3 +72,9 @@ body[data-city=nanjing],body[data-city=nanjing] :is(#heading,#starterGate,#guide
 body[data-city=nanjing] :is(#subtitle,.starter-label,#nanjingBag .bag-part,.bag-part span,#guide #hint,.level-foreign){
  line-break:strict;word-break:normal;overflow-wrap:normal;
 }
+
+/* Opening place introduction; distinct from the existing required action. */
+body[data-city=nanjing] #starterIntro{margin:0 auto 7px;max-width:48ch;color:#f6ead0;font:500 .76rem/1.26 system-ui,sans-serif;line-break:strict;word-break:normal;overflow-wrap:normal}
+@media(max-width:700px){body[data-city=nanjing] #starterIntro{font-size:.68rem;line-height:1.22;margin-bottom:5px}}
+@media(max-width:350px){body[data-city=nanjing] #starterIntro{font-size:.66rem;line-height:1.18;margin-bottom:4px}body[data-city=nanjing] #starterGate{bottom:calc(132px + env(safe-area-inset-bottom))}}
+@media(max-height:490px) and (orientation:landscape){body[data-city=nanjing] #starterIntro{font-size:.64rem;line-height:1.16;margin-bottom:4px}}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"><meta name="theme-color" content="#23332d"><meta name="description" content="Une balade en 3D à Chengdu à la découverte des sinogrammes."><title>Chengdu  Visd AR</title><link rel="icon" href="/images/logo.png"><link rel="stylesheet" href="/jeux/city-preview/style.css?v=4"><link rel="stylesheet" href="/jeux/chengdu/chengdu-style.css?v=12"><link rel="preload" as="image" href="/jeux/chengdu/bubble-left.svg?v=1"><link rel="preload" as="image" href="/jeux/chengdu/bubble-right.svg?v=1"></head>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"><meta name="theme-color" content="#23332d"><meta name="description" content="Une balade en 3D à Chengdu à la découverte des sinogrammes."><title>Chengdu  Visd AR</title><link rel="icon" href="/images/logo.png"><link rel="stylesheet" href="/jeux/city-preview/style.css?v=4"><link rel="stylesheet" href="/jeux/chengdu/chengdu-style.css?v=13"><link rel="preload" as="image" href="/jeux/chengdu/bubble-left.svg?v=1"><link rel="preload" as="image" href="/jeux/chengdu/bubble-right.svg?v=1"></head>
 <body class="loading" data-city="chengdu">
 <img id="poster" src="/jeux/chengdu/poster.webp" alt="">
 <canvas id="world" aria-label="Vue 3D interactive"></canvas>
@@ -7,10 +7,10 @@
 <aside id="maparea"><button id="maptoggle" aria-expanded="true" data-i18n="map">Carte</button><div id="mapbox"><canvas id="map" aria-label="Carte et position du joueur"></canvas></div></aside>
 <aside id="lesson" hidden><h2 id="lessonTitle"></h2><div id="sampleCount"></div><button id="bagButton">Ouvrir la boîte</button><p id="collectGuide"></p></aside>
 <section id="bagPanel" hidden role="dialog" aria-modal="true" aria-labelledby="bagTitle"><header><h2 id="bagTitle"></h2><button id="bagClose">Fermer</button></header><div id="bagCounter"></div><p id="bagInstructions"></p><div id="bagRadical"></div><div id="bagInventory"></div><div id="bagPager"></div><div id="bagRecipe"></div><p id="bagNotice"></p></section>
-<section id="starterGate" hidden aria-labelledby="starterTitle"><h2 id="starterTitle" data-i18n="starterTitle">Prêts pour la balade&#8239;?</h2><p id="starterHelp" data-i18n="starterHelp"></p><div id="starterCards"></div><p id="starterDistinct" data-i18n="starterDistinct" hidden></p><p id="starterProgress" role="status" aria-live="polite"></p></section>
+<section id="starterGate" hidden aria-labelledby="starterTitle"><h2 id="starterTitle" data-i18n="starterTitle">Prêts pour la balade&#8239;?</h2><p id="starterIntro" data-i18n="starterIntro"></p><p id="starterHelp" data-i18n="starterHelp"></p><div id="starterCards"></div><p id="starterDistinct" data-i18n="starterDistinct" hidden></p><p id="starterProgress" role="status" aria-live="polite"></p></section>
 <button id="pickup" hidden></button>
 <div id="driverBubble" hidden role="status" aria-live="polite"><span id="driverBubbleText"></span></div><div id="guide"><div id="hint"></div><div id="status"></div></div>
 <div id="bottom"><div id="joystick" role="group" aria-label="Joystick"><span class="dir n">↑</span><span class="dir e">→</span><span class="dir s">↓</span><span class="dir w">←</span><div id="thumb">✥</div></div><div id="lowerRight"><button id="recenter" data-i18n="view">Recentrer</button><button id="restart" data-i18n="restart">Retour au départ</button></div></div>
 <div id="loading"><div><div id="loadingtext" data-i18n="loading">Chargement du décor 3D…</div><progress id="progress" max="100" value="0"></progress><p id="disclaimer"></p></div></div>
-<script type="module" src="/jeux/chengdu/chengdu-runtime.js?v=30"></script>
+<script type="module" src="/jeux/chengdu/chengdu-runtime.js?v=31"></script>
 </body></html>
