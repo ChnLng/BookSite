@@ -4,14 +4,30 @@ const names={
   chengdu:{zh:[['成','Chéng'],['都','dū']],fr:'Chengdu',en:'Chengdu'},
   eerduosi:{zh:[['鄂','È'],['尔','ěr'],['多','duō'],['斯','sī']],fr:'Ordos',en:'Ordos'}
 };
-const lang=(navigator.languages?.[0]||navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en';
-document.documentElement.lang=lang;
-if(lang==='en'){
-  document.querySelector('h1').textContent='Game gallery';
-  document.title='Game gallery | Visd AR';
-  document.querySelector('.grid').setAttribute('aria-label','Game collection');
-  document.querySelector('.brand').setAttribute('aria-label','Visd AR home');
+const cookieLang=document.cookie.match(/(?:^|;\s*)visdar-language=(fr|en)(?:;|$)/)?.[1];
+let lang=cookieLang||((navigator.languages?.[0]||navigator.language||'fr').toLowerCase().startsWith('fr')?'fr':'en');
+const controls=[...document.querySelectorAll('.language-switch button')];
+const labels={fr:{title:'Le chinois en 3D',rights:'Tous droits réservés',collection:'Collection de jeux',home:'Accueil Visd AR',lang:'Langue',explore:'Explorer '},en:{title:'Chinese Language 3D Sceneries',rights:'All rights reserved',collection:'Game collection',home:'Visd AR home',lang:'Language',explore:'Explore '}};
+const redraws=[];
+function setGalleryLang(next,persist=false){
+  lang=next;
+  document.documentElement.lang=lang;
+  const ui=labels[lang];
+  document.querySelector('h1').textContent=ui.title;
+  document.title=ui.title+' | Visd AR';
+  document.querySelector('.grid').setAttribute('aria-label',ui.collection);
+  document.querySelector('.brand').setAttribute('aria-label',ui.home);
+  document.querySelector('.language-switch').setAttribute('aria-label',ui.lang);
+  document.querySelector('#rights').textContent=ui.rights;
+  for(const button of controls)button.setAttribute('aria-pressed',String(button.dataset.lang===lang));
+  for(const card of document.querySelectorAll('[data-city]')){
+    const name=names[card.dataset.city];if(name)card.setAttribute('aria-label',ui.explore+name[lang]);
+  }
+  if(persist)document.cookie='visdar-language='+lang+'; Path=/; Max-Age=31536000; SameSite=Lax';
+  for(const redraw of redraws)redraw();
 }
+for(const button of controls)button.addEventListener('click',()=>setGalleryLang(button.dataset.lang,true));
+setGalleryLang(lang);
 const clamp=(a,b,c)=>Math.max(b,Math.min(c,a));
 const eased=t=>1-Math.pow(1-t,3);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -97,7 +113,7 @@ function mountGold(card,city){
       fontReady.then(()=>{
         if(rev!==revision||!visible)return;
         const prev=progress;geometry();pointCloud();startedAt=performance.now();
-        draw(prev,1,0); 
+        draw(prev,1,0);
       });
     }else{
       if(!w||!points.length||progress<=0)return;
@@ -112,13 +128,14 @@ function mountGold(card,city){
   card.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){touching=true;sync();}});
   card.addEventListener('pointerup',e=>{if(e.pointerType==='touch'){touching=false;sync();}});
   card.addEventListener('pointercancel',()=>{touching=false;sync();});
-  window.addEventListener('resize',()=>{cancelAnimationFrame(raf);if(visible){geometry();pointCloud();progress=1;paintText(ctx,1,true);}else if(w)ctx.clearRect(0,0,w,h);},{passive:true});
+  const redraw=()=>{cancelAnimationFrame(raf);if(visible){geometry();pointCloud();progress=1;paintText(ctx,1,true);}else if(w)ctx.clearRect(0,0,w,h);};
+  redraws.push(redraw);
+  window.addEventListener('resize',redraw,{passive:true});
 }
 const cards=[...document.querySelectorAll('.tile[data-city]')];
 for(const card of cards){
   const name=names[card.dataset.city];
   if(!name)continue;
-  card.setAttribute('aria-label',(lang==='fr'?'Explorer ':'Explore ')+name[lang]);
   mountGold(card,name);
 }
 // The preview controller binds gesture handling immediately but starts GLB loading only on interaction.

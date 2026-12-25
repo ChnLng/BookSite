@@ -5,18 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9e9de">
   <meta name="description" content="Explorez les scènes en 3D de Visd AR : Turpan, Nanjing, Chengdu et Ordos.">
-  <title>Galerie des jeux | Visd AR</title>
+  <title>Le chinois en 3D | Visd AR</title>
   <link rel="icon" href="/images/logo.png">
-  <link rel="stylesheet" href="/jeux/gallery.css?v=3">
+  <link rel="stylesheet" href="/jeux/gallery.css?v=4">
 </head>
 <body>
   <main>
     <header>
       <a href="/" class="brand" aria-label="Accueil Visd AR"><img src="/images/logo.png" height="44" width="44" alt=""></a>
-      <div>
-        <p class="eyebrow">VISD AR</p>
-        <h1>Galerie des jeux</h1>
-      </div>
+      <h1>Le chinois en 3D</h1>
+      <nav class="language-switch" aria-label="Langue">
+        <button type="button" lang="fr" data-lang="fr" aria-pressed="true" aria-label="Passer au français">FR</button>
+        <button type="button" lang="en" data-lang="en" aria-pressed="false" aria-label="Switch to English">EN</button>
+      </nav>
     </header>
     <section class="grid" aria-label="Collection de jeux">
       <a class="tile playable" data-city="tulufan" data-model="/jeux/thumbs/turpan-miniature.glb" href="/jeux/tulufan" aria-label="Entrer dans Turpan, La clé de l’herbe">
@@ -40,7 +41,8 @@
       <div class="tile empty" aria-hidden="true"></div>
       <div class="tile empty" aria-hidden="true"></div>
     </section>
+    <footer class="series-footer"><span>© 2026 Visd AR</span><img src="/images/logo.png" alt="" width="22" height="22"><span id="rights">Tous droits réservés</span></footer>
   </main>
-  <script type="module" src="/jeux/gallery-cities.js?v=3"></script>
+  <script type="module" src="/jeux/gallery-cities.js?v=4"></script>
 </body>
 </html>
