@@ -139,6 +139,6 @@ for(const card of cards){
   mountGold(card,name);
 }
 // The preview controller binds gesture handling immediately but starts GLB loading only on interaction.
-import('/jeux/city-preview/hover.js?v=1').then(m=>{
+import('/jeux/city-preview/hover.js?v=2').then(m=>{
   for(const card of cards)m.mount(card,card.dataset.model);
 }).catch(error=>console.debug('3D preview unavailable',error));

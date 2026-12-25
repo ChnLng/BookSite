@@ -35,3 +35,6 @@ body.ready #guide{display:none!important}
 @media(max-width:450px){#driverBubble{width:160px;height:72px;font-size:11px;padding:7px 10px}}
 @media(max-height:450px) and (orientation:landscape){#driverBubble{width:165px;height:53px;font-size:11px;padding:5px 8px}}
 body.bag-open #driverBubble{display:none!important}
+#driverBubble.tail-side-left:after,#driverBubble.tail-side-right:after{top:var(--tail-y,50%);bottom:auto;transform:translateY(-50%) rotate(45deg);border:0}
+#driverBubble.tail-side-left:after{left:-7px;right:auto;border-left:1px solid #d5bd85;border-bottom:1px solid #d5bd85}
+#driverBubble.tail-side-right:after{right:-7px;left:auto;border-right:1px solid #d5bd85;border-top:1px solid #d5bd85}
