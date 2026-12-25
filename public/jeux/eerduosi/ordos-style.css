@@ -161,3 +161,20 @@ body[data-city="eerduosi"] #grassMode{font-size:.77rem;line-height:1.1;color:#e8
 @media(max-height:460px) and (orientation:landscape){.ordos-inventory-panel{left:50%;top:calc(var(--hudtop,90px) + 3px);width:calc(100vw - 250px);max-height:calc(100dvh - var(--hudtop,90px) - 12px);padding:5px;gap:3px}.ordos-inventory-item{min-height:53px}.ordos-piece-shape{width:24px;height:24px}.ordos-piece-label{font-size:.56rem}.ordos-inventory-instructions{font-size:.62rem}.ordos-slot{height:42px;width:42px}.ordos-result-text .level-assembly-diagram{width:60px;height:60px}}
 .ordos-inventory-count span{display:block}
 body[data-city="eerduosi"] #tag{display:none!important}
+
+/* Personal inner voice, not an external speaker or dialogue overlay. */
+body[data-city="eerduosi"] #guide.thought-mode{background:transparent;padding:0;box-shadow:none;}
+body[data-city="eerduosi"] #guide.thought-mode #hint{position:relative;display:grid;place-items:center;box-sizing:border-box;min-height:44px;width:100%;padding:6px 14px;border:1px solid #d5ba85;border-radius:22px;background:#fff2d6ed;color:#3f352b;font-weight:600;line-height:1.26;box-shadow:0 3px 9px #30240e25;}
+body[data-city="eerduosi"] #guide.thought-mode #hint:before,body[data-city="eerduosi"] #guide.thought-mode #hint:after{content:"";position:absolute;background:#fff2d6;border:1px solid #d5ba85;border-radius:50%;pointer-events:none;}
+body[data-city="eerduosi"] #guide.thought-mode #hint:before{width:7px;height:7px;left:30px;top:-9px;}
+body[data-city="eerduosi"] #guide.thought-mode #hint:after{width:4px;height:4px;left:22px;top:-15px;}
+body[data-city="eerduosi"] #guide.thought-mode #hint[hidden]{display:none;}
+body[data-city="eerduosi"] #guide.thought-mode #status{display:inline-block;background:#172b2bc4;border-radius:9px;padding:3px 8px;max-width:100%;margin-top:5px;}
+@media (max-width:700px){body[data-city="eerduosi"] #guide.thought-mode{max-width:250px;bottom:calc(145px + env(safe-area-inset-bottom))}body[data-city="eerduosi"] #guide.thought-mode #hint{min-height:45px;padding:5px 12px;}}
+@media(max-height:490px) and (orientation:landscape){body[data-city="eerduosi"] #guide.thought-mode{bottom:calc(8px + env(safe-area-inset-bottom));max-width:270px}body[data-city="eerduosi"] #guide.thought-mode #hint{min-height:40px}}
+
+/* Keep the map control physically coupled to the language switch. Only the
+   expanded map panel moves down where its width would intersect the title. */
+body[data-city="eerduosi"] #maparea{top:var(--map-anchor-top,64px);right:var(--map-anchor-right,12px);pointer-events:none}
+body[data-city="eerduosi"] #maparea>#maptoggle,body[data-city="eerduosi"] #maparea>#mapbox{pointer-events:auto}
+body[data-city="eerduosi"] #maparea>#mapbox{margin-top:var(--map-box-gap,0px)}

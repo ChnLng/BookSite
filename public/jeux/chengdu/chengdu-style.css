@@ -38,3 +38,7 @@ body.bag-open #driverBubble{display:none!important}
 #driverBubble.tail-side-left:after,#driverBubble.tail-side-right:after{top:var(--tail-y,50%);bottom:auto;transform:translateY(-50%) rotate(45deg);border:0}
 #driverBubble.tail-side-left:after{left:-7px;right:auto;border-left:1px solid #d5bd85;border-bottom:1px solid #d5bd85}
 #driverBubble.tail-side-right:after{right:-7px;left:auto;border-right:1px solid #d5bd85;border-top:1px solid #d5bd85}
+
+/* Map control remains directly below the language nav; only map content clears the heading when necessary. */
+body[data-city="chengdu"] #maparea{top:var(--maptop,calc(59px + env(safe-area-inset-top)));right:var(--mapright,calc(12px + env(safe-area-inset-right)));row-gap:var(--mapgap,5px);pointer-events:none}
+body[data-city="chengdu"] #maptoggle,body[data-city="chengdu"] #mapbox{pointer-events:auto}

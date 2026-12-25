@@ -405,3 +405,16 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
  .grassCopy{gap:3px}.grassCopy strong{font-size:.92rem}
  #grassTake{font-size:.74rem;min-width:72px;padding:5px 6px}
 }
+
+/* Real donkey guide: cream dialog, side anchored to the animated head.
+   No changes to the measured map/header or control rectangles. */
+#donkeyBubble{position:fixed;z-index:5;box-sizing:border-box;width:205px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 13px;border:1px solid #d5bd85;border-radius:14px;background:#fff2d6ee;color:#293d34;font:600 13px/1.26 system-ui;box-shadow:0 4px 12px #17281f55;pointer-events:none}
+#donkeyBubble[hidden]{display:none!important}
+#donkeyBubble:after{position:absolute;content:"";width:12px;height:12px;top:var(--donkey-tail-y,50%);background:#fff2d6;transform:translateY(-50%) rotate(45deg);border:0}
+#donkeyBubble[data-side=right]:after{left:-7px;border-left:1px solid #d5bd85;border-bottom:1px solid #d5bd85}
+#donkeyBubble[data-side=left]:after{right:-7px;border-right:1px solid #d5bd85;border-top:1px solid #d5bd85}
+:root.donkey-speaking #bagCoach,:root.donkey-speaking #notice,:root.donkey-dust #bagCoach,:root.donkey-dust #notice{visibility:hidden!important}
+@media(max-width:450px){#donkeyBubble{width:154px;height:68px;font-size:11px;padding:7px 10px}}
+@media(max-width:360px){#donkeyBubble{width:128px;height:72px;font-size:11px;padding:6px 8px}}
+@media(max-height:450px) and (orientation:landscape){#donkeyBubble{width:160px;height:54px;font-size:11px;padding:5px 8px}}
+@media(max-width:360px) and (orientation:portrait){#donkeyBubble{width:112px;height:76px;font-size:10.5px;padding:6px 6px}}
