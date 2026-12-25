@@ -206,3 +206,7 @@ body[data-city="eerduosi"] :is(button,#subtitle,.starter-label,.level-foreign,.o
 body[data-city="eerduosi"] :is(#zh,.level-hanzi,.starter-glyph){line-break:strict;word-break:normal;overflow-wrap:normal;hyphens:none;}
 body[data-city="eerduosi"] .ordos-piece-label{min-width:0;}
 @media(max-width:350px){body[data-city="eerduosi"] .ordos-piece-label{font-size:.58rem;}body[data-city="eerduosi"] #guide.thought-mode #hint{padding-inline:11px;}body[data-city="eerduosi"] .ordos-inventory-instructions{font-size:.70rem;}}
+
+body[data-city="eerduosi"] #boardSit{background:#e8c983;color:#22322d;border:1px solid #fff0c8;min-height:42px;font-weight:700}
+body[data-city="eerduosi"] #boardSit[hidden]{display:none}
+body[data-city="eerduosi"] #boardSit:disabled{opacity:.55}
