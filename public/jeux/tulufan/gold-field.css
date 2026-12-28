@@ -536,3 +536,12 @@ header #muteAll svg{width:36px;height:36px}
 #menu .menuEyebrow #status[hidden]{display:block!important;visibility:hidden!important;pointer-events:none}
 #menu #loadError:not([hidden]){font-size:12px;margin:6px 0;color:#ffe2ae;text-align:left;line-height:1.3}
 @media(max-width:320px){#menu .menuEyebrow{gap:3px}#menu .menuEyebrow .eyebrow{letter-spacing:.025em}}
+
+/* Read-aloud controls share a blue family, unlike the green/cream pinyin.
+   The ivory card needs a deeper shade; dark cards and 3D labels a brighter one. */
+:root{--voice-blue-light:#155b99;--voice-blue-dark:#7ed9ff}
+#goldKnowledge .voiceReadings .sound-button,#goldKnowledge .goldExamples .exampleVoice,
+#goldKnowledge .goldVoice .sound-button{color:var(--voice-blue-light)}
+#goldKnowledge .sound-button:focus-visible{outline-color:var(--voice-blue-light)}
+#hsk .hskCard .voiceReadings .sound-button,#hsk .wordExample .exampleVoice,
+#bag .voiceReadings .sound-button,#bag .pouchVoice .sound-button,header #muteAll{color:var(--voice-blue-dark)}
