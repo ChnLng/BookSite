@@ -527,3 +527,12 @@ header #muteAll svg{width:36px;height:36px}
 @media(max-width:320px){
  header .gameTools{width:max-content;max-width:calc(100vw - 24px);flex-wrap:nowrap}
 }
+
+/* Loading text lives in the existing VISD AR line. Its reserved slot stays
+   the same size before and after the asset loader completes. */
+#menu .menuEyebrow{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:17px;width:100%;margin:0;white-space:nowrap;box-sizing:border-box}
+#menu .menuEyebrow .eyebrow{font-size:clamp(8px,2.4vw,12px);letter-spacing:.065em;line-height:1.15;min-width:0;flex:0 1 auto}
+#menu .menuEyebrow #status{font-size:clamp(9px,2.5vw,12px);text-align:right;color:#ffe4a3;margin:0;line-height:1.15;flex:none;white-space:nowrap}
+#menu .menuEyebrow #status[hidden]{display:block!important;visibility:hidden!important;pointer-events:none}
+#menu #loadError:not([hidden]){font-size:12px;margin:6px 0;color:#ffe2ae;text-align:left;line-height:1.3}
+@media(max-width:320px){#menu .menuEyebrow{gap:3px}#menu .menuEyebrow .eyebrow{letter-spacing:.025em}}
