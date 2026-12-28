@@ -416,9 +416,8 @@ header #muteAll[aria-pressed=true] .muteSlash{display:block}
 header #muteAll:focus-visible{outline:2px solid #ffe1a3;outline-offset:1px}
 @media(max-width:320px){header #muteAll{width:26px;padding:2px}header #muteAll svg{width:22px;height:22px}header .topControls{column-gap:2px}}
 
-/* Same aqua speaker as the floating world glyphs. Keep it legible against ivory. */
-#goldKnowledge .voiceReadings .sound-button,#bag .voiceReadings .sound-button,#hsk .hskCard .voiceReadings .sound-button,header #muteAll{color:#87ead4}
-#goldKnowledge .voiceReadings .sound-button svg{filter:drop-shadow(.55px 0 #1b5448) drop-shadow(-.55px 0 #1b5448) drop-shadow(0 .55px #1b5448) drop-shadow(0 -.55px #1b5448)}
+/* Aqua speakers on dark surfaces. */
+#bag .voiceReadings .sound-button,#hsk .hskCard .voiceReadings .sound-button,header #muteAll{color:#87ead4}
 header .topControls{align-items:center}
 header #muteAll{width:36px;height:44px;padding:3px;align-self:center}
 header #muteAll svg{width:30px;height:30px}
@@ -442,7 +441,6 @@ header .gameTools>#hskBtn:not([hidden]){width:96px;min-width:96px;max-width:96px
 /* Each vocabulary example has its own unboxed Mandarin read-aloud button. */
 #goldKnowledge .goldExamples .exampleVoice,#hsk .wordExample .exampleVoice{position:static!important;inset:auto!important;display:inline-grid;place-items:center;vertical-align:middle;flex:none;width:16px;height:20px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#87ead4;line-height:1;touch-action:manipulation}
 #goldKnowledge .goldExamples .exampleVoice svg,#hsk .wordExample .exampleVoice svg{width:15px;height:15px}
-#goldKnowledge .goldExamples .exampleVoice svg{filter:drop-shadow(.55px 0 #1b5448) drop-shadow(-.55px 0 #1b5448) drop-shadow(0 .55px #1b5448) drop-shadow(0 -.55px #1b5448)}
 #goldKnowledge .goldExamples .exampleVoice:hover,#hsk .wordExample .exampleVoice:hover{color:#bb8034;background:none}
 #goldKnowledge .goldExamples div>.exampleHanzi{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;flex:none;font:inherit;color:inherit}
 #hsk .wordExample .exampleHanzi{display:inline-flex;align-items:baseline;white-space:nowrap;gap:1px;margin-left:2px;vertical-align:middle}
@@ -468,6 +466,26 @@ header .gameTools>#hskBtn:not([hidden]){width:96px;min-width:96px;max-width:96px
 
 #goldKnowledge .glossMeta{color:#665539;font-weight:650;line-height:1.15}
 
+/* Ivory discovery card. Keep the pinyin centred with an equal spacer opposite
+   the speaker. The extra touch area does not change glyph or line height. */
+#goldKnowledge .voiceReadings.single .voiceSyllable.hasVoice::before{width:20px}
+#goldKnowledge .voiceReadings .voiceSyllable{gap:4px}
+#goldKnowledge .voiceReadings .sound-button,
+#goldKnowledge .goldExamples .exampleVoice{
+  position:relative!important;
+  width:20px;height:20px;color:#00564e;
+}
+#goldKnowledge .voiceReadings .sound-button::after,
+#goldKnowledge .goldExamples .exampleVoice::after{
+  content:"";position:absolute;inset:-3px;
+}
+#goldKnowledge .voiceReadings .sound-button svg,
+#goldKnowledge .goldExamples .exampleVoice svg{width:20px;height:20px}
+#goldKnowledge .sound-button svg path[stroke]{stroke-width:2.45}
+#goldKnowledge .voiceReadings .sound-button:is(:hover,:active),
+#goldKnowledge .goldExamples .exampleVoice:is(:hover,:active){color:#803700}
+#goldKnowledge .sound-button:focus-visible{outline:2px solid #00564e;outline-offset:1px}
+
 /* Map legend: the number reserves two digit positions, and the gold/white
    explanations keep their line and position when the number changes. */
 #map .mapBody #mapLegend{display:grid;grid-template-columns:1fr;gap:2px;line-height:1.2;font-size:clamp(.65rem,1.26vw,.76rem)}
@@ -479,3 +497,33 @@ header .gameTools>#hskBtn:not([hidden]){width:96px;min-width:96px;max-width:96px
 header #muteAll{width:43px;height:44px;padding:2px}
 header #muteAll svg{width:36px;height:36px}
 @media(max-width:320px){header #muteAll{width:34px;height:42px;padding:1px}header #muteAll svg{width:31px;height:31px}}
+
+/* Catalogue: original Kai strokes without synthetic bold or outline.
+   Example rows start at the same left edge; the pinyin remains above each Hanzi. */
+#hsk .hskCard .catalogHanzi,#hsk .hskCard .catalogHanzi *,
+#hsk .hskCard .decomp ruby,#hsk .hskCard .decomp ruby>span,
+#hsk .hskCard .wordExample .exampleHanzi ruby,
+#hsk .hskCard .wordExample .exampleHanzi ruby>span,
+#hsk .hskCard .wordExample .learnedHanzi{
+  -webkit-text-stroke:0!important;text-shadow:none!important;
+  font-weight:400!important;font-synthesis:none;
+}
+#hsk .hskCard .wordExample .exampleHanzi rt,#hsk .hskCard .decomp rt{
+  -webkit-text-stroke:0!important;text-shadow:none!important;font-weight:600!important;
+}
+#hsk .hskCard .wordExample{display:block;text-align:left;padding-inline:3px;box-sizing:border-box;width:100%}
+#hsk .hskCard small:has(.wordExample){text-align:left}
+/* Keep catalogue paging and action controls inside its safe vertical region.
+   The card grid alone can scroll on a short screen; no visible scrollbar. */
+#hsk .panelFit{
+  height:min(calc(2 * var(--catalog-card-height,124px) + 201px),calc(100svh - var(--dialog-safe-top,8px) - 33px));
+  grid-template-rows:40px 58px minmax(0,1fr) 36px 38px;
+}
+#hsk .hskList{overflow-y:auto;scrollbar-width:none;min-height:0}
+#hsk .hskList::-webkit-scrollbar{display:none}
+@media(max-height:500px) and (orientation:landscape){
+ #hsk .panelFit{height:min(calc(var(--catalog-card-height,124px) + 162px),calc(100svh - var(--dialog-safe-top,8px) - 27px));grid-template-rows:33px 49px minmax(0,1fr) 32px 32px}
+}
+@media(max-width:320px){
+ header .gameTools{width:max-content;max-width:calc(100vw - 24px);flex-wrap:nowrap}
+}
