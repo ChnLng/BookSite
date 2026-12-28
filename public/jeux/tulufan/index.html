@@ -78,4 +78,4 @@ function fit(){
 function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;fit()})}}
 new ResizeObserver(schedule).observe(heading);new MutationObserver(schedule).observe(title,{childList:true,characterData:true,subtree:true});new MutationObserver(schedule).observe(menu,{attributes:true,attributeFilter:['hidden']});document.fonts.ready.then(schedule);addEventListener('resize',schedule);schedule();
 })();
-</script><script type="module" src="/jeux/tulufan/game.js?v=85-poplar-canopy"></script></body></html>
+</script><script type="module" src="/jeux/tulufan/game.js?v=86-discovery-title"></script></body></html>
