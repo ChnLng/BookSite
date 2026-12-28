@@ -4812,7 +4812,7 @@ const GoldField = (() => {
     const leaf=(x,y,rx=15,ry=7,a=-.45)=>{E(x,y,rx,ry,green,a);line(x-rx*.63,y+ry*.58,x+rx*.68,y-ry*.55,'#d0dca0',1)};
     const fruit=(x,y,c=red)=>{E(x-6,y,18,23,c,-.15);E(x+6,y,18,23,c,.15);line(x,y-23,x+3,y-31,'#69502f',3);leaf(x+13,y-26,12,5,-.4);E(x-11,y-8,3,7,['#e8ac8b','#e8ac8b','#ffe7ba','#ffe7ba'],-.15)};
     const book=(x=26,y=37,col='#45846d')=>{rect(x+3,y+3,72,61,'#382e2b');rect(x,y,72,61,col);rect(x+6,y+5,62,48,'#ede3be');rect(x+35,y+5,2,48,'#a79c75');for(let i=0;i<5;i++){rect(x+10,y+12+i*7,20,2,'#b7b28d');rect(x+41,y+12+i*7,19-i%3*3,2,'#b7b28d')}rect(x,y+54,72,5,'#c7af86')};
-    const cup=(x=37,y=55,c=blue)=>{E(x+27,y+37,40,7,['#70583c','#b2a57a','#f7efce','#d3c4a0']);E(x+27,y+4,25,9,gold);for(let yy=0;yy<33;yy++){const w=46-yy*.47;rect(x+27-w/2,y+5+yy,w,1,c[3]);px(x+27-w/2,y+5+yy,c[0],3,1);px(x+27-w/2+5,y+5+yy,c[2],4,1)}E(x+27,y+4,22,6,['#6a4d36','#95672e','#f2d189','#c18b3b']);for(let k=0;k<3;k++)for(let y0=0;y0<17;y0++){const yy=y-6-y0,x0=x+15+k*10+Math.sin(y0/4+t/350)*3;ctx.globalAlpha=(1-y0/19)*.8;px(x0,yy,'#f9f2dd',2,2)}ctx.globalAlpha=1};
+    const cup=(x=37,y=55,c=blue,liquid=['#6a4d36','#95672e','#f2d189','#c18b3b'],rim=gold)=>{E(x+27,y+37,40,7,['#70583c','#b2a57a','#f7efce','#d3c4a0']);E(x+27,y+4,25,9,rim);for(let yy=0;yy<33;yy++){const w=46-yy*.47;rect(x+27-w/2,y+5+yy,w,1,c[3]);px(x+27-w/2,y+5+yy,c[0],3,1);px(x+27-w/2+5,y+5+yy,c[2],4,1)}E(x+27,y+4,22,6,liquid);for(let k=0;k<3;k++)for(let y0=0;y0<17;y0++){const yy=y-6-y0,x0=x+15+k*10+Math.sin(y0/4+t/350)*3;ctx.globalAlpha=(1-y0/19)*.8;px(x0,yy,'#f9f2dd',2,2)}ctx.globalAlpha=1};
     const coin=(x,y,r=12)=>{E(x,y,r,r,gold);E(x,y,r-3,r-3,['#bf8c40','#d5a74c','#ffe8a6','#efc96a']);rect(x-1,y-5,2,10,'#b48236');rect(x-3,y-2,6,2,'#b48236')};
     const phase=Math.sin(t/500)*1.6;
     ctx.save();ctx.beginPath();ctx.rect(0,128*(1-prog),128,128*prog);ctx.clip();
@@ -4831,7 +4831,7 @@ const GoldField = (() => {
         for(let i=0;i<7;i++){const x=37+i*8,y=49+Math.abs(i-3)*7;E(x,y,14,28,green,(i-3)*.17);line(x,y-20,x,y+24,'#c6e2aa',2)}
         E(63,91,24,11,['#50663c','#b4c982','#f3e7c7','#cfdca5']);line(35,90,91,90,'#6b8f55',2);break;
       }
-      case '茶': cup(36,59,green);break;
+      case '茶': cup(36,59,['#42271e','#79503a','#b78a5c','#68432e'],['#687d3a','#9bbd63','#e9edab','#bdd58b'],['#3e251b','#76503a','#c49869','#9b6b46']);break;
       case '药':{
         rect(36,44,55,51,'#80533e');rect(38,42,49,49,'#b36d43');rect(44,34,38,10,'#d9b786');rect(40,56,45,24,'#eae2bc');rect(57,61,7,15,'#af5a4a');rect(53,65,15,7,'#af5a4a');leaf(27,30,13,7,.6);leaf(91,26,13,6,-.6);E(25,92,11,5,gold,.3);E(101,96,11,5,blue,-.5);break;
       }
