@@ -465,3 +465,5 @@ header .gameTools>#hskBtn:not([hidden]){width:96px;min-width:96px;max-width:96px
 #hsk .wordExample .exampleHanzi ruby>span{font-size:15.5px;font-weight:650}
 #hsk .wordExample .exampleHanzi rt{font-size:11.5px}
 @media(max-width:500px){#goldKnowledge .goldExamples .exampleHanzi ruby>span{font-size:20px}}
+
+#goldKnowledge .glossMeta{color:#665539;font-weight:650;line-height:1.15}
