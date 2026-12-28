@@ -4105,7 +4105,7 @@ function installFriendshipTrees(root,model){
   });
   const group=new Vt;group.name="Poplar and willow friendship garden";
   // A single rigid placement preserves the original two-tree spacing, roots and cord.
-  model.name="Friendship poplar and willow";model.scale.setScalar(4.8);model.rotation.y=1.25;model.position.set(-9.6,-.072,-17.15);group.add(model);
+  model.name="Friendship poplar and willow";model.scale.setScalar(4.8);model.rotation.y=1.25;model.position.set(-9.8,-.105,-13.75);group.add(model);
   root.add(group);group.updateWorldMatrix(true,true);
   const a=model.getObjectByName("PoplarTrunk"),b=model.getObjectByName("WillowTrunk");
   if(!a||!b){group.removeFromParent();return;}
@@ -4136,7 +4136,7 @@ function installFriendshipTrees(root,model){
     if(/trunks/i.test(o.name+" "+(o.parent?.name||"")))fo.push(o);
   });
   // A small earthen irrigation run along the courtyard wall, not a trunk in water.
-  const strip=new Vt;strip.name="Shallow garden irrigation run";strip.position.set(-10.93,0,-18.45);
+  const strip=new Vt;strip.name="Shallow garden irrigation run";strip.position.set(-10.93,0,-14.35);
   const stone=new Nt({color:0x9b8061,roughness:.92}),wet=new Nt({color:0x5d4931,roughness:.96}),water=new Nt({color:0x7daba0,roughness:.38,metalness:.08,transparent:true,opacity:.88});
   function channelPart(w,h,d,x,y,z,mat,n){const o=new ut(new Kn(w,h,d),mat);o.position.set(x,y,z);o.name=n;o.receiveShadow=true;strip.add(o);}
   channelPart(.43,.055,2.38,0,.022,0,wet,"Moist clay irrigation bed");
