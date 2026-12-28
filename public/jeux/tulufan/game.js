@@ -4850,7 +4850,7 @@ const GoldField = (() => {
         for(let i=0;i<24;i++){let x=31+i*2.7,y=69-Math.sin(i/23*Math.PI)*14;E(x,y,10,13,green,.35);px(x-4,y-8,'#cfdfa1',2,2);px(x+3,y+3,'#315a37',2,2)}leaf(27,53,12,6,-.55);break;
       }
       case '落':{
-        line(24,22,90,25,'#806446',5);leaf(42,22,16,6,.45);leaf(83,29,13,5,-.3);let f=(t%3400)/3400,y=30+75*f,x=66+Math.sin(f*7)*18;E(x,y,17,7,['#8c4c26','#c88640','#f3c55f','#db943c'],f*2.7);line(x-10,y,x+10,y,'#eacf7c',1);break;
+        line(24,22,90,25,'#806446',5);leaf(42,22,16,6,.45);leaf(83,29,13,5,-.3);let cycle=t%7600,f=Math.min(1,cycle/6300),y=30+75*f,x=66+Math.sin(f*5.2)*10;ctx.save();ctx.globalAlpha*=Math.min(1,cycle/350,(7600-cycle)/550);E(x,y,17,7,['#8c4c26','#c88640','#f3c55f','#db943c'],f*1.65);line(x-10,y,x+10,y,'#eacf7c',1);ctx.restore();break;
       }
       case '艺':{
         E(60,67,37,29,['#735b44','#ad855a','#efd6a4','#d8b27b'],-.2);E(81,74,7,7,['#795d42','#8a6c4a','#c9ab7f','#a78b63']);for(let [x,y,c] of [[37,58,red],[53,45,blue],[70,48,green],[37,75,gold]])E(x,y,7,7,c);
