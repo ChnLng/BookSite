@@ -3,3 +3,7 @@ This game includes a selection of sinogrammes with the radical 艹. Play levels,
 Radical identification was checked against the Unicode Character Database (Unihan, kRSUnicode, Unicode 17).
 https://unicode.org/reports/tr38/
 https://www.unicode.org/license.txt
+
+Hanzi web font: LXGW WenKai GB Regular v1.530, SIL Open Font License 1.1.
+https://github.com/lxgw/LxgwWenkaiGB/releases/tag/v1.530
+The locally bundled subset covers every Han character used by this version. License text: WenKai-OFL.txt.

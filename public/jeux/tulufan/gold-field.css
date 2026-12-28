@@ -1,0 +1,369 @@
+#goldKnowledge{position:fixed;z-index:90;width:min(330px,calc(100vw - 20px));box-sizing:border-box;padding:13px 15px 11px;background:rgba(255,251,235,.91);color:#403322;border:1px solid rgba(187,151,84,.75);border-radius:16px;box-shadow:0 6px 24px #211b2563;backdrop-filter:blur(8px);font:500 13px/1.35 "Visd Oasis Characters",system-ui,sans-serif;pointer-events:auto;overflow-wrap:normal;word-break:normal;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path .4s ease,opacity .45s ease}#goldKnowledge.goldOpen{clip-path:inset(0);opacity:1}#goldKnowledge[hidden]{display:none}#goldKnowledge .goldCardTop{display:flex;align-items:center;justify-content:space-between;font-size:12px;letter-spacing:.04em;color:#876128;font-weight:650}#goldKnowledge button[data-gold-close]{padding:0 5px;background:transparent;color:#705534;border:0;font:24px/1 "Visd Oasis Characters",system-ui;cursor:pointer}#goldKnowledge .goldFormula{display:grid;grid-template-columns:1fr .22fr 1fr .22fr 1fr;align-items:center;gap:3px;margin:6px 0 8px}#goldKnowledge .goldCell{display:flex;align-items:center;text-align:center;flex-direction:column;min-width:0}#goldKnowledge .goldReading{font-size:13px;min-height:18px;color:#4b684d}#goldKnowledge .goldGlyph{font-family:"Visd Oasis Characters","Visd Oasis Kai",sans-serif;color:#9e6d20;font-size:37px;line-height:1;height:42px;display:grid;place-items:center}#goldKnowledge .goldGlyph .contextForm{width:37px;height:37px}#goldKnowledge .goldGloss{font-size:10px;line-height:1.2;min-height:27px;max-width:90px;display:flex;align-items:center;justify-content:center}#goldKnowledge .goldOperator{color:#8f783f;font-size:20px;text-align:center;align-self:start;margin-top:27px}#goldKnowledge p{margin:2px 0 9px;padding-top:8px;border-top:1px solid #d5c7a6;font-size:12px}#goldKnowledge .goldExamples{display:grid;gap:5px}#goldKnowledge .goldExamples div{display:flex;align-items:center;gap:9px;font-size:18px;font-family:"Visd Oasis Characters","Visd Oasis Kai",sans-serif;}#goldKnowledge .goldExamples ruby{white-space:nowrap}#goldKnowledge .goldExamples rt{font-family:"Visd Oasis Characters",system-ui;font-size:10px;color:#4b684d}#goldKnowledge .goldExamples div>span{font:12px "Visd Oasis Characters",system-ui;color:#51432e}#goldKnowledge .goldRehear{position:absolute;right:9px;bottom:8px}#goldKnowledge .goldRehear button{height:25px;width:25px;padding:3px}#bag .goldBagRadical{display:flex;gap:13px;align-items:center;justify-content:center;font:36px "Visd Oasis Characters",serif;color:#d4a84e}#bag .goldBagRadical small{font:15px "Visd Oasis Characters",system-ui;color:#fff4db}#bag .goldBagRadical rt{font:14px "Visd Oasis Characters",system-ui}#hskClassic{display:none!important}@media(max-width:500px){#goldKnowledge{width:min(288px,calc(100vw - 16px));padding:10px 12px;font-size:12px}#goldKnowledge .goldGlyph{font-size:33px;height:37px}#goldKnowledge .goldGloss{font-size:10px;min-height:23px}#goldKnowledge p{font-size:11px;margin:1px 0 5px}#goldKnowledge .goldExamples div{font-size:16px;gap:6px}#goldKnowledge .goldExamples div>span{font-size:11px}}
+
+/* Centered moderate-size transparent steering, no redundant on-screen HUD. */
+#hud,#bagCoach{display:none!important}
+header .gameTools>#hskBtn:not([hidden]){display:inline-flex;align-items:center;justify-content:center;grid-column:1/-1;grid-row:3;justify-self:start;margin:5px 0 0;padding:5px 12px;min-height:33px;font:600 13px/1.1 "Visd Oasis Characters",system-ui,sans-serif;background:#254437be;border:1px solid #d5be86a8;border-radius:8px;color:#fff4d5}
+header .gameTools>#hskBtn[hidden]{display:none}
+#hskRestart{font-size:.86rem}
+#realPouchHint{position:fixed;z-index:7;max-width:min(188px,42vw);padding:8px 11px;font:550 13px/1.35 "Visd Oasis Characters",system-ui;color:#fff5da;border:1px solid #e8c981b0;border-radius:10px;background:rgba(32,54,42,.83);pointer-events:none;box-shadow:0 3px 12px #11201360;line-break:strict}
+#realPouchHint[hidden]{display:none}
+#realPouchHint::before{content:"";position:absolute;width:0;height:0;top:calc(50% - 6px);border:6px solid transparent}
+#realPouchHint[data-side=right]::before{left:-12px;border-right-color:#e8c981}
+#realPouchHint[data-side=left]::before{right:-12px;border-left-color:#e8c981}
+@media(max-width:849px),(any-pointer:coarse){
+ :root{--stick-size:clamp(100px,29vw,122px)}
+ #touch{left:calc(var(--view-left,0px) + var(--visible-width,100vw)/2);transform:translateX(-50%);bottom:max(15px,calc(env(safe-area-inset-bottom) + 10px));border-color:#b3e4f0a8;background:rgba(11,28,53,.38);box-shadow:none}
+ #joystick{background:radial-gradient(circle,#304b7773 0 34%,#20365c70 35% 64%,#11244580 65%);box-shadow:inset 0 0 0 3px #83d6ec42}
+ #joystick .stick-thumb{width:44%;border-color:#ecfdffb0;background:radial-gradient(circle at 34% 26%,#ecfdffdb,#80b9dfc2);box-shadow:0 2px 6px #20344d70}
+ #joystick[data-active] .stick-thumb{background:radial-gradient(circle at 34% 26%,#fff,#bceefaef 46%,#79bbdce0 100%)}
+ #touch[data-locked]{opacity:.72}
+ header .gameTools>#hskBtn:not([hidden]){min-height:36px;font-size:12px;padding:5px 11px}
+}
+@media(max-height:500px) and (orientation:landscape){:root{--stick-size:100px}}
+
+
+/* Shared city UI: square, top-aligned brand mark; independent tools. */
+header .headerStack{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;max-width:calc(100% - 104px);pointer-events:none}
+header .brand{display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto;align-items:start;column-gap:9px;row-gap:2px;padding:8px 11px;width:max-content;max-width:100%;box-sizing:border-box}
+header .brand>a,header:has(#rankSelect:not([hidden])) .brand>a{grid-column:1;grid-row:1/3;align-self:start;display:block;width:52px;height:52px;min-height:0;max-height:none;aspect-ratio:1;box-sizing:border-box}
+header .brand>a img{display:block;width:100%;height:100%;aspect-ratio:1;object-fit:contain}
+header .brand>.game-name{grid-column:2;grid-row:1;display:flex;flex-wrap:nowrap;align-items:baseline;gap:8px;font-size:clamp(22px,2.4vw,30px);line-height:1.04}
+header .brand .game-name>#brandName{font-size:clamp(20px,2.3vw,26px);font-weight:700}
+header .brand>#brandSubtitle{grid-column:2;grid-row:2;align-self:start;margin:1px 0 0;font-size:14px;line-height:1.15;white-space:normal}
+header .gameTools{display:flex;align-items:stretch;gap:6px;max-width:100%}
+header .gameTools:has(>button[hidden]):not(:has(>button:not([hidden]))){display:none}
+header .gameTools>#rankSelect:not([hidden]),header .gameTools>#hskBtn:not([hidden]){display:inline-flex;align-items:center;justify-content:center;align-self:stretch;box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:4px 11px;border:1px solid #d5be86a8;border-radius:9px;background:#254437e6;color:#fff4d5;font:600 13px/1.12 "Visd Oasis Characters",system-ui,sans-serif;pointer-events:auto}
+header .gameTools>#rankSelect:not([hidden]){width:128px;max-width:128px;min-width:0;gap:4px}
+header .gameTools>#hskBtn:not([hidden]){min-width:84px;white-space:nowrap}
+header .gameTools>button[hidden]{display:none!important}
+header .gameTools #rankSelect .rankCaption{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.06}
+header .gameTools #rankSelect .rankHanzi{font-family:"Visd Oasis Characters","Visd Oasis Characters",system-ui,sans-serif;font-size:14px}
+header .gameTools #rankSelect .rankTranslation{font-size:10px;line-height:1.1}
+/* A fixed catalogue grid across every stage and page, including a partial last page.
+   The text bands are measured to reserve only the longest content at this viewport. */
+#hsk.panel{width:min(94vw,550px);height:auto;max-height:calc(100svh - 28px);top:50svh;padding:12px;box-sizing:border-box;overflow:clip;border-radius:17px}
+#hsk .panelFit{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:40px 49px auto 36px 38px;gap:6px;transform:scale(var(--catalog-scale,1));transform-origin:top center}
+#hsk .panelTop{height:40px;min-width:0;gap:4px}
+#hsk .panelTop h2{margin:0;font-size:clamp(.95rem,3.8vw,1.3rem);line-height:1.12;min-width:0}
+#hsk .panelTop .close{flex:0 0 35px;width:35px;height:35px;min-height:35px}
+#hsk .hskLevels{margin:0;height:49px;grid-template-rows:49px;gap:4px}
+#hsk #hskLevels button{height:49px;min-height:0;margin:0;padding:3px 2px;font-size:.81rem}
+#hsk .hskList{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,var(--catalog-card-height,124px));min-height:0;gap:5px}
+#hsk .hskCard{height:var(--catalog-card-height,124px);box-sizing:border-box;display:grid;grid-template-rows:var(--catalog-glyph,45px) var(--catalog-gloss,30px) var(--catalog-decomp,34px);align-items:start;gap:3px;padding:5px 3px;border-radius:8px;min-height:0}
+#hsk .hskCard .glyph-reading{align-self:center;margin:0;font-size:1.7rem;line-height:1.04}
+#hsk .hskCard small{margin:0;font-size:12px;line-height:1.16;align-self:start;overflow-wrap:break-word}
+#hsk .hskCard .decomp{margin:0;line-height:1.12;font-size:.81rem;align-self:start}
+#hsk .hskCard .componentCaption{font-size:10px;line-height:1.12;margin:2px 0 0;max-width:none}
+#hsk .hskPaging,#hsk .hskActions{margin:0;min-height:0;gap:5px}
+#hsk .hskPaging button{height:34px;min-height:34px}
+#hsk .hskPaging span{font-size:11.5px;line-height:1.12}
+#hsk .hskActions button{height:38px;min-height:38px;white-space:normal;padding:4px 9px;font-size:12px}
+#hsk .hskActions{justify-content:center}
+#hsk .catalogMeasure{position:absolute;left:-10000px;top:0;visibility:hidden;pointer-events:none;display:block;height:auto}
+#hsk .catalogMeasure .hskCard{height:auto;display:block;position:relative}
+#hsk .catalogMeasure .hskCard .glyph-reading,#hsk .catalogMeasure .hskCard small,#hsk .catalogMeasure .hskCard .decomp{display:block;max-height:none}
+#bag.panel{width:min(94vw,326px);height:auto;max-height:calc(100svh - 28px);top:50svh;padding:12px;box-sizing:border-box;border-radius:17px;overflow:clip}
+#bag .panelFit{transform:none}
+#bag .panelTop{padding:0;height:38px;gap:5px}
+#bag .panelTop h2{margin:0;font-size:1.12rem;line-height:1.15}
+#bag .panelTop .close{height:34px;width:34px;min-height:34px;flex:none}
+#bag .panelContent{display:flex;flex-direction:column;gap:7px;padding:0;overflow:visible}
+#bag #hint{margin:0;min-height:0;font:500 12.5px/1.3 "Visd Oasis Characters",system-ui;text-align:left}
+#bag #inventoryLabel{font-size:12px;margin:0;line-height:1.2}
+#bag #inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:0;min-height:70px;width:100%}
+#bag #inventory .goldBagRadical{min-height:70px;padding:5px 4px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid #d7bc7c80;border-radius:9px;background:#304b3ba6;font-size:32px;line-height:1.05}
+#bag #inventory .goldBagRadical:only-child{grid-column:1/-1;width:calc((100% - 5px)/2);justify-self:center}
+#bag #inventory .goldBagRadical small{font:500 12px/1.15 "Visd Oasis Characters",system-ui;text-align:center}
+#bag #inventory .goldBagRadical rt{font-size:12px}
+#bag [hidden]{display:none!important}
+@media(max-width:849px),(any-pointer:coarse){
+ header .headerStack{max-width:calc(100vw - 106px)}
+ header .brand{grid-template-columns:43px minmax(0,1fr);padding:6px 8px;column-gap:7px}
+ header .brand>a,header:has(#rankSelect:not([hidden])) .brand>a{width:43px;height:43px}
+ header .brand>.game-name{font-size:clamp(19px,5.6vw,23px);gap:5px}
+ header .brand .game-name>#brandName{font-size:clamp(15px,4vw,18px)}
+ header .brand>#brandSubtitle{font-size:11.5px}
+ header .gameTools>#rankSelect:not([hidden]),header .gameTools>#hskBtn:not([hidden]){height:42px;min-height:42px;padding:3px 8px;font-size:12px}
+ header .gameTools>#rankSelect:not([hidden]){width:116px;max-width:116px}
+ header .gameTools>#hskBtn:not([hidden]){min-width:76px}
+ #hsk .hskCard small{font-size:11px}
+ #hsk .hskCard .componentCaption{font-size:9px}
+}
+@media(max-width:320px){
+ header .headerStack{max-width:calc(100vw - 88px)}
+ header .brand{grid-template-columns:35px minmax(0,1fr);column-gap:5px;padding:5px 6px}
+ header .brand>a,header:has(#rankSelect:not([hidden])) .brand>a{width:35px;height:35px}
+ header .brand .game-name>#brandName{font-size:13px}
+ header .gameTools>#rankSelect:not([hidden]){width:102px;max-width:102px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #hsk.panel{width:min(94vw,720px);max-height:calc(100svh - 16px);padding:8px}
+ #hsk .panelFit{grid-template-rows:33px 40px auto 32px 32px;gap:4px}
+ #hsk .panelTop{height:33px}
+ #hsk .hskLevels,#hsk #hskLevels button{height:40px;grid-template-rows:40px}
+ #hsk .hskList{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:var(--catalog-card-height,124px)}
+ #hsk .hskPaging button,#hsk .hskActions button{height:31px;min-height:31px}
+ #bag.panel{max-height:calc(100svh - 16px)}
+}
+/* Override legacy narrow-screen widths after extracting stage picker. */
+header .gameTools>#rankSelect:not([hidden]){width:128px!important;max-width:128px!important;min-width:0!important}
+#hsk .hskCard .wordExample{display:block;font-size:inherit;line-height:1.13}
+#hsk .hskCard .wordExample + .wordExample{margin-top:2px}
+#hsk .hskCard .wordExample ruby{font-size:13px}
+#hsk .hskCard .wordExample rt{font-size:8px;line-height:1}
+#hsk .hskCard .componentCaption{font-size:9px;line-height:1.1;margin-top:1px}
+#hsk .hskCard .glyph-reading{font-size:1.55rem}
+#hsk .hskCard .decomp{font-size:.77rem;line-height:1.1}
+@media(max-width:849px),(any-pointer:coarse){header .gameTools>#rankSelect:not([hidden]){width:116px!important;max-width:116px!important}}
+@media(max-width:320px){header .gameTools>#rankSelect:not([hidden]){width:102px!important;max-width:102px!important}}
+/* If a very short viewport cannot hold both complete rows, only the card
+   area scrolls; title, stage row and page controls keep their position. */
+#hsk .panelFit{max-height:calc(100svh - 54px);grid-template-rows:40px 49px minmax(0,auto) 36px 38px}
+#hsk .hskList{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#bag.panel{height:206px}
+@media(max-height:500px) and (orientation:landscape){
+ #hsk .panelFit{max-height:calc(100svh - 34px);grid-template-rows:33px 40px minmax(0,auto) 32px 32px}
+}
+
+/* Replay controls sit beside the spoken glyph, not at a detached card edge. */
+#goldKnowledge .goldGlyphLine{position:relative;width:100%;height:42px}
+#goldKnowledge .goldGlyphLine .goldGlyph{height:100%;width:100%}
+#goldKnowledge .goldVoice{position:absolute;right:0;top:0;display:flex;flex-direction:column;gap:1px}
+#goldKnowledge .goldVoice .sound-button,#bag .pouchVoice .sound-button{position:static;inset:auto;display:grid;place-items:center;min-height:0;width:24px;height:24px;padding:3px;border:1px solid #aa813968;border-radius:6px;color:#664719;background:#f8e9ba;box-shadow:none}
+#goldKnowledge .goldVoice .sound-button svg,#bag .pouchVoice .sound-button svg{width:16px;height:16px}
+#goldKnowledge .goldVoice .sound-button:hover,#bag .pouchVoice .sound-button:hover{background:#ffdf8c;color:#482f13}
+#bag .goldBagRadical{position:relative}
+#bag .pouchVoice{position:absolute;top:5px;right:5px}
+#hsk .hskCard .sound-button{width:25px;height:25px;min-height:0;top:4px;right:4px;padding:3px;color:#9cf4df;background:#173d35;border:1px solid #81d8c65c;border-radius:6px}
+#hsk .hskCard .sound-button svg{width:16px;height:16px}
+#hsk .hskCard .sound-button.altVoice{right:4px;top:31px}
+@media(max-width:500px){
+ #goldKnowledge .goldGlyphLine{height:37px}
+ #goldKnowledge .goldVoice .sound-button{width:21px;height:22px;padding:2px}
+ #goldKnowledge .goldVoice .sound-button svg{width:14px;height:14px}
+ #hsk .hskCard .sound-button{width:24px;height:24px}
+}
+header .gameTools>#rankSelect:not([hidden]){position:relative;padding-right:20px!important}
+header .gameTools #rankSelect .rankArrow{position:absolute;right:7px;top:7px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #ffe4a6;pointer-events:none}
+header .gameTools #hskBtn[aria-expanded=true]{background:#e8c788;color:#243428;border-color:#ffe8b7}
+@media(max-width:600px){
+ #hsk.panel{top:calc((100svh + var(--catalog-top,138px))/2);max-height:calc(100svh - var(--catalog-top,138px) - 12px)}
+ #hsk .panelFit{max-height:calc(100svh - var(--catalog-top,138px) - 38px)}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #hsk.panel{top:calc((100svh + var(--catalog-top,118px))/2);max-height:calc(100svh - var(--catalog-top,118px) - 8px)}
+ #hsk .panelFit{max-height:calc(100svh - var(--catalog-top,118px) - 26px)}
+}
+
+/* Higher text-to-button ratio, including ruby pinyin and translated titles. */
+header .gameTools>#rankSelect:not([hidden]),header .gameTools>#hskBtn:not([hidden]){height:52px;min-height:52px;font-size:15px;padding-block:3px}
+header .gameTools>#rankSelect:not([hidden]){width:151px!important;max-width:151px!important;padding-left:7px;padding-right:19px!important}
+header .gameTools>#hskBtn:not([hidden]){min-width:100px;padding-inline:12px}
+header .gameTools #rankSelect .rankCaption{gap:2px}
+header .gameTools #rankSelect .rankHanzi{font-size:19px;line-height:1.04}
+header .gameTools #rankSelect .rankHanzi rt{font-size:10px;line-height:1.05}
+header .gameTools #rankSelect .rankTranslation{font-size:12px;line-height:1.08}
+#rankDialog.panel{width:min(94vw,480px);height:auto;max-height:calc(100svh - 28px);padding:13px;border-radius:17px}
+#rankDialog .panelFit{transform:none}
+#rankDialog .panelTop h2{margin:0;font-size:clamp(19px,4.7vw,23px)}
+#rankDialog .panelTop .close{min-height:36px;width:36px;height:36px}
+#rankOptions{gap:7px;margin-top:8px}
+#rankOptions .stageTile{min-height:84px;min-width:0;padding:5px 5px}
+#rankOptions .stageTile .rankCaption{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#rankOptions .stageTile .rankHanzi,#rankOptions .stageTile .rankHanzi ruby{font-size:30px;line-height:1}
+#rankOptions .stageTile .rankHanzi rt{font-size:13px;line-height:1.05}
+#rankOptions .stageTile .rankTranslation{font-size:16px;line-height:1.12;font-weight:650}
+/* Keep the objectives page's four level choices as readable as the header. */
+#hsk .panelFit{grid-template-rows:40px 58px minmax(0,auto) 36px 38px}
+#hsk .hskLevels,#hsk #hskLevels button{height:58px;grid-template-rows:58px}
+#hsk #hskLevels button{padding:3px 1px}
+#hsk #hskLevels .rankCaption{flex-direction:column;align-items:center;gap:3px}
+#hsk #hskLevels .rankHanzi{font-size:18px;line-height:1.04}
+#hsk #hskLevels .rankHanzi rt{font-size:10px;line-height:1}
+#hsk #hskLevels .rankTranslation{font-size:11.5px;line-height:1.1}
+/* Slightly enlarged, translucent joystick on the middle left; away from knees. */
+@media(max-width:849px),(any-pointer:coarse){
+ :root{--stick-size:clamp(114px,32vw,134px)}
+ #touch{left:max(12px,calc(var(--view-left,0px) + 10px),env(safe-area-inset-left));top:clamp(calc(var(--catalog-top,138px) + var(--stick-size)/2 + 5px),calc(var(--view-top,0px) + var(--visible-height,100dvh)/2),calc(var(--view-top,0px) + var(--visible-height,100dvh) - var(--stick-size)/2 - 12px));bottom:auto;transform:translateY(-50%)}
+ header .gameTools>#rankSelect:not([hidden]){width:132px!important;max-width:132px!important}
+ header .gameTools>#hskBtn:not([hidden]){min-width:90px;padding-inline:9px}
+ header .gameTools #rankSelect .rankHanzi{font-size:17px}
+ header .gameTools #rankSelect .rankTranslation{font-size:11.5px}
+}
+@media(max-width:320px){
+ header .gameTools>#rankSelect:not([hidden]){width:119px!important;max-width:119px!important}
+ header .gameTools>#hskBtn:not([hidden]){min-width:83px;font-size:14px}
+ #hsk #hskLevels .rankHanzi{font-size:16px}
+ #hsk #hskLevels .rankTranslation{font-size:10px}
+ #rankOptions .stageTile .rankHanzi,#rankOptions .stageTile .rankHanzi ruby{font-size:27px}
+ #rankOptions .stageTile .rankTranslation{font-size:14px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ :root{--stick-size:clamp(110px,29vh,124px)}
+ #hsk .panelFit{grid-template-rows:33px 49px minmax(0,auto) 32px 32px}
+ #hsk .hskLevels,#hsk #hskLevels button{height:49px;grid-template-rows:49px}
+ #hsk #hskLevels .rankHanzi{font-size:16px}
+ #hsk #hskLevels .rankHanzi rt{font-size:9px}
+ #rankDialog.panel{top:50svh}
+ #rankOptions .stageTile{min-height:76px}
+}
+
+/* The first visible frame uses an actual rendered view of the same scene.
+   Do not show the title and menu floating over the uninitialized canvas. */
+#openingBackdrop{position:fixed;inset:0;display:block;z-index:1;pointer-events:none;opacity:1;visibility:visible;transition:opacity .2s ease,visibility 0s linear .2s}
+#openingBackdrop img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+:root.scene-ready #openingBackdrop{opacity:0;visibility:hidden}
+:root.opening-start:not(.opening-poster-ready):not(.scene-ready) header,
+:root.opening-start:not(.opening-poster-ready):not(.scene-ready) #menu{visibility:hidden}
+@media(prefers-reduced-motion:reduce){#openingBackdrop{transition:none}}
+/* Same baseline for short foreign text and the Chinese radical name. */
+header .brand>#brandSubtitle{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5em;row-gap:2px;white-space:normal}
+header .brand #brandSubText,header .brand .radicalCaption{display:inline;white-space:nowrap;margin:0;font:inherit;letter-spacing:normal}
+header .brand .radicalCaption{font-family:"Visd Oasis Characters","Visd Oasis Kai",serif;color:#f8efd9}
+.radicalCaption ruby{white-space:nowrap;font-size:1em;line-height:1.04}
+.radicalCaption rt{font-size:.67em;font-weight:500;line-height:1.05;font-family:"Visd Oasis Characters",system-ui,sans-serif}
+#menu .game-name{flex-wrap:wrap;align-items:baseline;row-gap:4px;column-gap:.5em}
+#menuTitleLine{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:.5em;row-gap:3px;max-width:100%;font-size:.6em;line-height:1.17}
+#menuTitleLine #title{font:inherit;white-space:normal}
+#menuTitleLine .radicalCaption{display:inline-block;font-size:.86em;white-space:nowrap}
+@media(max-width:500px){
+ header .brand>#brandSubtitle{font-size:11.5px}
+ header .brand #brandSubText{white-space:normal}
+ #menuTitleLine{font-size:.61em}
+}
+@media(max-width:320px){header .brand>#brandSubtitle{font-size:11px}}
+/* Lighter translucent dialog surfaces, with opaque type rather than fading
+   the whole panel. Maintain dark/light contrast and clear selected states. */
+.panel{background:linear-gradient(130deg,rgba(53,41,29,.68),rgba(22,42,33,.70) 42%,rgba(22,41,33,.62));backdrop-filter:blur(3px);box-shadow:0 12px 40px #10201555}
+#rankOptions .stageTile{background:rgba(31,53,43,.52);border:1px solid #d5ab73a8}
+#rankOptions .stageTile[aria-pressed=true]{background:rgba(114,81,46,.80);border-color:#ffdc94}
+#hsk .hskCard,#bag #inventory .goldBagRadical{background:rgba(35,62,47,.42)}
+#grassCue,#grassCue::after{background:rgba(25,50,39,.79)}
+#partTip{background:rgba(26,48,39,.77);backdrop-filter:blur(3px)}
+#realPouchHint{background:rgba(32,54,42,.73)}
+#goldKnowledge{background:rgba(255,251,235,.79);backdrop-filter:blur(4px)}
+/* Avoid shrinking all opening copy inside an oversized fixed-height box. */
+#menu.panel{height:auto;width:min(94vw,680px);max-height:calc(100svh - 28px);top:50svh;padding:20px 24px;overflow:auto;scrollbar-width:thin}
+#menu .panelFit{transform:none}
+#menu h1.game-name{font-size:clamp(31px,3.8vw,45px);margin:11px 0 12px;gap:.45em;line-height:1.04}
+#menuTitleLine{font-size:clamp(17px,2vw,24px);margin:0;gap:.5em;line-height:1.22}
+#menuTitleLine>#title,#menuTitleLine>.radicalCaption{margin:0;display:inline}
+#menu #subtitle{font-size:15px;line-height:1.42}
+#menu #status{font-size:13px;margin-top:8px}
+#menu .row{margin-top:13px;gap:7px}
+#menu .row button{font-size:14px;min-height:42px}
+#menu #controlsHelp{font-size:12px;line-height:1.4;margin-top:7px}
+#menu .soundCredits{font-size:11px;margin-top:5px}
+@media(max-width:500px){
+ #menu.panel{padding:16px}
+ #menu h1.game-name{font-size:clamp(28px,7vw,34px);gap:.33em}
+ #menuTitleLine{font-size:clamp(16px,4vw,20px)}
+ #menu #subtitle{font-size:14px}
+}
+/* The French subtitle sets the title plaque width independently of language.
+   The title's radical is the glyph only, without pinyin. */
+header .brand>#brandSubtitle{display:grid;grid-template-columns:minmax(0,1fr);column-gap:0;row-gap:0}
+header .brand>#brandSubtitle::before{content:"Jeu de la clé de l’herbe 艹";grid-area:1/1;visibility:hidden;white-space:nowrap;margin:0;font:inherit;pointer-events:none}
+header .brand>#brandSubtitle .subtitleLine{grid-area:1/1;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.5em;row-gap:1px;margin:0;min-width:0;font:inherit;letter-spacing:normal}
+header .brand>#brandSubtitle .radicalCaption{font-size:1.04em}
+header .brand>#brandSubtitle::before{display:none;content:none}
+header .brand>#brandSubtitle .brandSubText{display:inline;white-space:nowrap;margin:0;font:inherit;letter-spacing:normal}
+header .brand>#brandSubtitle .subtitleMeasure{visibility:hidden;pointer-events:none}
+@media(max-width:500px){header .brand>#brandSubtitle .brandSubText{white-space:normal}}
+/* A single concise instruction, pointing at the actual collectible 艹. */
+#grassCue{grid-template-columns:minmax(0,1fr);gap:0;pointer-events:none;width:min(310px,calc(var(--usable-width,100vw) - 25px))}
+#grassCue .grassCopy strong{color:#ffe09f}
+#grassCue .grassCopy #grassBody{font-weight:500;line-break:strict}
+@media(max-width:500px){#grassCue{width:min(252px,calc(var(--usable-width,100vw) - 25px))}}
+
+/* Responsive language switch: row unless actual left controls + both buttons
+   no longer fit horizontally. The selection is measured, not a 385px cutoff. */
+header .langs{flex-direction:row;flex:none;gap:2px}
+header[data-lang-vertical="true"] .langs{flex-direction:column}
+header .headerStack{max-width:calc(100% - var(--lang-width,80px) - 5px)!important;flex:0 1 auto}
+header .langs button{min-width:36px;min-height:40px;padding-inline:5px}
+@media(min-width:850px) and (any-pointer:fine) and (not (any-pointer:coarse)){header .langs button{min-width:40px}}
+/* Dialogs use the available vertical region only where their horizontal
+   footprint intersects header controls. Center otherwise; short windows
+   retain the full title and language buttons without overlaying either. */
+#menu.panel,#rankDialog.panel,#hsk.panel,#bag.panel{
+ max-height:calc(100svh - var(--dialog-safe-top,8px) - 9px);
+ top:max(50svh,calc(var(--dialog-safe-top,8px) + var(--dialog-height,0px)/2));
+}
+#hsk .panelFit{max-height:calc(100svh - var(--dialog-safe-top,8px) - 35px)}
+#rankDialog.panel{overflow:auto;scrollbar-width:thin}
+#bag.panel{overflow:auto;scrollbar-width:thin}
+@media(max-height:500px) and (orientation:landscape){
+ #hsk .panelFit{max-height:calc(100svh - var(--dialog-safe-top,8px) - 27px)}
+}
+#grassCue .grassCopy #grassTitle{color:#fff4db;font-size:clamp(.9rem,3vw,1.05rem);font-weight:750;letter-spacing:.015em}
+#grassCue .grassKeyHighlight{color:#ffe09f;font-weight:750}
+/* Center intrinsically inside the free vertical area. No stale measured
+   height after rotation or switching from a long portrait to landscape. */
+#menu.panel,#rankDialog.panel,#hsk.panel,#bag.panel{
+ top:var(--dialog-safe-top,8px);bottom:9px;margin-block:auto;
+ transform:translateX(-50%);height:max-content;
+ max-height:calc(100svh - var(--dialog-safe-top,8px) - 9px);
+}
+#bag.panel{height:206px}
+
+/* The first step is the donkey's own guide bubble. Slightly roomier than
+   normal dialogue, with gold emphasis and a translucent deep-green backing. */
+#donkeyBubble[data-kind=locked]{width:min(255px,43vw);height:auto;min-height:100px;padding:12px 13px;text-align:left;color:#fff4db;font:550 13px/1.34 "Visd Oasis Characters",system-ui}
+#donkeyBubble[data-kind=locked]::before{background-image:url("/jeux/tulufan/bubble-starter-right.svg")}
+#donkeyBubble[data-kind=locked][data-side=right]::before{background-image:url("/jeux/tulufan/bubble-starter-left.svg")}
+#donkeyBubble[data-kind=locked] .starterLabel{display:block;color:#fff4db;font-weight:750;margin-bottom:4px}
+#donkeyBubble[data-kind=locked] .starterBody{display:block}
+#donkeyBubble[data-kind=locked] .grassKeyHighlight{color:#ffe09f;font-weight:750}
+@media(max-width:500px){
+ #donkeyBubble[data-kind=locked]{width:min(174px,43vw);min-height:0;padding:9px 10px;font-size:11.5px;line-height:1.28}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #donkeyBubble[data-kind=locked]{width:min(225px,39vw);min-height:0;padding:8px 10px;font-size:11.5px}
+}
+@media(max-width:849px),(any-pointer:coarse){:root{--stick-size:clamp(124px,35.8vw,150px)}}
+@media(max-height:500px) and (orientation:landscape){:root{--stick-size:clamp(120px,32vh,138px)}}
+@media(max-width:500px){
+ #donkeyBubble[data-kind=locked]{width:min(146px,38vw);padding:8px 9px;font-size:11.5px;line-height:1.28}
+}
+
+/* Bilingual teaching precision and balanced controls. */
+header .gameTools>#rankSelect:not([hidden]),header .gameTools>#hskBtn:not([hidden]){height:60px;min-height:60px;padding-block:5px!important}
+header .gameTools>#rankSelect .rankCaption{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:0;max-height:none;line-height:1;margin:0;padding:0}
+header .gameTools>#rankSelect .rankHanzi{display:flex;align-items:baseline;justify-content:center;font-size:19px;line-height:1.04}
+header .gameTools>#rankSelect .rankHanzi ruby{font-size:inherit;line-height:1.04}
+header .gameTools>#rankSelect .rankHanzi rt{font-size:10px;line-height:1.12}
+header .gameTools>#rankSelect .rankTranslation{display:block;font-size:12px;line-height:1.12;margin:0;padding:0}
+@media(max-width:320px){header .gameTools>#rankSelect .rankHanzi{font-size:17px}header .gameTools>#rankSelect .rankTranslation{font-size:11px}}
+#map .mapActions #faceForward{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px!important}
+#faceForward #centerLabel{display:block;font:650 clamp(8px,2.4vw,10px)/1.1 system-ui,sans-serif;letter-spacing:0;white-space:nowrap;color:#f5fcff}
+#faceForward .centerTarget{font:400 19px/1 system-ui,sans-serif;display:block}
+#meaningNotice{display:grid;gap:4px;padding:9px 11px;margin:9px 0;color:#ffefc3;background:rgba(22,67,56,.85);border:1px solid #e8c981b0;border-left:3px solid #ffd66f;border-radius:8px;text-align:left;line-height:1.35;font-size:13px}
+#meaningNotice strong{font-size:14px;color:#ffe29a;line-height:1.2}
+#meaningNotice span{color:#fff7e2;font-weight:550;line-break:strict}
+@media(max-width:500px){#meaningNotice{font-size:12px;padding:7px 9px;margin:7px 0}#meaningNotice strong{font-size:13px}}
+#goldKnowledge .meaningRole{display:block;min-height:25px;font-size:10px;font-weight:750;color:#386656;line-height:1.15;display:grid;place-items:center;text-align:center}
+#goldKnowledge .meaningRole.result{color:#955718}
+#goldKnowledge .goldOperator{margin-top:52px}
+#goldKnowledge{padding-block:12px}
+#goldKnowledge .goldExamples .learnedHanzi{color:#a73516;font-weight:700}
+#hsk .wordExample .learnedHanzi{color:#ffcb54;font-weight:700}
+#hsk .hskCard .wordExample{line-height:1.25}
+#goldKnowledge .goldExamples ruby>span{font-family:"Visd Oasis Characters",serif}
+#goldKnowledge .goldExamples ruby>rt{color:#4b684d}
+#hsk .wordExample .learnedHanzi{color:#8bf5d7}
+#goldKnowledge .goldExamples .learnedHanzi{color:#087566}
+
+#bag #inventoryLabel[hidden]{display:none!important}
+
+#bag.panel{height:185px}
+
+/* Opening title: exactly half a Han character between the city and the
+   translated title; align on the Hanzi baseline, not the pinyin line. */
+#menu h1.game-name{display:flex;flex-wrap:nowrap;align-items:baseline;column-gap:.5em;min-width:0;width:100%}
+#menu h1.game-name>.game-hanzi{flex:none;white-space:nowrap;align-self:baseline}
+#menuTitleLine{display:inline-flex;flex:0 0 auto;flex-wrap:nowrap;white-space:nowrap;align-items:baseline;max-width:none;min-width:0;gap:.5em}
+#menuTitleLine>#title{white-space:nowrap;flex:none}
+#menuTitleLine>.radicalCaption{flex:none}
+#menu h1.game-name{font-size:clamp(23px,5.9vw,36px)}
+@media(max-width:320px){#menu h1.game-name{font-size:22px}}

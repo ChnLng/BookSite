@@ -1,4 +1,4 @@
-:root{color-scheme:dark;--cream:#fff0d3;--gold:#ffcf87;--line:#bc884b;--green:#182921;--amber:#9a552b;font:16px/1.45 system-ui,sans-serif}
+:root{color-scheme:dark;--cream:#fff0d3;--gold:#ffcf87;--line:#bc884b;--green:#182921;--amber:#9a552b;font:16px/1.45 "Visd Oasis Characters",system-ui,sans-serif}
 *,*:before,*:after{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--cream);background:#253a32}
 #world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 header{position:fixed;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto max(12px,env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;z-index:5;pointer-events:none}
@@ -28,7 +28,7 @@ button{color:inherit;cursor:pointer;background:#293f34;border:1px solid #f4cf996
 @media(min-width:850px) and (any-pointer:fine) and (not (any-pointer:coarse)){#touch{display:none}}@media(max-width:500px){.brand span{display:block;margin:0;font-size:.71rem}.brand{gap:7px;padding:5px 8px}.brand a{width:30px;height:30px}.center{top:52%;border-radius:16px}.intro{top:35%;gap:8px}.equation{gap:5px}.tile,.slot{min-width:49px}.tile{padding:5px}.tile small,.slot small{font-size:.68rem}#hud{max-width:55vw}#hud button{min-height:42px;padding:4px 8px}.resultList .tile{flex:1 1 27%}}
 @media(prefers-reduced-motion:reduce){.intro{animation:none}}
 @font-face{font-family:"Visd Oasis Kai";src:url("/jeux/tulufan/assets/perf/tulufan-kai.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+5316,U+5410,U+65E9,U+660E,U+6728,U+6797,U+7530,U+756A,U+8279,U+82B1,U+82D7,U+8349,U+83DC,U+840C,U+91C7,U+9C81}
-ruby{font-family:"Visd Oasis Kai","KaiTi","Kaiti SC",serif}rt{font-family:system-ui,sans-serif}
+ruby{font-family:"Visd Oasis Kai","KaiTi","Kaiti SC",serif}rt{font-family:"Visd Oasis Characters",system-ui,sans-serif}
 /* A dialog keeps its size and anchor when a hint wraps or the result changes. */
 .center{top:50svh;max-height:none;scrollbar-gutter:stable;overscroll-behavior:contain}
 #bag{height:min(554px,calc(100svh - 102px));overflow-y:auto}
@@ -131,7 +131,7 @@ ruby{font-family:"Visd Oasis Kai","KaiTi","Kaiti SC",serif}rt{font-family:system
 .sound-button{color:#87ead4}
 .sound-button:hover,.sound-button:active{color:#b4ffed}
 .sound-button:focus-visible{outline-color:#87ead4}
-@font-face{font-family:"Visd Oasis Characters";src:url("/jeux/tulufan/assets/perf/tulufan-characters-kai.woff2?v=13") format("woff2");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Visd Oasis Characters";src:url("/jeux/tulufan/assets/perf/tulufan-all-hanzi-kai.ttf?v=13") format("truetype");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+4E0A,U+4E0B,U+4E2D,U+4E32,U+4E59,U+4EAE,U+4EE3,U+4F5C,U+4FDD,U+505A,U+5149,U+5196,U+529B,U+52A0,U+52A8,U+52B3,U+530A,U+530B,U+530D,U+5316,U+5369,U+53D8,U+53E4,U+53F6,U+5403,U+540D,U+5410,U+5415,U+559D,U+56F7,U+5730,U+592E,U+5934,U+5B50,U+5B57,U+5B58,U+5B63,U+5B9A,U+5BB6,U+5C55,U+5E73,U+5E97,U+5F00,U+5F31,U+5F88,U+5F97,U+63A8,U+6458,U+6500,U+65B0,U+65B9,U+65E5,U+65E9,U+660E,U+667E,U+6728,U+672F,U+6797,U+679C,U+6A21,U+6C34,U+6C3E,U+6D1B,U+6EA5,U+70E7,U+7126,U+7247,U+72AC,U+72AD,U+74DC,U+7530,U+755C,U+756A,U+758F,U+7684,U+76D1,U+7763,U+7A00,U+7A3B,U+7EA2,U+7EA6,U+7EC6,U+7ECF,U+7ED3,U+7F72,U+8005,U+81E7,U+8272,U+8279,U+827A,U+8282,U+82B1,U+82BD,U+82D7,U+82E6,U+82F1,U+82F9,U+8303,U+8304,U+8336,U+8349,U+8350,U+8363,U+836F,U+83B7,U+83CA,U+83CC,U+83DC,U+8404,U+840C,U+8425,U+843D,U+8457,U+8461,U+84C4,U+84DD,U+852C,U+8549,U+8584,U+85AA,U+85AF,U+85CF,U+85E4,U+897F,U+8BED,U+8BFB,U+8EB2,U+8F9B,U+90E8,U+91C7,U+95FB,U+96C4,U+96EA,U+9752,U+9999,U+9C81,U+9C9C}
 ruby,.component-shape{font-family:"Visd Oasis Characters","Visd Oasis Kai","KaiTi","Kaiti SC",serif}
 .component-shape{display:inline-flex;align-items:center;justify-content:center;line-height:.98;font-size:1.55rem;color:#ffce85;min-height:1.65rem;vertical-align:middle}
 .component-shape.stacked{flex-direction:column;font-size:1.10rem;line-height:.86}
@@ -164,7 +164,7 @@ ruby,.component-shape{font-family:"Visd Oasis Characters","Visd Oasis Kai","KaiT
 #rankSelect option{background:#20372e;color:#ffe4a6}
 .bagPager{display:flex;align-items:center;gap:7px;justify-content:center;margin-top:5px;font-size:.75rem}
 .bagPager button{min-height:27px;padding:2px 8px}
-.hskLevels button{font-family:"Visd Oasis Characters",system-ui,sans-serif}
+.hskLevels button{font-family:"Visd Oasis Characters","Visd Oasis Characters",system-ui,sans-serif}
 .hskLevels button rt{font-size:.59em;color:inherit}
 @media(min-width:761px){#rankSelect{min-width:96px}}
 @media(max-width:500px){
@@ -184,7 +184,7 @@ ruby,.component-shape{font-family:"Visd Oasis Characters","Visd Oasis Kai","KaiT
 @media(max-height:520px) and (orientation:landscape) and (min-width:485px){
  #bag .bagPager{grid-column:2;grid-row:5;margin-top:1px}
 }
-#rankSelect{font-family:"Visd Oasis Characters",system-ui,sans-serif}
+#rankSelect{font-family:"Visd Oasis Characters","Visd Oasis Characters",system-ui,sans-serif}
 @media(min-width:340px) and (max-width:390px){
  header:has(#rankSelect:not([hidden])) .langs button{min-width:32px;padding-inline:4px}
  header:has(#rankSelect:not([hidden])) .brand a{width:22px;height:22px}
@@ -334,7 +334,7 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
 /* Stage names: Chinese and pinyin above a short localized poetic caption. */
 #rankSelect .rankCaption{display:grid;justify-items:center;gap:2px;min-width:0}
 #rankSelect .rankCaption>span{display:flex;justify-content:center;line-height:1.04}
-#rankSelect .rankCaption small,#hskLevels .rankTranslation{display:block;color:inherit;font-family:system-ui,sans-serif;font-size:.67rem;font-weight:600;line-height:1.1;white-space:normal;text-align:center}
+#rankSelect .rankCaption small,#hskLevels .rankTranslation{display:block;color:inherit;font-family:"Visd Oasis Characters",system-ui,sans-serif;font-size:.67rem;font-weight:600;line-height:1.1;white-space:normal;text-align:center}
 #rankSelect{min-width:90px;max-width:145px}
 #hskLevels button{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;align-content:center;gap:2px;white-space:normal}
 #hskLevels .rankTranslation{grid-column:1/-1}
@@ -344,7 +344,7 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
 #rankSelect .rankCaption,#rankOptions .rankCaption,#hskLevels .rankCaption{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:.5em;row-gap:2px;max-width:100%;min-width:0}
 #rankSelect .rankHanzi,#rankOptions .rankHanzi,#hskLevels .rankHanzi{display:inline-block;white-space:nowrap;line-height:1.04;flex:none}
 #rankOptions .rankCaption{width:100%}
-#rankSelect .rankTranslation,#rankOptions .rankTranslation,#hskLevels .rankTranslation{display:inline-block;margin:0;font-family:system-ui,sans-serif;line-height:1.15;max-width:100%;text-align:center;flex:0 1 auto}
+#rankSelect .rankTranslation,#rankOptions .rankTranslation,#hskLevels .rankTranslation{display:inline-block;margin:0;font-family:"Visd Oasis Characters",system-ui,sans-serif;line-height:1.15;max-width:100%;text-align:center;flex:0 1 auto}
 #rankOptions .stageTile{display:flex;align-items:center;justify-content:center;min-width:0}
 #hskLevels button{display:flex;justify-content:center;align-items:center;min-width:0;white-space:normal}
 
@@ -408,7 +408,7 @@ h1.game-name{font-size:clamp(2rem,6.6vw,3.55rem)}
 
 /* Real donkey guide: cream dialog, side anchored to the animated head.
    No changes to the measured map/header or control rectangles. */
-#donkeyBubble{position:fixed;z-index:5;isolation:isolate;box-sizing:border-box;width:205px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 13px;border:1px solid transparent;border-radius:14px;background:none;color:#293d34;font:600 13px/1.26 system-ui;pointer-events:none}
+#donkeyBubble{position:fixed;z-index:5;isolation:isolate;box-sizing:border-box;width:205px;height:66px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 13px;border:1px solid transparent;border-radius:14px;background:none;color:#293d34;font:600 13px/1.26 "Visd Oasis Characters",system-ui;pointer-events:none}
 #donkeyBubble[hidden]{display:none!important}
 /* Each side uses one complete original vector silhouette. The illustration
    extends beyond the text-safe body, so the tip consumes no text space.
