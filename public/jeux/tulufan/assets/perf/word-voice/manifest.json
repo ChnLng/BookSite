@@ -1,0 +1,217 @@
+{
+  "鲜花": {
+    "file": "9c9c-82b1.mp3",
+    "pinyin": "xiān huā",
+    "modelPhonemes": "ㄒ 言 1 ㄏ 穵 1"
+  },
+  "开花": {
+    "file": "5f00-82b1.mp3",
+    "pinyin": "kāi huā",
+    "modelPhonemes": "ㄎ ㄞ 1 ㄏ 穵 1"
+  },
+  "青草": {
+    "file": "9752-8349.mp3",
+    "pinyin": "qīng cǎo",
+    "modelPhonemes": "ㄑ 应 1 ㄘ ㄠ 3"
+  },
+  "草地": {
+    "file": "8349-5730.mp3",
+    "pinyin": "cǎo dì",
+    "modelPhonemes": "ㄘ ㄠ 3 ㄉ ㄧ 4"
+  },
+  "蔬菜": {
+    "file": "852c-83dc.mp3",
+    "pinyin": "shū cài",
+    "modelPhonemes": "ㄕ ㄨ 1 ㄘ ㄞ 4"
+  },
+  "做菜": {
+    "file": "505a-83dc.mp3",
+    "pinyin": "zuò cài",
+    "modelPhonemes": "ㄗ 我 4 ㄘ ㄞ 4"
+  },
+  "喝茶": {
+    "file": "559d-8336.mp3",
+    "pinyin": "hē chá",
+    "modelPhonemes": "ㄏ ㄜ 1 ㄔ ㄚ 2"
+  },
+  "茶叶": {
+    "file": "8336-53f6.mp3",
+    "pinyin": "chá yè",
+    "modelPhonemes": "ㄔ ㄚ 2 ㄝ 4"
+  },
+  "苹果": {
+    "file": "82f9-679c.mp3",
+    "pinyin": "píng guǒ",
+    "modelPhonemes": "ㄆ 应 2 ㄍ 我 3"
+  },
+  "香蕉": {
+    "file": "9999-8549.mp3",
+    "pinyin": "xiāng jiāo",
+    "modelPhonemes": "ㄒ 阳 1 ㄐ 要 1"
+  },
+  "吃药": {
+    "file": "5403-836f.mp3",
+    "pinyin": "chī yào",
+    "modelPhonemes": "ㄔ 十 1 要 4"
+  },
+  "药店": {
+    "file": "836f-5e97.mp3",
+    "pinyin": "yào diàn",
+    "modelPhonemes": "要 4 ㄉ 言 4"
+  },
+  "节日": {
+    "file": "8282-65e5.mp3",
+    "pinyin": "jié rì",
+    "modelPhonemes": "ㄐ ㄝ 2 ㄖ 十 4"
+  },
+  "季节": {
+    "file": "5b63-8282.mp3",
+    "pinyin": "jì jié",
+    "modelPhonemes": "ㄐ ㄧ 4 ㄐ ㄝ 2"
+  },
+  "蓝色": {
+    "file": "84dd-8272.mp3",
+    "pinyin": "lán sè",
+    "modelPhonemes": "ㄌ ㄢ 2 ㄙ ㄜ 4"
+  },
+  "获得": {
+    "file": "83b7-5f97.mp3",
+    "pinyin": "huò dé",
+    "modelPhonemes": "ㄏ 我 4 ㄉ ㄜ 2"
+  },
+  "苦瓜": {
+    "file": "82e6-74dc.mp3",
+    "pinyin": "kǔ guā",
+    "modelPhonemes": "ㄎ ㄨ 3 ㄍ 穵 1"
+  },
+  "辛苦": {
+    "file": "8f9b-82e6.mp3",
+    "pinyin": "xīn kǔ",
+    "modelPhonemes": "ㄒ 阴 1 ㄎ ㄨ 3"
+  },
+  "落叶": {
+    "file": "843d-53f6.mp3",
+    "pinyin": "luò yè",
+    "modelPhonemes": "ㄌ 我 4 ㄝ 4"
+  },
+  "落下": {
+    "file": "843d-4e0b.mp3",
+    "pinyin": "luò xià",
+    "modelPhonemes": "ㄌ 我 4 ㄒ 压 4"
+  },
+  "葡萄": {
+    "file": "8461-8404.mp3",
+    "pinyin": "pú táo",
+    "modelPhonemes": "ㄆ ㄨ 2 ㄊ ㄠ 2"
+  },
+  "艺术": {
+    "file": "827a-672f.mp3",
+    "pinyin": "yì shù",
+    "modelPhonemes": "ㄧ 4 ㄕ ㄨ 4"
+  },
+  "著名": {
+    "file": "8457-540d.mp3",
+    "pinyin": "zhù míng",
+    "modelPhonemes": "ㄓ ㄨ 4 ㄇ 应 2"
+  },
+  "著作": {
+    "file": "8457-4f5c.mp3",
+    "pinyin": "zhù zuò",
+    "modelPhonemes": "ㄓ ㄨ 4 ㄗ 我 4"
+  },
+  "薄片": {
+    "file": "8584-7247.mp3",
+    "pinyin": "báo piàn",
+    "modelPhonemes": "ㄅ ㄠ 2 ㄆ 言 4"
+  },
+  "薄弱": {
+    "file": "8584-5f31.mp3",
+    "pinyin": "bó ruò",
+    "modelPhonemes": "ㄅ ㄛ 2 ㄖ 我 4"
+  },
+  "躲藏": {
+    "file": "8eb2-85cf.mp3",
+    "pinyin": "duǒ cáng",
+    "modelPhonemes": "ㄉ 我 3 ㄘ ㄤ 2"
+  },
+  "西藏": {
+    "file": "897f-85cf.mp3",
+    "pinyin": "xī zàng",
+    "modelPhonemes": "ㄒ ㄧ 1 ㄗ ㄤ 4"
+  },
+  "模范": {
+    "file": "6a21-8303.mp3",
+    "pinyin": "mó fàn",
+    "modelPhonemes": "ㄇ ㄛ 2 ㄈ ㄢ 4"
+  },
+  "推荐": {
+    "file": "63a8-8350.mp3",
+    "pinyin": "tuī jiàn",
+    "modelPhonemes": "ㄊ 为 1 ㄐ 言 4"
+  },
+  "劳动": {
+    "file": "52b3-52a8.mp3",
+    "pinyin": "láo dòng",
+    "modelPhonemes": "ㄌ ㄠ 2 ㄉ 中 4"
+  },
+  "茄子": {
+    "file": "8304-5b50.mp3",
+    "pinyin": "qié zi",
+    "modelPhonemes": "ㄑ ㄝ 2 ㄗ ㄭ 5"
+  },
+  "雪茄": {
+    "file": "96ea-8304.mp3",
+    "pinyin": "xuě jiā",
+    "modelPhonemes": "ㄒ 月 3 ㄐ 压 1"
+  },
+  "光荣": {
+    "file": "5149-8363.mp3",
+    "pinyin": "guāng róng",
+    "modelPhonemes": "ㄍ 王 1 ㄖ 中 2"
+  },
+  "营地": {
+    "file": "8425-5730.mp3",
+    "pinyin": "yíng dì",
+    "modelPhonemes": "应 2 ㄉ ㄧ 4"
+  },
+  "经营": {
+    "file": "7ecf-8425.mp3",
+    "pinyin": "jīng yíng",
+    "modelPhonemes": "ㄐ 应 1 应 2"
+  },
+  "菊花": {
+    "file": "83ca-82b1.mp3",
+    "pinyin": "jú huā",
+    "modelPhonemes": "ㄐ ㄩ 2 ㄏ 穵 1"
+  },
+  "细菌": {
+    "file": "7ec6-83cc.mp3",
+    "pinyin": "xì jūn",
+    "modelPhonemes": "ㄒ ㄧ 4 ㄐ 云 1"
+  },
+  "红薯": {
+    "file": "7ea2-85af.mp3",
+    "pinyin": "hóng shǔ",
+    "modelPhonemes": "ㄏ 中 2 ㄕ ㄨ 3"
+  },
+  "薪水": {
+    "file": "85aa-6c34.mp3",
+    "pinyin": "xīn shuǐ",
+    "modelPhonemes": "ㄒ 阴 1 ㄕ 为 3"
+  },
+  "蓄水": {
+    "file": "84c4-6c34.mp3",
+    "pinyin": "xù shuǐ",
+    "modelPhonemes": "ㄒ ㄩ 4 ㄕ 为 3"
+  },
+  "英语": {
+    "file": "82f1-8bed.mp3",
+    "pinyin": "yīng yǔ",
+    "modelPhonemes": "应 1 ㄩ 3"
+  },
+  "英雄": {
+    "file": "82f1-96c4.mp3",
+    "pinyin": "yīng xióng",
+    "modelPhonemes": "应 1 ㄒ 用 2"
+  }
+}

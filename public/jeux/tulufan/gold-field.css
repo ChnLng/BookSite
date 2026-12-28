@@ -448,3 +448,7 @@ header .gameTools>#hskBtn:not([hidden]){width:96px;min-width:96px;max-width:96px
 #hsk .wordExample .exampleHanzi{display:inline-flex;align-items:baseline;white-space:nowrap;gap:1px;margin-left:2px;vertical-align:middle}
 #goldKnowledge p{border-top:0;position:relative;padding-top:10px}
 #goldKnowledge p::before{content:"";position:absolute;top:0;left:1%;width:98%;height:2.5px;background:linear-gradient(90deg,transparent,#c2a15f 16%,#c2a15f 84%,transparent);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);pointer-events:none}
+
+/* Center control has breathing room without making the map row wider. */
+#map .mapActions>#faceForward:not([hidden]){width:54px;min-width:54px;max-width:54px;aspect-ratio:auto;padding-inline:5px!important}
+#map .mapActions>#mapBtn{width:77px;min-width:77px;max-width:77px}
