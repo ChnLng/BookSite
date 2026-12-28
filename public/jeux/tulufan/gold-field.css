@@ -423,3 +423,28 @@ header .topControls{align-items:center}
 header #muteAll{width:36px;height:44px;padding:3px;align-self:center}
 header #muteAll svg{width:30px;height:30px}
 @media(max-width:320px){header #muteAll{width:30px;height:42px;padding:2px}header #muteAll svg{width:26px;height:26px}}
+
+@media(max-width:849px),(any-pointer:coarse){:root{--stick-size:clamp(116px,33.2vw,140px)}}
+@media(max-height:500px) and (orientation:landscape){:root{--stick-size:clamp(112px,30vh,130px)}}
+
+/* Locale changes do not resize top UI panels. Measure both localized title
+   strings in the same grid cell, and align the visible text at its left. */
+header .brand>.game-name,header .brand>#brandSubtitle .subtitleLine{justify-content:flex-start;text-align:left;justify-self:start}
+header .brand>#brandSubtitle{justify-self:stretch;text-align:left}
+header .brand>#brandSubtitle .subtitleMeasure{visibility:hidden!important;pointer-events:none}
+header .gameTools>#hskBtn:not([hidden]){width:96px;min-width:96px;max-width:96px}
+#map .mapActions>#mapBtn{width:87px;min-width:87px;max-width:87px}
+@media(max-width:320px){
+ header .gameTools>#hskBtn:not([hidden]){width:84px;min-width:84px;max-width:84px;font-size:12px}
+ header .gameTools{flex-wrap:wrap}
+}
+
+/* Each vocabulary example has its own unboxed Mandarin read-aloud button. */
+#goldKnowledge .goldExamples .exampleVoice,#hsk .wordExample .exampleVoice{position:static!important;inset:auto!important;display:inline-grid;place-items:center;vertical-align:middle;flex:none;width:16px;height:20px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#87ead4;line-height:1;touch-action:manipulation}
+#goldKnowledge .goldExamples .exampleVoice svg,#hsk .wordExample .exampleVoice svg{width:15px;height:15px}
+#goldKnowledge .goldExamples .exampleVoice svg{filter:drop-shadow(.55px 0 #1b5448) drop-shadow(-.55px 0 #1b5448) drop-shadow(0 .55px #1b5448) drop-shadow(0 -.55px #1b5448)}
+#goldKnowledge .goldExamples .exampleVoice:hover,#hsk .wordExample .exampleVoice:hover{color:#bb8034;background:none}
+#goldKnowledge .goldExamples div>.exampleHanzi{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;flex:none;font:inherit;color:inherit}
+#hsk .wordExample .exampleHanzi{display:inline-flex;align-items:baseline;white-space:nowrap;gap:1px;margin-left:2px;vertical-align:middle}
+#goldKnowledge p{border-top:0;position:relative;padding-top:10px}
+#goldKnowledge p::before{content:"";position:absolute;top:0;left:1%;width:98%;height:2.5px;background:linear-gradient(90deg,transparent,#c2a15f 16%,#c2a15f 84%,transparent);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);pointer-events:none}
