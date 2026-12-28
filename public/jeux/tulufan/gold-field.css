@@ -415,3 +415,11 @@ header #muteAll[aria-pressed=true] .speakerShape{opacity:.42}
 header #muteAll[aria-pressed=true] .muteSlash{display:block}
 header #muteAll:focus-visible{outline:2px solid #ffe1a3;outline-offset:1px}
 @media(max-width:320px){header #muteAll{width:26px;padding:2px}header #muteAll svg{width:22px;height:22px}header .topControls{column-gap:2px}}
+
+/* Same aqua speaker as the floating world glyphs. Keep it legible against ivory. */
+#goldKnowledge .voiceReadings .sound-button,#bag .voiceReadings .sound-button,#hsk .hskCard .voiceReadings .sound-button,header #muteAll{color:#87ead4}
+#goldKnowledge .voiceReadings .sound-button svg{filter:drop-shadow(.55px 0 #1b5448) drop-shadow(-.55px 0 #1b5448) drop-shadow(0 .55px #1b5448) drop-shadow(0 -.55px #1b5448)}
+header .topControls{align-items:center}
+header #muteAll{width:36px;height:44px;padding:3px;align-self:center}
+header #muteAll svg{width:30px;height:30px}
+@media(max-width:320px){header #muteAll{width:30px;height:42px;padding:2px}header #muteAll svg{width:26px;height:26px}}
