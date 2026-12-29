@@ -545,3 +545,21 @@ header #muteAll svg{width:36px;height:36px}
 #goldKnowledge .sound-button:focus-visible{outline-color:var(--voice-blue-light)}
 #hsk .hskCard .voiceReadings .sound-button,#hsk .wordExample .exampleVoice,
 #bag .voiceReadings .sound-button,#bag .pouchVoice .sound-button,header #muteAll{color:var(--voice-blue-dark)}
+
+
+/* Compact mobile HUD after closed-test feedback. The Android wrapper already
+   reserves system bars; do not apply their inset a second time in its WebView. */
+@media (max-width:849px),(any-pointer:coarse){
+ header{inset-block-start:max(5px,env(safe-area-inset-top));}
+ :root[data-native-shell="true"] header{inset-block-start:5px;}
+ header .headerStack{gap:4px;}
+}
+/* Fixed bilingual width, enough for the longest level names without reducing
+   the pinyin, Hanzi or the tap height. */
+header .gameTools>#rankSelect:not([hidden]){width:109px!important;max-width:109px!important;padding-inline:5px!important;}
+header .gameTools #rankSelect .rankArrow{right:5px;top:6px;}
+@media (max-width:320px){header .gameTools>#rankSelect:not([hidden]){width:104px!important;max-width:104px!important;}}
+@media (max-width:375px){
+ header .gameTools>#rankSelect:not([hidden]){width:104px!important;max-width:104px!important;}
+ header .gameTools>#hskBtn:not([hidden]){width:84px;min-width:84px;max-width:84px;padding-inline:5px;font-size:14px;}
+}
