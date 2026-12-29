@@ -70,20 +70,20 @@ body.readOnly .editorOnly{display:none!important}
  .classBody .tableWrap{overflow-x:auto;max-width:100%}
  @media(max-width:500px){.panel{padding:.75rem}.classBody details{padding:.5rem}.classBody{font-size:.98rem;line-height:1.9}.classBody rt{font-size:.53em}}
  .classBody details p.hanParagraph,.classBody p.hanParagraph{text-indent:2em;text-align:justify;text-align-last:left;text-justify:inter-character}.classBody p.hanParagraph .rubyUnit,.classBody p.hanParagraph ruby,.classBody p.hanParagraph rt{text-indent:0;text-align:center;text-align-last:auto}@media(max-width:500px){#lessonTitle{white-space:normal}#lessonTitle>span{display:block;white-space:normal;font-size:clamp(1.12rem,4.7vw,1.65rem);max-width:100%;overflow-wrap:anywhere}}.noteShell{display:flex;flex-direction:column;min-width:0}.noteShell>.note{flex:1}.noteActions{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;padding:.35rem .1rem}.noteActions button{font-size:.86rem;min-height:36px;padding:.2rem .55rem}.noteStatus{color:var(--sub);font-size:.8rem;margin-right:auto}.noteActions button:disabled{opacity:.42;cursor:default}#courseNotice{margin:1rem 0;color:var(--sub)}
-</style>
+.noteActions{background:#fffaf6;border:1px solid var(--edge);border-radius:.55rem;margin-top:.35rem;padding:.35rem .45rem}.noteActions .noteShare:not(:disabled){background:var(--accent);color:white;border-color:var(--accent)}.noteActions .noteWithdraw:not(:disabled){color:#9e3949}.noteActions .noteStatus{font-weight:650;flex:1 1 4em}.noteActions button{white-space:nowrap}#lessonPublication{margin:.65rem 0}.noteActions .noteWithdraw:disabled{opacity:.55}[data-no-pinyin]{white-space:normal}</style>
 </head>
 <body>
-<header class="wrap"><a class="brand" href="#calendrier" aria-label="参考资料"><img src="https://www.visdar.fr/images/logo.png" width="44" height="44" alt=""><span class="brandTitle">参考资料</span></a><div class="headActions"><a class="plainLink" data-no-pinyin href="/classes">Cours</a><span class="courseCode" data-no-pinyin>Ocn0</span><button id="present">投影模式</button><button id="qrOpen">浏览二维码</button><button id="editorLock" class="editorOnly">编辑入口</button><button id="backup" class="editorOnly" hidden>备份</button><button id="quickPin" class="editorOnly" hidden>设置本机 PIN</button><button id="add" class="primary editorOnly" hidden>＋ 新增参考资料</button></div></header>
+<header class="wrap"><a class="brand" href="#calendrier" aria-label="参考资料"><img src="https://www.visdar.fr/images/logo.png" width="44" height="44" alt=""><span class="brandTitle">参考资料</span></a><div class="headActions"><span class="courseCode" data-no-pinyin>Ocn0</span><button id="present">投影模式</button><button id="qrOpen">浏览二维码</button><button id="editorLock" class="editorOnly">编辑入口</button><button id="backup" class="editorOnly" hidden>备份</button><button id="quickPin" class="editorOnly" hidden>设置本机 PIN</button><button id="add" class="primary editorOnly" hidden>＋ 新增参考资料</button></div></header>
 <main class="wrap"><p id="courseNotice" class="notice" hidden></p>
 <section id="calendar">
   <div class="intro"><h1 class="fr" lang="fr">Ressources</h1></div>
   <div class="bar"><div id="filters" class="pills" aria-label="按月份筛选"></div><span class="muted" id="counter"></span></div>
-  <div id="cards" class="grid"></div>
-  <div class="footer editorOnly">浏览者只能阅读。编辑入口需要密码；保存草稿仅管理员可见，选择「分享」才会让扫码的人看到。</div>
+  <div id="cards" class="grid"></div><p id="noPublished" class="muted" hidden></p>
+  <div class="footer editorOnly">浏览者只能阅读。编辑入口需要密码；保存草稿仅管理员可见，选择「发布」才会让扫码的人看到。</div>
 </section>
 <section id="lesson" class="panel" hidden>
   <div class="panelTop lessonTop"><a href="#calendrier">返回便签</a><button id="edit" class="editorOnly">编辑本节</button><time id="lessonDate" class="date" lang="fr"></time></div>
-  <h1 id="lessonTitle"></h1><p id="lessonSub" class="frSub" lang="fr"></p>
+  <div id="lessonPublication" class="editorOnly" hidden></div><h1 id="lessonTitle"></h1><p id="lessonSub" class="frSub" lang="fr"></p>
   <div id="legend" class="legend" aria-label="颜色图例"></div><article id="lessonBody" class="classBody"></article>
   <section id="wordBox" class="keywordBox"><h2>关键词　Mots-clés</h2><p class="muted">彩色词直接打开 Google 搜索结果。需要 AI 解说时，可选下方的 Mode IA。</p><div id="wordList" class="keyGroups"></div><details id="fallback"><summary>Google Mode IA</summary><div id="fallbackList" class="pills keywords"></div></details></section>
   <div id="emptyLesson" hidden><p>还没有参考资料。</p><button id="fill" class="primary editorOnly">添加参考资料</button></div>
@@ -100,7 +100,7 @@ body.readOnly .editorOnly{display:none!important}
       <details class="typingPreview" open><summary>拼音实时预览 <span lang="fr">Aperçu du pinyin</span></summary><div id="typingPreview" class="classBody"></div></details>
     </div>
     <div class="formline"><span>课堂要问的重点</span><p class="instructions">每行一个词，或写「显示的词 | 更具体的搜索词」。未填的词不会加颜色。</p><div class="twocol keywordFields" id="keywordFields"></div></div>
-    <p id="formStatus" class="status" role="status"></p><div class="actions"><button type="submit" id="saveDraft">保存草稿</button><button type="submit" id="publishLesson" class="primary">分享</button></div>
+    <p id="formStatus" class="status" role="status"></p><div class="actions"><button type="submit" id="saveDraft" data-no-pinyin>保存草稿</button><button type="submit" id="publishLesson" data-no-pinyin class="primary">发布</button></div>
   </form>
 </section><p id="global" class="status" role="status"></p>
 </main>
@@ -2548,8 +2548,15 @@ function allDates(){const last=Object.keys(entries()).sort().at(-1);const end=la
 function keywordLink(item,ai=false){const u=new URL('https://www.google.com/search');if(ai)u.searchParams.set('udm','50');u.searchParams.set('hl','fr');const query=item.query||item.term;u.searchParams.set('q',ai?'Présente en français, avec des sources fiables, le sujet suivant : '+query+'. Si nécessaire, utilise des sources en chinois.':query);return u.href}
 function link(item,ai=false,cls='focusTerm',display=item.term){let a=by('a',display,cls);a.href=keywordLink(item,ai);a.target='_blank';a.rel='noopener noreferrer';a.dataset.kind=item.kind;return a}
 function coloredIndex(d){return Math.round((when(d)-when(start))/(7*day))}
-const sharingLabels={"draft":"草稿","shared":"已分享","modified":"有未分享修改","share":"分享","withdraw":"撤回","shareConfirm":"分享这条资料，学生即可查看。确定吗？","withdrawConfirm":"撤回这条资料？内容将保留，学生无法再查看。","busy":"处理中…","failed":"操作未完成，请重试。","savedLocal":"已保存到本机，暂时无法同步到服务器。","loading":"正在读取课程…","closed":"此课程暂未开放。"};
-function renderCalendar(){const dates=allDates(), list=entries();const months=[...new Set(dates.map(d=>d.slice(0,7)))];if(month!=='all'&&!months.includes(month))month='all';$('filters').replaceChildren();for(const m of ['all',...months]){const n=m==='all'?'全部':new Intl.DateTimeFormat('fr-FR',{month:'short',timeZone:'UTC'}).format(when(m+'-01'));const b=by('button',n);b.setAttribute('aria-pressed',String(month===m));b.addEventListener('click',()=>{month=m;renderCalendar()});$('filters').append(b)}$('cards').replaceChildren();const visible=dates.filter(d=>month==='all'||d.startsWith(month));$('counter').textContent=visible.length+' 个周二';for(const d of visible){const n=list[d],b=by('button',null,'note'+(n?'':' empty'));b.style.setProperty('--note',notes[coloredIndex(d)%notes.length]);const time=by('time',short.format(when(d))+'　周二');time.dateTime=d;b.append(time,by('b',n?n.title:'待添加资料'));if(n?.subtitle)b.append(by('span',n.subtitle,'frSub'));b.append(by('span',n?'查看资料':'打开空白便签','state'));b.addEventListener('click',()=>location.hash='cours-'+d);const shell=by('div',null,'noteShell');shell.append(b);if(canEdit()){const shared=!!published[d],pending=!!(edits[d]||serverDrafts[d]),actions=by('div',null,'noteActions editorOnly'),status=by('span',n?(shared?(pending?sharingLabels.modified:sharingLabels.shared):sharingLabels.draft):'', 'noteStatus');const share=by('button',sharingLabels.share,'noteShare'),withdraw=by('button',sharingLabels.withdraw,'noteWithdraw');share.type=withdraw.type='button';share.disabled=!n||!official||publishBusy||shared&&!pending;withdraw.disabled=!shared||!official||publishBusy;share.onclick=()=>shareNote(d);withdraw.onclick=()=>withdrawNote(d);actions.dataset.noPinyin='';actions.append(status,share,withdraw);shell.append(actions)}$('cards').append(shell)}}
+const sharingLabels={"draft":"未发布","shared":"已发布","modified":"已发布（有未发布修改）","share":"发布","withdraw":"撤回","update":"更新发布","shareConfirm":"发布这条资料，学生即可查看。确定吗？","withdrawConfirm":"撤回这条资料？学生将无法查看，原内容仍保留。","busy":"处理中…","failed":"操作未完成，请重试。","savedLocal":"已保存到本机，暂时无法同步到服务器。","loading":"正在读取课程…","closed":"此课程暂未开放。"};
+function makeNoteActions(d){
+ const n=entries()[d],shared=!!published[d],pending=!!(edits[d]||serverDrafts[d]),actions=by('div',null,'noteActions editorOnly'),status=by('span',shared?(pending?sharingLabels.modified:sharingLabels.shared):sharingLabels.draft,'noteStatus');
+ const share=by('button',shared?sharingLabels.update:sharingLabels.share,'noteShare'),withdraw=by('button',sharingLabels.withdraw,'noteWithdraw');share.type=withdraw.type='button';
+ share.disabled=!official||publishBusy||shared&&!pending;withdraw.disabled=!shared||!official||publishBusy;
+ share.onclick=()=>n?shareNote(d):location.hash='edit-'+d;withdraw.onclick=()=>withdrawNote(d);
+ actions.dataset.noPinyin='';actions.append(status,share,withdraw);return actions;
+}
+function renderCalendar(){const list=entries(), dates=allDates().filter(d=>canEdit()||!!published[d]);const months=[...new Set(dates.map(d=>d.slice(0,7)))];if(month!=='all'&&!months.includes(month))month='all';$('noPublished').hidden=dates.length>0;$('noPublished').textContent='暂无已发布的资料。';$('filters').replaceChildren();for(const m of ['all',...months]){const n=m==='all'?'全部':new Intl.DateTimeFormat('fr-FR',{month:'short',timeZone:'UTC'}).format(when(m+'-01'));const b=by('button',n);b.setAttribute('aria-pressed',String(month===m));b.addEventListener('click',()=>{month=m;renderCalendar()});$('filters').append(b)}$('cards').replaceChildren();const visible=dates.filter(d=>month==='all'||d.startsWith(month));$('counter').textContent=visible.length+' 个周二';for(const d of visible){const n=list[d],b=by('button',null,'note'+(n?'':' empty'));b.style.setProperty('--note',notes[coloredIndex(d)%notes.length]);const time=by('time',short.format(when(d))+'　周二');time.dateTime=d;b.append(time,by('b',n?n.title:'待添加资料'));if(n?.subtitle)b.append(by('span',n.subtitle,'frSub'));b.append(by('span',n?'查看资料':'打开空白便签','state'));b.addEventListener('click',()=>location.hash='cours-'+d);const shell=by('div',null,'noteShell');shell.append(b);if(canEdit())shell.append(makeNoteActions(d));$('cards').append(shell)}}
 function plain(s){return s.replace(/\*\*/g,'').replace(/<br\s*\/?>/gi,' / ').replace(/\\$/,'').replace(/\*(\S[^*]*?)\*/g,'$1')}
 function termIndex(items){const found=new Map();for(const item of items){const key=item.term.toLocaleLowerCase('fr');if(!found.has(key))found.set(key,item)}
  const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');const keys=[...found.keys()].sort((a,b)=>b.length-a.length);
@@ -2589,7 +2596,7 @@ if(window.ResizeObserver)new ResizeObserver(fitLessonTitle).observe($('lesson'))
 else window.addEventListener('resize',fitLessonTitle);
 document.fonts?.ready.then(fitLessonTitle);
 document.fonts?.load('16px VisdLessonKai','汉字').then(fitLessonTitle,()=>{});
-function viewLesson(d){const n=entries()[d],items=keywords(n);
+function viewLesson(d){const n=entries()[d],items=keywords(n);$('lessonPublication').replaceChildren();$('lessonPublication').hidden=!canEdit();if(canEdit())$('lessonPublication').append(makeNoteActions(d));
  const content=extractCorrections(n?.body);scopedReading($('lessonTitle'),content.rules);scopedReading($('lessonBody'),content.rules);
  $('lessonDate').textContent=pretty.format(when(d));$('lessonDate').dateTime=d;const heading=by('span',n?.title||'待添加资料');$('lessonTitle').replaceChildren(heading);rubyify(heading);fitLessonTitle();$('lessonSub').textContent=n?.subtitle||'';
  $('lessonBody').replaceChildren();$('wordList').replaceChildren();$('fallbackList').replaceChildren();$('legend').replaceChildren();
@@ -2625,7 +2632,7 @@ for(const id of ['titleText','bodyText','pinyinCorrections']){
  };
  input.addEventListener('input',queuePreview);input.addEventListener('compositionend',queuePreview);
 }
-function edit(d){const n=entries()[d];editing=n?d:null;$('editTitle').textContent=n?'编辑参考资料':'新增参考资料';$('date').value=d;$('date').readOnly=!!n;$('titleText').value=n?.title||'';$('subText').value=n?.subtitle||'';const content=extractCorrections(n?.body);$('bodyText').value=content.text;$('pinyinCorrections').value=content.rules.map(([word,py])=>word+' = '+py.join(' ')).join('\n');const groups=getGroups(n);for(const kind of kinds)$('words-'+kind).value=groups[kind].join('\n');$('editorBack').href=n?'#cours-'+d:'#calendrier';$('formStatus').textContent='';renderTypingPreview()}
+function edit(d){const n=entries()[d];$('publishLesson').textContent=published[d]?'保存并更新发布':'发布';editing=n?d:null;$('editTitle').textContent=n?'编辑参考资料':'新增参考资料';$('date').value=d;$('date').readOnly=!!n;$('titleText').value=n?.title||'';$('subText').value=n?.subtitle||'';const content=extractCorrections(n?.body);$('bodyText').value=content.text;$('pinyinCorrections').value=content.rules.map(([word,py])=>word+' = '+py.join(' ')).join('\n');const groups=getGroups(n);for(const kind of kinds)$('words-'+kind).value=groups[kind].join('\n');$('editorBack').href=n?'#cours-'+d:'#calendrier';$('formStatus').textContent='';renderTypingPreview()}
 function route(){const hash=location.hash.slice(1),d=hash.slice(5);$('global').textContent='';const blocked=!canEdit()&&(!courseKnown||!courseOpen);$('courseNotice').hidden=!blocked;$('courseNotice').textContent=courseKnown?sharingLabels.closed:sharingLabels.loading;if(blocked){for(const id of ['calendar','lesson','editor'])$(id).hidden=true;$('lessonBody').replaceChildren();$('lessonTitle').replaceChildren();$('cards').replaceChildren();return}const isL=hash.startsWith('cours-')&&validDate(hash.slice(6)),isE=hash.startsWith('edit-')&&validDate(d)&&canEdit();$('calendar').hidden=isL||isE;$('lesson').hidden=!isL;$('editor').hidden=!isE;if(isL)viewLesson(hash.slice(6));else if(isE)edit(d);else renderCalendar();window.scrollTo(0,0)}
 function persist(nextState){localStorage.setItem(storageKey,JSON.stringify(nextState));edits=nextState}
 const pinStorage='visdar-classes-pin-v1';
@@ -2689,12 +2696,12 @@ async function readPublished(){
  }catch{if(!canEdit()){published={};courseOpen=false;courseKnown=false;route()}}
 }
 async function loadTeacher(){const r=await cloudEdit('list',editorKey);published=normalizedMap(r.entries);serverDrafts=normalizedMap(r.drafts);courseOpen=r.open!==false;courseKnown=true}
-async function shareNote(d){const n=entries()[d];if(!canEdit()||!official||!n||publishBusy||!confirm(sharingLabels.shareConfirm))return;publishBusy=true;renderCalendar();
+async function shareNote(d){const n=entries()[d];if(!canEdit()||!official||!n||publishBusy||!confirm(sharingLabels.shareConfirm))return;publishBusy=true;route();
  try{await cloudEdit('put',editorKey,n);published[d]=n;delete serverDrafts[d];const rem={...edits};delete rem[d];try{persist(rem)}catch{edits=rem}}
- catch{alert(sharingLabels.failed)}finally{publishBusy=false;renderCalendar()}}
-async function withdrawNote(d){const old=published[d];if(!canEdit()||!official||!old||publishBusy||!confirm(sharingLabels.withdrawConfirm))return;publishBusy=true;renderCalendar();
+ catch{alert(sharingLabels.failed)}finally{publishBusy=false;route()}}
+async function withdrawNote(d){const old=published[d];if(!canEdit()||!official||!old||publishBusy||!confirm(sharingLabels.withdrawConfirm))return;publishBusy=true;route();
  try{await cloudEdit('withdraw',editorKey,{date:d});if(!serverDrafts[d])serverDrafts[d]=old;delete published[d]}
- catch{alert(sharingLabels.failed)}finally{publishBusy=false;renderCalendar()}}
+ catch{alert(sharingLabels.failed)}finally{publishBusy=false;route()}}
 
 $('editorLock').onclick=()=>{
  if(readOnly||!official)return;
