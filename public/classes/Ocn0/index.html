@@ -70,7 +70,25 @@ body.readOnly .editorOnly{display:none!important}
  .classBody .tableWrap{overflow-x:auto;max-width:100%}
  @media(max-width:500px){.panel{padding:.75rem}.classBody details{padding:.5rem}.classBody{font-size:.98rem;line-height:1.9}.classBody rt{font-size:.53em}}
  .classBody details p.hanParagraph,.classBody p.hanParagraph{text-indent:2em;text-align:justify;text-align-last:left;text-justify:inter-character}.classBody p.hanParagraph .rubyUnit,.classBody p.hanParagraph ruby,.classBody p.hanParagraph rt{text-indent:0;text-align:center;text-align-last:auto}@media(max-width:500px){#lessonTitle{white-space:normal}#lessonTitle>span{display:block;white-space:normal;font-size:clamp(1.12rem,4.7vw,1.65rem);max-width:100%;overflow-wrap:anywhere}}.noteShell{display:flex;flex-direction:column;min-width:0}.noteShell>.note{flex:1}.noteActions{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap;padding:.35rem .1rem}.noteActions button{font-size:.86rem;min-height:36px;padding:.2rem .55rem}.noteStatus{color:var(--sub);font-size:.8rem;margin-right:auto}.noteActions button:disabled{opacity:.42;cursor:default}#courseNotice{margin:1rem 0;color:var(--sub)}
-.noteActions{background:#fffaf6;border:1px solid var(--edge);border-radius:.55rem;margin-top:.35rem;padding:.35rem .45rem}.noteActions .noteShare:not(:disabled){background:var(--accent);color:white;border-color:var(--accent)}.noteActions .noteWithdraw:not(:disabled){color:#9e3949}.noteActions .noteStatus{font-weight:650;flex:1 1 4em}.noteActions button{white-space:nowrap}#lessonPublication{margin:.65rem 0}.noteActions .noteWithdraw:disabled{opacity:.55}[data-no-pinyin]{white-space:normal}</style>
+.noteActions{background:#fffaf6;border:1px solid var(--edge);border-radius:.55rem;margin-top:.35rem;padding:.35rem .45rem}.noteActions .noteShare:not(:disabled){background:var(--accent);color:white;border-color:var(--accent)}.noteActions .noteWithdraw:not(:disabled){color:#9e3949}.noteActions .noteStatus{font-weight:650;flex:1 1 4em}.noteActions button{white-space:nowrap}#lessonPublication{margin:.65rem 0}.noteActions .noteWithdraw:disabled{opacity:.55}[data-no-pinyin]{white-space:normal}
+/* Legible instructional Chinese and tone marks; keep the two page titles unchanged. */
+.classBody{font-size:clamp(1.28rem,1.65vw,1.38rem);line-height:2.06}
+.classBody rt,.keywordBox rt,.legend rt{font-size:max(.70em,13px);font-weight:650;line-height:1.24;font-family:Arial,system-ui,sans-serif}
+.classBody p,.classBody summary,.classBody .rubyUnit{line-height:2.05}
+.classBody .rubyUnit,.keywordBox .rubyUnit{padding-inline:.055em}
+.classBody h3,.keywordBox h2{font-size:1.22rem;line-height:1.95}
+.classBody nav button,.keywordBox .pills button,.keywordBox .term,.legend .term{font-size:1.05rem;line-height:1.8}
+.classBody .tableWrap table{font-size:1.12rem;line-height:1.96}
+.classBody .tableWrap :is(th,td) rt{font-size:max(.70em,12px);line-height:1.24}
+.projector .classBody{font-size:1.5rem;line-height:2.1}
+@media(max-width:500px){
+ .classBody{font-size:1.16rem;line-height:2.02}
+ .classBody .tableWrap table{font-size:1rem;line-height:1.92}
+ .classBody .tableWrap :is(th,td){padding:.28rem}
+ .classBody nav button,.keywordBox .term,.legend .term{font-size:1rem}
+ .projector .classBody{font-size:1.25rem}
+}
+</style>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="#calendrier" aria-label="参考资料"><img src="https://www.visdar.fr/images/logo.png" width="44" height="44" alt=""><span class="brandTitle">参考资料</span></a><div class="headActions"><span class="courseCode" data-no-pinyin>Ocn0</span><button id="present">投影模式</button><button id="qrOpen">浏览二维码</button><button id="editorLock" class="editorOnly">编辑入口</button><button id="backup" class="editorOnly" hidden>备份</button><button id="quickPin" class="editorOnly" hidden>设置本机 PIN</button><button id="add" class="primary editorOnly" hidden>＋ 新增参考资料</button></div></header>
@@ -2492,6 +2510,10 @@ function rubyify(root){
  if(!wholePinyin?.pinyin||!root)return;
  function add(node){
   if(node.nodeType!==3||!node.parentElement||node.parentElement.closest('ruby,script,style,textarea,input,option,[data-no-pinyin]'))return;
+  // Keep punctuation after a highlighted Hanzi term with its last ruby unit.
+  const prev=node.previousSibling,tail=prev?.nodeType===1?(prev.matches('.rubyUnit')?prev:prev.lastElementChild):null;
+  const leading=node.data.match(/^[ 	]*[，、。．：；！？,.:;!?]+/u);
+  if(leading&&tail?.matches('.rubyUnit')&&tail.querySelector('ruby')&&(!prev.lastChild||prev.matches('.rubyUnit')||prev.lastChild===tail)){tail.append(leading[0]);node.data=node.data.slice(leading[0].length)}
   if(!/\p{Script=Han}/u.test(node.data)){
    if(node.parentElement.closest('.classBody,.fr,.frSub')){
     const fixed=node.data.replace(/[ \t\u00a0]+(?=[:;])/g,'\u202f');
