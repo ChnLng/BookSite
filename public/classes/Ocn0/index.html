@@ -2535,7 +2535,8 @@ const iso=d=>d.toISOString().slice(0,10);
 const pretty=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 const short=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
 const by=(tag,text,cls)=>{let e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-function validDate(s){if(typeof s!=='string'||!/^202[6-9]-\d\d-\d\d$/.test(s)||s<start)return false;const d=when(s);return !isNaN(d)&&iso(d)===s&&d.getUTCDay()===2}
+const excludedDates=new Set(['2026-12-22','2026-12-29']);
+function validDate(s){if(excludedDates.has(s))return false;if(typeof s!=='string'||!/^202[6-9]-\d\d-\d\d$/.test(s)||s<start)return false;const d=when(s);return !isNaN(d)&&iso(d)===s&&d.getUTCDay()===2}
 function clean(data){if(!data||!validDate(data.date)||typeof data.title!=='string'||!data.title.trim()||typeof data.body!=='string')return null;return {date:data.date,title:data.title.trim().slice(0,160),subtitle:String(data.subtitle||'').trim().slice(0,200),body:data.body.slice(0,90000).trim(),groups:getGroups(data)}}
 const official=['visdar.fr','www.visdar.fr'].includes(location.hostname), readOnly=official&&new URLSearchParams(location.search).get('view')==='1';
 const endpoint='https://mardis-actu.prsg-ai-3422.chatgpt.site/api/classes/Ocn0';
@@ -2544,7 +2545,7 @@ const canEdit=()=>!readOnly&&(!official||Boolean(editorKey));
 document.body.classList.toggle('readOnly',readOnly);
 try{const raw=JSON.parse(localStorage.getItem(storageKey)||'{}');for(const v of Object.values(raw)){const n=clean(v);if(n)edits[n.date]=n}}catch{ $('global').textContent='无法读取本地备份。'}
 const entries=()=>({...published,...(canEdit()?{...serverDrafts,...edits}:{})});
-function allDates(){const last=Object.keys(entries()).sort().at(-1);const end=last>initialEnd?last:initialEnd;return Array.from({length:Math.floor((when(end)-when(start))/(7*day))+1},(_,i)=>iso(new Date(+when(start)+i*7*day)))}
+function allDates(){const last=Object.keys(entries()).sort().at(-1);const end=last>initialEnd?last:initialEnd;return Array.from({length:Math.floor((when(end)-when(start))/(7*day))+1},(_,i)=>iso(new Date(+when(start)+i*7*day))).filter(d=>!excludedDates.has(d))}
 function keywordLink(item,ai=false){const u=new URL('https://www.google.com/search');if(ai)u.searchParams.set('udm','50');u.searchParams.set('hl','fr');const query=item.query||item.term;u.searchParams.set('q',ai?'Présente en français, avec des sources fiables, le sujet suivant : '+query+'. Si nécessaire, utilise des sources en chinois.':query);return u.href}
 function link(item,ai=false,cls='focusTerm',display=item.term){let a=by('a',display,cls);a.href=keywordLink(item,ai);a.target='_blank';a.rel='noopener noreferrer';a.dataset.kind=item.kind;return a}
 function coloredIndex(d){return Math.round((when(d)-when(start))/(7*day))}
