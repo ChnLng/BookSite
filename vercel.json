@@ -224,6 +224,23 @@
           "value": "no-store"
         }
       ]
+    },
+    {
+      "source": "/classes/:path*",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -254,6 +271,22 @@
     {
       "source": "/classes",
       "destination": "/classes/index.html"
+    },
+    {
+      "source": "/classes/Ocn0",
+      "destination": "/classes/Ocn0/index.html"
+    },
+    {
+      "source": "/classes/Ocn1",
+      "destination": "/classes/Ocn1/index.html"
+    },
+    {
+      "source": "/classes/Ojp0",
+      "destination": "/classes/Ojp0/index.html"
+    },
+    {
+      "source": "/classes/Ojp1",
+      "destination": "/classes/Ojp1/index.html"
     }
   ]
 }
