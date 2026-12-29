@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.fonts.ready.then(schedule);schedule();
 });
 </script>
-<main><section id="menu" class="panel center"><div class="panelFit"><div class="menuEyebrow"><div class="eyebrow">VISD AR　<span id="label">EXPLORATION 3D</span></div><p id="status" role="status">Chargement…</p></div><h1 class="game-name"><span class="game-hanzi"><ruby>吐<rt>tǔ</rt></ruby><ruby>鲁<rt>lǔ</rt></ruby><ruby>番<rt>fān</rt></ruby></span><span id="menuTitleLine"><span id="title">Turpan - Jeu de la clé de l’herbe</span><span class="radicalCaption">艹</span></span></h1><p id="subtitle">Une balade en charrette tirée par un âne dans une cour à Turpan, à l’ombre des treilles de vigne, au bord des ruisseaux et près des séchoirs à raisin. Des composants dorés à recueillir permettent de composer des sinogrammes.</p><div id="meaningNotice" role="note"><strong>Attention au sens des composants</strong><span>Les mots sous les composants indiquent un sens possible de ces éléments, et non une traduction directe en chinois.</span></div><p id="loadError" role="alert" hidden></p><div class="row"><button id="new" class="primary" disabled>Nouvelle partie</button><button id="resume" hidden>Continuer</button><button id="hskHome">草字头</button></div><p id="controlsHelp" class="small"></p><a id="soundCredits" class="soundCredits" href="/jeux/tulufan/assets/perf/pronunciation/credits.txt" target="_blank" rel="noopener">Crédits audio</a></div></section>
+<main><section id="menu" class="panel center"><div class="panelFit"><div class="menuEyebrow"><div class="eyebrow">VISD AR　<span id="label">EXPLORATION 3D</span></div><p id="status" role="status">Chargement…</p></div><h1 class="game-name"><span class="game-hanzi"><ruby>吐<rt>tǔ</rt></ruby><ruby>鲁<rt>lǔ</rt></ruby><ruby>番<rt>fān</rt></ruby></span><span id="menuTitleLine"><span id="title">Turpan - Jeu de la clé de l’herbe</span><span class="radicalCaption">艹</span></span></h1><p id="subtitle">Une balade en charrette tirée par un âne dans une cour à Turpan, à l’ombre des treilles de vigne, au bord des ruisseaux et près des séchoirs à raisin. Des composants dorés à recueillir permettent de composer des sinogrammes.</p><div id="meaningNotice" role="note"><strong>Attention au sens des composants</strong><span>Les mots sous les composants indiquent un sens possible de ces éléments, et non une traduction directe en chinois.</span></div><p id="loadError" role="alert" hidden></p><div class="row"><button id="new" class="primary" disabled>Nouvelle partie</button><button id="resume" hidden>Continuer</button><button id="hskHome">草字头</button></div><p id="controlsHelp" class="small"></p><a id="soundCredits" class="soundCredits" href="#creditsDialog" aria-haspopup="dialog">Crédits et licences</a></div></section>
 <aside id="grassCue" class="grassCue" aria-labelledby="grassTitle" hidden><div class="grassCopy"><strong id="grassTitle">La clé de l’herbe</strong><span id="grassBody"></span></div></aside>
 <nav id="hud" hidden><button id="bagBtn" type="button"></button><div class="hudSecondary"><button id="menuBtn"></button></div></nav>
 <aside id="bagCoach" class="panel" role="status" hidden></aside>
@@ -78,4 +78,479 @@ function fit(){
 function schedule(){if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;fit()})}}
 new ResizeObserver(schedule).observe(heading);new MutationObserver(schedule).observe(title,{childList:true,characterData:true,subtree:true});new MutationObserver(schedule).observe(menu,{attributes:true,attributeFilter:['hidden']});document.fonts.ready.then(schedule);addEventListener('resize',schedule);schedule();
 })();
-</script><script type="module" src="/jeux/tulufan/game.js?v=90-input-aware-controls"></script></body></html>
+</script><dialog id="creditsDialog" class="panel" aria-labelledby="creditsTitle"><div class="credits-head"><h2 id="creditsTitle"><span lang="fr">Crédits et licences</span><span lang="en">Credits &amp; Licenses</span></h2><button id="creditsClose" class="close" type="button" aria-label="Fermer">×</button></div><div class="credit-list"><div class="credit-row"><details><summary><span class="credit-name">Audio-CMN (2015)</span><span class="credit-license">CC BY-SA 4.0</span></summary><p class="credits-links"><a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noopener"><span lang="fr">Source</span><span lang="en">Source</span></a> <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener"><span lang="fr">Licence CC BY-SA 4.0</span><span lang="en">CC BY-SA 4.0 license</span></a></p><pre>Audio-CMN (2015) — Chen Wang (speaker), Hugo Pierre Lopez (project and audio preparation).
+Source: https://github.com/hugolpz/audio-cmn
+License: Creative Commons Attribution-ShareAlike 4.0 International
+License text: https://creativecommons.org/licenses/by-sa/4.0/
+The published MP3 files are unmodified. Local filenames are shortened.
+
+Recordings:
+cao3.mp3 (cǎo): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cao3.mp3
+hua4.mp3 (huà): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-hua4.mp3
+mu4.mp3 (mù): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-mu4.mp3
+tian2.mp3 (tián): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-tian2.mp3
+zao3.mp3 (zǎo): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-zao3.mp3
+cai3.mp3 (cǎi): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cai3.mp3
+ming2.mp3 (míng): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-ming2.mp3
+hua1.mp3 (huā): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-hua1.mp3
+miao2.mp3 (miáo): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-miao2.mp3
+cai4.mp3 (cài): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cai4.mp3
+meng2.mp3 (méng): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-meng2.mp3
+lin2.mp3 (lín): https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-lin2.mp3
+
+Grass-radical character and component recordings from the same collection:
+bao2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-bao2.mp3
+bo2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-bo2.mp3
+cang2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cang2.mp3
+cha2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cha2.mp3
+chu4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-chu4.mp3
+cun2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-cun2.mp3
+fan4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-fan4.mp3
+gu3.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-gu3.mp3
+huo4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-huo4.mp3
+jia1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-jia1.mp3
+jian1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-jian1.mp3
+jian4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-jian4.mp3
+jiao1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-jiao1.mp3
+jie2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-jie2.mp3
+ju1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-ju1.mp3
+ju2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-ju2.mp3
+jun1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-jun1.mp3
+ku3.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-ku3.mp3
+lan2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-lan2.mp3
+lao2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-lao2.mp3
+luo4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-luo4.mp3
+ping2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-ping2.mp3
+pu2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-pu2.mp3
+pu3.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-pu3.mp3
+qie2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-qie2.mp3
+qun1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-qun1.mp3
+rong2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-rong2.mp3
+shu1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-shu1.mp3
+shu3.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-shu3.mp3
+tao2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-tao2.mp3
+xin1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-xin1.mp3
+xu4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-xu4.mp3
+yang1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-yang1.mp3
+yao4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-yao4.mp3
+yi3.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-yi3.mp3
+yi4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-yi4.mp3
+ying1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-ying1.mp3
+ying2.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-ying2.mp3
+yue1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-yue1.mp3
+zang1.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-zang1.mp3
+zang4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-zang4.mp3
+zhe3.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-zhe3.mp3
+zhu4.mp3: https://raw.githubusercontent.com/hugolpz/audio-cmn/3b48e380c5eb5d23c1d3d815d52c182a812c81c8/64k/syllabs/cmn-zhu4.mp3
+</pre></details><p class="credits-author"><span lang="fr">Chen Wang, voix. Hugo Pierre Lopez, projet et préparation audio. Enregistrements non modifiés.</span><span lang="en">Chen Wang, speaker. Hugo Pierre Lopez, project and audio preparation. Unmodified recordings.</span></p></div><div class="credit-row"><details><summary><span class="credit-name">LXGW WenKai GB</span><span class="credit-license">SIL OFL 1.1</span></summary><pre>Copyright 2022-2026 LXGW (https://github.com/lxgw/LxgwWenKaiGB), with Reserved Font Name &#x27;霞鹜&#x27;, &#x27;霞鶩&#x27;, &#x27;落霞孤鹜&#x27;, &#x27;落霞孤鶩&#x27; and &#x27;LXGW&#x27;. [ADDITIONAL PERMISSION] The Reserved Font Names &#x27;霞鹜&#x27;, &#x27;霞鶩&#x27;, &#x27;落霞孤鹜&#x27;, &#x27;落霞孤鶩&#x27; and &#x27;LXGW&#x27; may continue to be used in Modified Versions recompiled from the Original Version, without modifications to the font source code; or in Modified Versions subsetted or converted to other formats (e.g., WOFF/WOFF2) solely for web font delivery, provided such Modified Versions are not made available as installable desktop fonts (e.g., on mainstream platforms like Google Fonts, or third-party non-commercial platforms recognized by the author @lxgw; other web font platforms please contact the author @lxgw for confirmation).
+Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre></details></div><div class="credit-row"><details><summary><span class="credit-name">Three.js</span><span class="credit-license">MIT</span></summary><pre>The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+</pre></details></div><div class="credit-row"><details><summary><span class="credit-name">Draco</span><span class="credit-license">Apache 2.0</span></summary><pre>                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+--------------------------------------------------------------------------------
+Files: docs/assets/js/ASCIIMathML.js
+
+Copyright (c) 2014 Peter Jipsen and other ASCIIMathML.js contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--------------------------------------------------------------------------------
+Files: docs/assets/css/pygments/*
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to &lt;http://unlicense.org&gt;
+</pre></details></div><div class="credit-row"><details><summary><span class="credit-name">Unicode Unihan</span><span class="credit-license">Unicode v3</span></summary><pre>UNICODE LICENSE V3
+
+COPYRIGHT AND PERMISSION NOTICE
+
+Copyright © 1991-2026 Unicode, Inc.
+
+NOTICE TO USER: Carefully read the following legal agreement. BY
+DOWNLOADING, INSTALLING, COPYING OR OTHERWISE USING DATA FILES, AND/OR
+SOFTWARE, YOU UNEQUIVOCALLY ACCEPT, AND AGREE TO BE BOUND BY, ALL OF THE
+TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE, DO NOT
+DOWNLOAD, INSTALL, COPY, DISTRIBUTE OR USE THE DATA FILES OR SOFTWARE.
+
+Permission is hereby granted, free of charge, to any person obtaining a
+copy of data files and any associated documentation (the &quot;Data Files&quot;) or
+software and any associated documentation (the &quot;Software&quot;) to deal in the
+Data Files or Software without restriction, including without limitation
+the rights to use, copy, modify, merge, publish, distribute, and/or sell
+copies of the Data Files or Software, and to permit persons to whom the
+Data Files or Software are furnished to do so, provided that either (a)
+this copyright and permission notice appear with all copies of the Data
+Files or Software, or (b) this copyright and permission notice appear in
+associated Documentation.
+
+THE DATA FILES AND SOFTWARE ARE PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+
+IN NO EVENT SHALL THE COPYRIGHT HOLDER OR HOLDERS INCLUDED IN THIS NOTICE
+BE LIABLE FOR ANY CLAIM, OR ANY SPECIAL INDIRECT OR CONSEQUENTIAL DAMAGES,
+OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS,
+WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION,
+ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THE DATA
+FILES OR SOFTWARE.
+
+Except as contained in this notice, the name of a copyright holder shall
+not be used in advertising or otherwise to promote the sale, use or other
+dealings in these Data Files or Software without prior written
+authorization of the copyright holder.
+</pre></details></div></div></dialog>
+<style>
+#creditsDialog{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;width:min(94vw,410px);max-width:94vw;height:auto!important;max-height:min(90dvh,620px);padding:11px 13px 13px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;color:#fff4db;z-index:1000;border:1px solid #d59b5e;border-radius:17px;background:linear-gradient(130deg,rgba(53,41,29,.68),rgba(22,42,33,.70) 42%,rgba(22,41,33,.62));box-shadow:0 12px 40px #10201555;backdrop-filter:blur(3px);font:500 14px/1.35 system-ui,sans-serif;scrollbar-width:thin}#creditsDialog:not([open]){display:none!important}#creditsDialog::backdrop{background:rgba(6,15,12,.20)}html.credits-open #menu{visibility:hidden}#creditsDialog .credits-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 7px}#creditsDialog h2{color:#ffe1a3;font-size:19px;line-height:1.2;margin:0;text-align:left}#creditsDialog .close{flex:0 0 32px;width:32px;height:32px;min-height:32px;padding:0;line-height:1;font-size:21px}#creditsDialog .credit-list{display:grid;gap:6px;margin:0}#creditsDialog .credit-row{border:0;padding:0;margin:0}#creditsDialog details{margin:0;padding:0;border:0}#creditsDialog summary{display:flex;align-items:baseline;gap:7px;cursor:pointer;list-style:none;padding:2px 0;min-height:26px}#creditsDialog summary::-webkit-details-marker{display:none}#creditsDialog summary::after{content:'▾';color:#ffe1a3;margin-left:auto;font-size:12px;padding-left:4px}#creditsDialog details[open] summary::after{content:'▴'}#creditsDialog .credit-name{font-weight:650;color:#fff2d6;flex:none}#creditsDialog .credit-license{color:#b4d7cb;font-size:12px;overflow-wrap:anywhere}#creditsDialog .credits-author{font-size:12px;color:#d9e3d9;margin:0 0 2px;padding:0;line-height:1.4;text-align:left}#creditsDialog pre{font:12px/1.35 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(44dvh,260px);overflow:auto;padding:8px 0;margin:4px 0 0;color:#e3e5da;background:transparent;border:0}#creditsDialog .credits-links{margin:4px 0;display:flex;gap:12px;flex-wrap:wrap;font-size:12px}#creditsDialog .credits-links a{color:#8ed8eb}html[lang=fr] #creditsDialog span[lang=en],html[lang=en] #creditsDialog span[lang=fr]{display:none}html[data-local-app] #creditsDialog .credits-links{display:none}@media(max-width:350px){#creditsDialog{padding:9px 10px 11px}#creditsDialog h2{font-size:17px}#creditsDialog summary{gap:5px}#creditsDialog .credit-name{font-size:13px}}
+</style><script>
+(()=>{const dialog=document.getElementById('creditsDialog'),trigger=document.getElementById('soundCredits'),close=document.getElementById('creditsClose');if(location.hostname==='appassets.androidplatform.net')document.documentElement.dataset.localApp='';function show(e){e?.preventDefault();if(dialog.open)return;close.setAttribute('aria-label',document.documentElement.lang==='fr'?'Fermer':'Close');document.documentElement.classList.add('credits-open');dialog.showModal();close.focus({preventScroll:true});}function hide(){if(dialog.open){document.documentElement.classList.remove('credits-open');dialog.close()}}trigger.addEventListener('click',show);close.addEventListener('click',hide);dialog.addEventListener('close',()=>{document.documentElement.classList.remove('credits-open');for(const d of dialog.querySelectorAll('details'))d.open=false;trigger.focus({preventScroll:true})});dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)hide()}});addEventListener('keydown',e=>{if(dialog.open&&e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();hide()}},true);})();
+</script><script type="module" src="/jeux/tulufan/game.js?v=91-credits-licenses"></script></body></html>
