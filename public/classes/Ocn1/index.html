@@ -2821,7 +2821,8 @@ new MutationObserver(records=>{for(const r of records){if(r.type==='characterDat
  controls.append(upload,save);editBox.append(editHeading,editItems,fileWrap,mk('p',t.size,'instructions'),fields,controls,status);
  const form=$('form');form.insertBefore(editBox,$('formStatus'));
  const view=mk('section',null,'attachmentBox'),viewItems=mk('div',null,'attachmentItems');view.hidden=true;view.append(mk('h2',t.heading),viewItems);$('lesson').append(view);
- let records=[],studentAccess=false,busy=false,epoch=0,lastEdit='',lastView='';
+ let records=[],studentAccess=false,busy=false,epoch=0,lastEdit='',lastView='',viewEpoch=0,viewSig='';
+ const pdfMounts=new Map();
  function courseURL(date,mode=''){return endpoint+'/attachments'+mode+'?date='+encodeURIComponent(date)}
  function state(msg){status.textContent=msg||'';if(ja)rubyify(status)}
  function toggleBusy(v){busy=v;files.disabled=linkURL.disabled=linkTitle.disabled=upload.disabled=save.disabled=v;for(const b of editItems.querySelectorAll('button'))b.disabled=v}
@@ -2832,8 +2833,17 @@ new MutationObserver(records=>{for(const r of records){if(r.type==='characterDat
   if(!r.ok||!p.ok)throw Error(p.error||'github_storage_failed');return p;
  }
  function feedback(e){return e.message==='github_not_configured'?t.notConfigured:t.error}
- function showRecords(target,list,date,teacher){
-  target.replaceChildren();
+ function clearRecords(target){
+  for(const stop of pdfMounts.get(target)||[])stop();pdfMounts.delete(target);target.replaceChildren();
+ }
+ function attachPDF(target,row,date,item,teacher){
+  const host=mk('div',null,'inlinePDF');host.style.width='100%';host.style.minWidth='0';host.dataset.noPinyin='';row.append(host);
+  let stop=null,active=true;const clean=()=>{active=false;stop?.()};
+  const mounts=pdfMounts.get(target)||[];mounts.push(clean);pdfMounts.set(target,mounts);
+  import('/classes/pdf-reader.mjs').then(mod=>{if(active&&host.isConnected)stop=mod.mountPDF(host,{url:courseURL(date,'/'+item.id),authorization:teacher?editorKey:'',title:item.title})}).catch(()=>{if(active)host.textContent='Impossible d’afficher le PDF.'});
+ }
+ function showRecords(target,list,date,teacher,teacherPreview=teacher){
+  clearRecords(target);
   if(!list.length){if(teacher)target.append(mk('p',t.none,'muted'));return}
   for(const item of list){
    const row=mk('div',null,'attachmentRow'),description=mk('div',null,'attachmentDescription'),label=mk('strong',item.title),meta=mk('span',item.type==='link'?'Web':item.mime==='application/pdf'?'PDF':'Image','attachmentType');
@@ -2841,7 +2851,9 @@ new MutationObserver(records=>{for(const r of records){if(r.type==='characterDat
    description.append(label,meta);row.append(description);const actions=mk('div',null,'actions');
    if(item.type==='link'){
     try{const u=new URL(item.url);if(['http:','https:'].includes(u.protocol)&&!u.username&&!u.password){const a=mk('a',t.open,'attachmentAction');a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';actions.append(a)}}catch{}
-   }else if(teacher){actions.append(button(t.download,()=>downloadPrivate(date,item)))}
+   }else if(item.mime==='application/pdf'){
+    if(teacherPreview&&!teacher)actions.append(mk('span',item.published?t.public:t.private,'attachmentType'));
+   }else if(teacherPreview){actions.append(button(t.download,()=>downloadPrivate(date,item)))}
    else{const a=mk('a',t.download,'attachmentAction');a.href=courseURL(date,'/'+item.id);a.rel='noopener noreferrer';actions.append(a)}
    if(teacher){
     actions.append(mk('span',item.published?t.public:t.private,'attachmentType'));
@@ -2850,22 +2862,29 @@ new MutationObserver(records=>{for(const r of records){if(r.type==='characterDat
     }));
     actions.append(button(t.remove,()=>{if(confirm(t.confirm))change(date,{action:'archive',id:item.id},t.removed)}));
    }
-   row.append(actions);target.append(row);
+   if(actions.childElementCount)row.append(actions);target.append(row);if(item.type==='file'&&item.mime==='application/pdf')attachPDF(target,row,date,item,teacherPreview);
   }
   if(ja)rubyify(target)
  }
  async function loadEditor(date,force=false){
-  if(!validDate(date)||!canEdit()||!editorKey){editItems.replaceChildren();return}
+  if(!validDate(date)||!canEdit()||!editorKey){clearRecords(editItems);return}
   if(!force&&lastEdit===date)return;lastEdit=date;const my=++epoch;
-  state(t.loading);toggleBusy(true);editItems.replaceChildren();
+  state(t.loading);toggleBusy(true);clearRecords(editItems);
   try{const p=await request(date,{action:'list'});if(my!==epoch||$('date').value!==date)return;records=p.entries;studentAccess=p.studentAccess;showRecords(editItems,records,date,true);state('')}
   catch(e){if(my===epoch)state(feedback(e))}
   finally{if(my===epoch)toggleBusy(false)}
  }
+ function clearView(){lastView='';viewSig='';viewEpoch++;view.hidden=true;clearRecords(viewItems)}
  async function loadView(date,force=false){
-  if(!validDate(date)||!official){view.hidden=true;return}
-  if(!force&&lastView===date)return;lastView=date;view.hidden=true;
-  try{const r=await fetch(courseURL(date),{cache:'no-store',credentials:'omit'});if(!r.ok)return;const p=await r.json();if($('lessonDate').dateTime!==date||$('lesson').hidden)return;showRecords(viewItems,p.entries||[],date,false);view.hidden=!(p.entries||[]).length}catch{}
+  const teacher=Boolean(canEdit()&&editorKey),k=date+':'+teacher;
+  if(!validDate(date)||!official||(!teacher&&!published[date])){clearView();return}
+  if(!force&&lastView===k)return;
+  if(lastView!==k){clearView();lastView=k}
+  const my=++viewEpoch;
+  try{const r=await fetch(courseURL(date),{headers:teacher?{'Authorization':'Bearer '+editorKey}:{},cache:'no-store',credentials:'omit'});
+   if(my!==viewEpoch)return;if(!r.ok){clearView();return}const p=await r.json();if(my!==viewEpoch||$('lessonDate').dateTime!==date||$('lesson').hidden||(!teacher&&!published[date]))return;
+   const list=Array.isArray(p.entries)?p.entries:[],sig=JSON.stringify([k,list]);if(sig!==viewSig){showRecords(viewItems,list,date,false,teacher);viewSig=sig}view.hidden=!list.length;
+  }catch{if(my===viewEpoch)clearView()}
  }
  async function change(date,body,msg){
   if(busy)return;if(!validDate(date)){state(t.invalidDate);return}toggleBusy(true);state(t.saving);
@@ -2885,7 +2904,9 @@ new MutationObserver(records=>{for(const r of records){if(r.type==='characterDat
  async function downloadPrivate(date,item){
   try{const r=await fetch(courseURL(date,'/'+item.id),{headers:{'Authorization':'Bearer '+editorKey},cache:'no-store',credentials:'omit'});if(!r.ok)throw Error();const u=URL.createObjectURL(await r.blob()),a=mk('a');a.href=u;a.download=item.title;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),15000)}catch{state(t.error)}
  }
- function refresh(){if(!$('editor').hidden){loadEditor($('date').value)}else{lastEdit='';epoch++;toggleBusy(false)}if(!$('lesson').hidden)loadView($('lessonDate').dateTime);else{lastView='';view.hidden=true}}
+ function refresh(){if(!$('editor').hidden){loadEditor($('date').value)}else if(lastEdit){lastEdit='';epoch++;toggleBusy(false);clearRecords(editItems)}if(!$('lesson').hidden)loadView($('lessonDate').dateTime);else if(lastView)clearView()}
+ window.addEventListener('focus',()=>{if(!$('lesson').hidden)loadView($('lessonDate').dateTime,true)});
+ if(official)setInterval(()=>{if(!$('lesson').hidden)loadView($('lessonDate').dateTime,true)},45000);
  $('date').addEventListener('change',()=>loadEditor($('date').value,true));
  window.addEventListener('hashchange',()=>setTimeout(refresh,0));
  new MutationObserver(refresh).observe($('editor'),{attributes:true,attributeFilter:['hidden']});
