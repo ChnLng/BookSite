@@ -594,3 +594,21 @@ header .gameTools #rankSelect .rankArrow{right:5px;top:6px;}
  :root[data-starter-locked] #mapLegend .mapGoldLine{white-space:normal;}
  :root[data-starter-locked] #map #mapCanvas{height:50px;max-height:50px;aspect-ratio:auto;object-fit:contain;}
 }
+
+
+/* Mirror the entire thumb control with one small, matching edge button. */
+#touch{overflow:visible;}
+#stickSide{position:absolute;z-index:1;top:-47px;left:-1px;width:42px;height:42px;min-height:42px;display:grid;place-items:center;padding:0!important;border:1.5px solid #ace9f4b8;border-radius:50%;background:radial-gradient(circle,#304b77b0 0 36%,#20365ca8 37% 66%,#112445ac 67%);color:#e4f2fb;box-shadow:inset 0 0 0 2px #83d6ec42;touch-action:manipulation;cursor:pointer;}
+#stickSide svg{width:26px;height:26px;pointer-events:none;}
+#stickSide:focus-visible{outline:2px solid #ace9f4;outline-offset:2px;}
+:root[data-joystick-side="right"] #stickSide{left:auto;right:-1px;}
+:root[data-joystick-side="right"] #stickSide svg{transform:rotate(180deg);}
+#touch[data-locked]{opacity:1;}
+#touch[data-locked] #joystick{opacity:.55;}
+@media (max-width:849px),(any-pointer:coarse){
+ :root:not([data-joystick-side="right"]) #touch{top:clamp(calc(var(--catalog-top,138px) + var(--stick-size)/2 + 47px),calc(var(--view-top,0px) + var(--visible-height,100dvh)/2),calc(var(--view-top,0px) + var(--visible-height,100dvh) - var(--stick-size)/2 - 12px));}
+ :root[data-joystick-side="right"] #touch{left:auto;right:max(12px,calc(var(--view-right,0px) + 10px),env(safe-area-inset-right));top:var(--right-stick-center,calc(var(--view-top,0px) + var(--visible-height,100dvh)/2));bottom:auto;transform:translateY(-50%);}
+}
+/* The starter still wins on exceptionally short screens, even if a disabled
+   right-hand control has insufficient room below the real radical. */
+:root[data-starter-locked][data-joystick-side="right"] #starterBeacon{z-index:7;}
