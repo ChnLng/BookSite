@@ -563,3 +563,34 @@ header .gameTools #rankSelect .rankArrow{right:5px;top:6px;}
  header .gameTools>#rankSelect:not([hidden]){width:104px!important;max-width:104px!important;}
  header .gameTools>#hskBtn:not([hidden]){width:84px;min-width:84px;max-width:84px;padding-inline:5px;font-size:14px;}
 }
+
+
+/* A comfortable thumb-sized control and the first, visibly actionable radical. */
+@media (max-width:849px),(any-pointer:coarse){:root{--stick-size:clamp(132px,39vw,164px);}}
+@media (max-height:500px) and (orientation:landscape){:root{--stick-size:clamp(120px,34vh,148px);}}
+#starterBeacon{position:fixed;z-index:2;display:grid;place-items:center;width:var(--starter-size,80px);height:var(--starter-size,80px);min-height:0;transform:translate(-50%,-50%);padding:0!important;border:0!important;outline-offset:3px;box-shadow:none!important;background:none!important;border-radius:50%;touch-action:manipulation;cursor:pointer;pointer-events:auto;overflow:visible;}
+#starterBeacon[hidden]{display:none!important}
+#starterBeacon .starterHalo{position:absolute;inset:1px;border-radius:50%;border:2px solid #ffdc72c9;box-shadow:0 0 7px #fff3ad,0 0 15px #f7af3dbb,inset 0 0 9px #ffcd4577;animation:starterHalo 1.8s ease-in-out infinite;pointer-events:none;}
+#starterBeacon .starterHalo::after{content:'';position:absolute;inset:-5px;border:1px dashed #fff3abbe;border-radius:50%;}
+#starterBeacon .starterHalo i{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff5be;box-shadow:0 0 8px 2px #ffc849;animation:starterStar 1.8s ease-in-out infinite;}
+#starterBeacon .starterHalo i:nth-child(1){left:10%;top:12%;}
+#starterBeacon .starterHalo i:nth-child(2){right:8%;top:18%;animation-delay:-.4s;}
+#starterBeacon .starterHalo i:nth-child(3){left:11%;bottom:11%;animation-delay:-.8s;}
+#starterBeacon .starterHalo i:nth-child(4){right:8%;bottom:13%;animation-delay:-1.2s;}
+#starterBeacon .starterAction{position:absolute;left:calc(50% + var(--starter-label-shift,0px));top:calc(100% + 6px);transform:translateX(-50%);width:max-content;max-width:116px;padding:4px 7px;border-radius:8px;font:700 12px/1.2 system-ui,sans-serif;color:#fff4bd;background:#293b28eb;border:1px solid #ffdf71;box-shadow:0 2px 6px #1f281b66,0 0 8px #f2b34b66;pointer-events:auto;text-align:center;}
+#starterBeacon:focus-visible{outline:2px solid #fff4ad;}
+@keyframes starterHalo{0%,100%{transform:scale(.97);opacity:.73}50%{transform:scale(1.055);opacity:1}}
+@keyframes starterStar{0%,100%{opacity:.55;transform:scale(.72)}50%{opacity:1;transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){#starterBeacon .starterHalo,#starterBeacon .starterHalo i{animation:none}}
+
+/* Keep the actual first glyph visible below the map on very narrow phones.
+   Restore the usual map size once movement is unlocked. */
+@media (max-width:375px) and (orientation:portrait){
+ :root[data-starter-locked]{--right-map-width:clamp(140px,43vw,160px);}
+ :root[data-starter-locked] .mapDock #mapLegend{font-size:.68rem;line-height:1.13;}
+}
+@media (max-width:375px) and (orientation:portrait){
+ :root[data-starter-locked] #map .mapBody #mapLegend{font-size:9px;grid-template-columns:minmax(0,1fr);}
+ :root[data-starter-locked] #mapLegend .mapGoldLine{white-space:normal;}
+ :root[data-starter-locked] #map #mapCanvas{height:50px;max-height:50px;aspect-ratio:auto;object-fit:contain;}
+}
