@@ -1,0 +1,1 @@
+import{lightPixels as f}from"./led.js";function g(e){e.width=e.height=128;const t=e.getContext("2d",{alpha:!0}),r={};return function(c,l,a,i=!1){const o=i?2440:Math.floor(a/65)*65,n=Math.min(1,o/1650);t.clearRect(0,0,128,128),t.save();const h=Math.floor(n*64)*2;t.beginPath(),t.rect(0,128-h,128,h),t.clip(),c(t,l,o,n,r),t.restore(),f(t,i?0:o,r)}}export{g as renderer};

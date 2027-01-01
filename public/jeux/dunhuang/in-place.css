@@ -1,0 +1,29 @@
+/* Scoped in-place discovery panel: no old equation modal, no oversized radicals. */
+body:is([data-city=yiwu],[data-city=dunhuang]) #mode{display:none!important}
+body:is([data-city=yiwu],[data-city=dunhuang]) #starterCards .starterchar{font-size:clamp(1.7rem,5vw,2.1rem)}
+body:is([data-city=yiwu],[data-city=dunhuang]) #starterCards button{min-height:84px;gap:4px;padding:8px}
+body:is([data-city=yiwu],[data-city=dunhuang]) #inventory .panel{width:min(360px,100%);padding:12px 14px}
+body:is([data-city=yiwu],[data-city=dunhuang]) #inventory #owned{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:none;overflow:visible}
+body:is([data-city=yiwu],[data-city=dunhuang]) #inventory #owned .radical-inventory{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #d5b87b6d;padding:7px 4px;border-radius:9px;font-size:.81rem;line-height:1.24;background:#283a34b8;min-height:68px}
+body:is([data-city=yiwu],[data-city=dunhuang]) #inventory #owned .card-glyph{font:1.95rem NewCityKai,CityLevelsKai,CityKai,KaiTi,serif;color:#f8d37a}
+body:is([data-city=yiwu],[data-city=dunhuang]) #inventory #owned .uncollected{opacity:.62}
+body:is([data-city=yiwu],[data-city=dunhuang]) #inventory #bagGuide{font-size:.84rem;margin:5px 0 8px}
+#worldCharacterCard{position:fixed;z-index:8;width:min(228px,calc(100vw - 16px));max-height:calc(100dvh - 100px);overflow:auto;box-sizing:border-box;padding:8px 9px;border-radius:12px;border:1px solid #d5b87bb5;background:rgba(26,41,38,.85);color:#fff3d4;box-shadow:0 6px 26px #15251c4d;text-align:left;touch-action:pan-y;line-height:1.2;font-size:13px;pointer-events:auto}
+#worldCharacterCard header{display:flex;align-items:center;gap:4px;justify-content:space-between;font-size:11px;color:#edce8f;margin-bottom:4px;min-height:23px}
+#worldCharacterCard header strong{flex:1;font-weight:600;white-space:normal}
+#worldCharacterCard header button{border:0;background:transparent;color:#e6c576;min-height:24px;width:25px;padding:0;line-height:1;font-size:20px;box-shadow:none}
+#worldCharacterCard header .u-voice{order:1;color:#92cbd8;width:21px}
+#worldCharacterCard header .u-voice svg{display:block;width:18px;height:18px}
+#worldCharacterCard header button:not(.u-voice){order:2}
+#worldCharacterCard .world-card-formula{display:flex;gap:4px;align-items:center;justify-content:space-between;padding:1px 0 5px}
+#worldCharacterCard .world-card-formula svg{height:42px;width:42px;flex-shrink:0;overflow:visible;color:#f8ebce}
+#worldCharacterCard .world-card-formula svg.radical{color:#e7b553}
+#worldCharacterCard .world-card-formula svg:last-child{height:47px;width:47px}
+#worldCharacterCard .world-card-reading{display:grid;grid-template-columns:minmax(40px,auto) 1fr;gap:8px;align-items:baseline;margin:3px 0;font-size:13px}
+#worldCharacterCard .world-card-reading span:first-child{color:#ffdc91;font-weight:650;font-size:14px;white-space:nowrap}
+#worldCharacterCard small{display:block;margin-top:3px;font-size:10px;color:#d9d4bb;line-height:1.22}
+#worldCharacterCard .world-card-meaning-note{color:#acc9c3}
+#worldCharacterCard.card-appear{animation:ctx-wipe .22s ease-out both}@keyframes ctx-wipe{from{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(3px)}to{opacity:1;clip-path:inset(0);transform:none}}
+#worldCharacterCard[hidden],body:is([data-city=yiwu],[data-city=dunhuang]) #inventory :is(#tabs,#equation,#resultActions,#catalogue)[hidden]{display:none!important}
+@media (max-width:520px){#worldCharacterCard{width:min(205px,calc(100vw - 16px));font-size:12px;padding:6px 8px}#worldCharacterCard .world-card-formula svg{width:37px;height:37px}#worldCharacterCard .world-card-formula svg:last-child{width:41px;height:41px}}
+@media (max-height:480px){#worldCharacterCard{max-height:calc(100dvh - 90px)}#worldCharacterCard .world-card-formula svg{width:33px;height:33px}}

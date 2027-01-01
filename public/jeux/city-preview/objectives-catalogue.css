@@ -1,0 +1,141 @@
+/* Turpan #hsk-compatible objectives structure. Scope to the candidate panel only;
+   scene, HUD counters, map, input and external buttons are unchanged. */
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2{
+ --u-catalog-top:max(var(--u-safe-top,110px),calc(var(--u-map-top,48px) + 40px));
+ --u-catalog-card-h:215px;
+ --u-catalog-header-h:40px;
+ --u-catalog-level-h:58px;
+ --u-catalog-nav-h:36px;
+ --u-catalog-action-h:38px;
+ --u-catalog-gap:6px;
+ --u-catalog-padding:12px;
+ --u-catalog-list-h:calc(2 * var(--u-catalog-card-h) + 5px);
+ --u-catalog-frame-h:calc(var(--u-catalog-header-h) + var(--u-catalog-level-h) + var(--u-catalog-list-h) + var(--u-catalog-nav-h) + var(--u-catalog-action-h) + 4 * var(--u-catalog-gap) + 2 * var(--u-catalog-padding) + 2px);
+ position:fixed;left:50%;top:var(--u-catalog-top);bottom:9px;margin-block:auto;transform:translateX(-50%);box-sizing:border-box;
+ width:min(94vw,550px);height:min(var(--u-catalog-frame-h),calc(100dvh - var(--u-catalog-top) - 9px));max-height:calc(100dvh - var(--u-catalog-top) - 9px);
+ padding:var(--u-catalog-padding);gap:var(--u-catalog-gap);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--u-catalog-header-h) var(--u-catalog-level-h) minmax(0,1fr) var(--u-catalog-nav-h) var(--u-catalog-action-h);overflow:hidden;
+ color:#fff1d2;background:rgba(30,48,38,.68);border:1px solid #d5be86a8;border-radius:17px;box-shadow:0 10px 24px #17291a42;backdrop-filter:blur(4px);text-align:left;
+}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2[hidden]{display:none!important}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-panel-head{height:var(--u-catalog-header-h);min-width:0;gap:4px;display:flex;align-items:center;justify-content:space-between;margin:0;padding:0;position:static;background:none;border:0;box-shadow:none}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-title{display:flex;align-items:flex-end;justify-content:flex-start;gap:6px;min-width:0;margin:0;color:#ffefcd;font:650 clamp(.96rem,3.8vw,1.3rem)/1.1 system-ui,sans-serif;white-space:nowrap;letter-spacing:0}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-radicals{display:flex;align-items:flex-end;gap:5px;font:650 clamp(15px,3.4vw,20px)/1.1 NewCityKai,CityLevelsKai,CityKai,serif;color:#ffefcd}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-ruby{display:inline-flex;align-items:flex-end;gap:0;white-space:nowrap;font-family:NewCityKai,CityLevelsKai,CityKai,serif;font-weight:650;line-height:1.04}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-ruby ruby{ruby-position:over;ruby-align:center;line-height:1.1;font-size:inherit}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-ruby rt{font:650 10.5px/1.16 system-ui,sans-serif;color:inherit;letter-spacing:0;text-shadow:none}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-close{flex:0 0 35px;width:35px;height:35px;min-height:35px;padding:0;border-radius:10px;font-size:23px;background:#25443795;color:#fff4d5;border:1px solid #d5be86a8;display:grid;place-items:center}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-levels{display:grid;grid-template-columns:repeat(var(--u-stage-count,4),minmax(0,1fr));gap:4px;min-width:0;height:var(--u-catalog-level-h);overflow:hidden;margin:0}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;box-sizing:border-box;min-width:0;min-height:0;height:100%;margin:0;padding:3px 4px;white-space:normal;background:#254437be;border:1px solid #d5be868a;border-radius:10px;color:#fff4d5;font:650 17px/1.05 NewCityKai,CityLevelsKai,CityKai,serif;text-align:center;overflow:hidden}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level[aria-pressed=true]{background:#e8c788;color:#243428;border-color:#ffe8b7}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level:focus-visible{outline:2px solid #fbe2a7;outline-offset:-2px}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level-translation{display:block;color:inherit;font:650 11.5px/1.13 system-ui,sans-serif;min-height:2.26em;max-width:100%;white-space:normal;overflow-wrap:normal;line-break:strict;text-align:center;overflow:visible}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);height:100%;max-height:100%;min-height:0;gap:5px;margin:0;padding:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;align-content:start}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-objective-card{height:100%;min-width:0;min-height:0;box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;align-content:start;align-items:start;justify-items:center;gap:4px;padding:7px 5px 5px;position:relative;background:rgba(35,62,47,.42);border:1px solid #88745596;border-radius:8px;color:#fff1d2;text-align:center;overflow:hidden}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-objective-card.u-built{background:rgba(35,62,47,.52);border-color:#f6cb81}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-objective-card.u-empty{visibility:hidden}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-glyph-head{min-width:0;height:55px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#ffce85}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-pronunciation{display:flex;align-items:center;justify-content:center;gap:4px;line-height:1.16;min-height:15px;white-space:nowrap}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-pinyin{font:650 11.5px/1.16 system-ui,sans-serif;color:#fff1c8;white-space:nowrap}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-diagram{display:block;width:34px;height:34px;flex:none;color:#ffce85}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-glyph{font:500 30px/1 NewCityKai,CityLevelsKai,CityKai,serif;color:#ffce85}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-reading-list{display:flex;flex-direction:column;align-items:stretch;justify-content:start;align-self:stretch;justify-self:stretch;min-width:0;min-height:0;max-width:100%;width:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;gap:3px;font:500 12px/1.16 system-ui,sans-serif;text-align:center;line-break:strict;word-break:normal;overflow-wrap:break-word}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-reading{display:flex;justify-content:center;align-items:baseline;column-gap:4px;row-gap:0;flex-wrap:wrap;font-size:inherit;line-height:inherit;min-width:0}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-gloss{min-width:0;max-width:100%;white-space:normal;text-align:center;font-size:inherit}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-word-example{display:block;width:100%;text-align:left;line-height:1.2;font-size:12px;overflow-wrap:break-word;min-width:0;box-sizing:border-box}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-example-word{display:inline-block;white-space:nowrap;vertical-align:baseline;line-height:1.13;margin-inline:1px 3px;color:#fff1c8}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-example-word .u-catalog-ruby{font-size:15.5px;font-weight:400;font-synthesis:none;text-shadow:none;-webkit-text-stroke:0}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-highlight{color:#8bf5d7;font-weight:400;font-synthesis:none}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-example-word rt{font-size:10.5px;color:#fff1c8}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-voice{position:static!important;inset:auto!important;display:inline-grid;place-items:center;vertical-align:middle;flex:none;width:15px;height:18px;min-height:0!important;margin:0;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#82c8f3!important;line-height:1}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-voice svg{width:14px;height:14px;filter:none}:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-example-voice{width:16px;height:20px}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-formula-area{min-height:36px;max-width:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;align-self:end}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-formula{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:0;padding:0;font:500 13px/1.06 NewCityKai,CityLevelsKai,CityKai,serif;color:#dfc28c;white-space:nowrap}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-formula-unit{display:flex;min-width:15px;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:inherit}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-formula-unit small{display:block;font:650 10px/1.15 system-ui,sans-serif;color:#fff1c8;min-height:11px}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-formula-radical{color:#e7b553;font:inherit}:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-formula-part{font:inherit;width:1em;height:1em;flex:none;color:#dfc28c}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-component-caption{font:500 10px/1.12 system-ui,sans-serif;color:#f6dfb4;max-width:100%;white-space:normal;text-align:center}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-learned{font:650 10px/1.15 system-ui,sans-serif;color:#ffdd91;align-self:end}:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-pending{color:#d7e5d6}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-pager{display:grid;grid-template-columns:32px minmax(0,1fr) 32px;gap:5px;align-items:center;min-height:0;height:var(--u-catalog-nav-h);margin:0;padding:0}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-pager button{height:34px;min-height:0;margin:0;padding:0 4px;background:#254437a8;border:1px solid #d5be868a;border-radius:10px;color:#fff4d5;font:650 23px/1 system-ui,sans-serif}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-page-info{display:flex;justify-content:center;align-items:center;gap:9px;min-width:0;font:500 11.5px/1.12 system-ui,sans-serif;text-align:center;flex-wrap:wrap;row-gap:2px;color:#fff1d2}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-stage-name{max-width:100%;font-size:inherit;white-space:normal;line-break:strict}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 :is(.u-catalog-page,.u-catalog-completion){white-space:nowrap;font-variant-numeric:tabular-nums}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions{display:flex;align-items:center;justify-content:center;gap:5px;height:var(--u-catalog-action-h);min-height:0;margin:0;padding:0}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions button{height:38px;min-height:0;width:118px;margin:0;padding:4px 8px;white-space:normal;flex:none;background:#254437a8;border:1px solid #d5be868a;border-radius:11px;color:#fff4d5;font:650 12px/1.12 system-ui,sans-serif;text-align:center}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions .u-catalog-primary{width:142px;background:#edc580;color:#28241b;border-color:#ffe8b7}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-measure{position:absolute;left:-10000px;top:0;display:block;visibility:hidden;pointer-events:none;overflow:visible;min-height:0;height:auto}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-measure .u-objective-card{height:auto;grid-template-rows:auto auto auto auto;overflow:visible;min-height:0}
+@media(max-width:470px){
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2{--u-catalog-padding:10px;--u-catalog-header-h:35px;--u-catalog-level-h:74px;--u-catalog-nav-h:43px;--u-catalog-card-h:248px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level{font-size:14px;gap:2px;padding:3px 2px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level-translation{font-size:10px;line-height:1.12;min-height:0;overflow-wrap:anywhere}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-ruby rt{font-size:9.5px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-page-info{column-gap:6px;font-size:10.2px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-reading-list,:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-word-example{font-size:11.5px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-example-word rt{font-size:10.5px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-radicals{gap:3px}
+}
+@media(max-width:350px){
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2{--u-catalog-padding:8px;--u-catalog-level-h:80px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level{font-size:14px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level .u-catalog-ruby rt{font-size:8.5px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level-translation{min-height:0}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions .u-catalog-primary{width:135px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions .u-catalog-restart{width:110px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2{width:min(94vw,720px);--u-catalog-padding:7px;--u-catalog-header-h:32px;--u-catalog-level-h:50px;--u-catalog-card-h:172px;--u-catalog-nav-h:30px;--u-catalog-action-h:32px;--u-catalog-gap:4px;--u-catalog-list-h:var(--u-catalog-card-h)}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-card-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:5px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level{font-size:14px;padding:2px 3px;gap:1px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level-translation{font-size:10px;min-height:0}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-close{width:31px;height:31px;min-height:31px;flex-basis:31px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-pager button,:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions button{height:30px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-glyph-head{height:45px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-diagram{width:30px;height:30px}
+}
+
+/* A short landscape viewport keeps the same six cards, each independently scrollable. */
+@media(max-height:490px) and (orientation:landscape){
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-objective-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;gap:3px;padding:4px 3px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-objective-card>*{flex:0 0 auto}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-reading-list{overflow:visible}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-formula-area{min-height:25px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level .u-catalog-ruby rt{font-size:8.5px}
+}
+
+/* Fit headings without clipping pinyin. Narrow rails can scroll without resizing the panel. */
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2{--u-catalog-level-h:68px}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-levels{grid-template-columns:repeat(var(--u-stage-count,4),minmax(88px,1fr));overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;touch-action:pan-x;overscroll-behavior:contain}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level{font-size:15px;padding:3px 2px;gap:2px}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level .u-catalog-ruby rt{font-size:9.5px}
+:root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level-translation{font-size:11px;min-height:0;line-height:1.12;overflow-wrap:anywhere}
+@media(max-width:470px){
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2{--u-catalog-level-h:75px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-levels{grid-template-columns:repeat(var(--u-stage-count,4),minmax(92px,1fr))}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level{font-size:13px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level .u-catalog-ruby rt{font-size:8.8px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level-translation{font-size:10px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2{--u-catalog-level-h:52px;--u-catalog-frame-h:calc(var(--u-catalog-level-h) + var(--u-catalog-card-h) + var(--u-catalog-action-h) + 2 * var(--u-catalog-gap) + 2 * var(--u-catalog-padding) + 2px);grid-template-columns:minmax(0,1fr) 238px;grid-template-rows:var(--u-catalog-level-h) minmax(0,1fr) var(--u-catalog-action-h);grid-template-areas:'head head' 'cards cards' 'pager actions'}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-panel-head{grid-area:head;justify-content:flex-start;height:100%;width:145px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-title{flex-wrap:wrap;gap:1px;font-size:13px;align-content:center}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-radicals{font-size:13px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-panel-head .u-close{position:absolute;right:7px;top:9px;z-index:2}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-levels{grid-area:head;margin-left:148px;margin-right:35px;width:auto;min-width:0;grid-template-columns:repeat(var(--u-stage-count,4),minmax(92px,1fr));height:100%}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level{font-size:13px;gap:1px;padding:2px 1px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level .u-catalog-ruby rt{font-size:8.5px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-level-translation{font-size:9px;line-height:1.1}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-card-grid{grid-area:cards}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-pager{grid-area:pager;height:100%;grid-template-columns:28px minmax(0,1fr) 28px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-page-info{font-size:10px;gap:4px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions{grid-area:actions;gap:4px;height:100%}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions .u-catalog-primary{width:128px;padding:2px 4px;font-size:11px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-catalog-actions .u-catalog-restart{width:104px;padding:2px 4px;font-size:11px}
+}
+/* Tiny portrait displays: preserve both rows, allow every card's complete content to scroll. */
+@media (max-height:740px) and (orientation:portrait){
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-objective-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;gap:3px;padding:4px 3px}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-objective-card>*{flex:0 0 auto}
+ :root[data-city-ui] #cityObjectivePanel.u-catalog-v2 .u-reading-list{overflow:visible}
+}

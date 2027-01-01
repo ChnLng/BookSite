@@ -630,3 +630,18 @@ header .gameTools #rankSelect .rankArrow{right:5px;top:6px;}
 #touchMode{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;}
 #touchMode .modeLabel{font:650 8.5px/1 system-ui,sans-serif;pointer-events:none;white-space:nowrap;}
 #touchMode svg{width:20px;height:20px;}
+
+
+/* compact bilingual HUD: longest measured FR/EN subtitle reserves its exact
+   width in the existing hidden grid rows. Reduce material padding, not the
+   user-approved glyph, pinyin, subtitle or Latin-title font sizes. */
+header .brand{padding:5px 6px;column-gap:6px}
+@media(max-width:375px){header .brand{column-gap:5px}}
+/* Longest level caption is already 96.02px (Golden Bunches) at 12px;
+   retain its existing 109px width and 60px equal-height controls. */
+header .gameTools>#hskBtn:not([hidden]){width:90px;min-width:90px;max-width:90px;padding-inline:5px}
+@media(max-width:375px){header .gameTools>#hskBtn:not([hidden]){width:84px;min-width:84px;max-width:84px;padding-inline:5px}}
+/* French Carte is the wider label. Center the actual label and folded-map
+   sign inside fixed bilingual widths with a small consistent gap. */
+#map .mapActions>#mapBtn{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;justify-items:center;gap:4px;width:66px;min-width:66px;max-width:66px;padding-inline:5px}
+@media(max-width:849px),(any-pointer:coarse){#map .mapActions>#mapBtn{width:70px;min-width:70px;max-width:70px}}

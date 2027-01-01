@@ -1,0 +1,149 @@
+{
+  "city": "dali",
+  "zh": "大理",
+  "pinyin": "Dàlǐ",
+  "fr": "La clé du cœur",
+  "en": "The Heart Radical",
+  "cityFr": "Dali",
+  "cityEn": "Dali",
+  "spawn": [
+    -28,
+    -89
+  ],
+  "heading": [
+    3,
+    33
+  ],
+  "groundSize": [
+    144,
+    210
+  ],
+  "paths": [
+    {
+      "id": "north-south-mountain-lake-axis",
+      "width": 6.5,
+      "points": [
+        [
+          -28,
+          -89
+        ],
+        [
+          -25,
+          -56
+        ],
+        [
+          -26,
+          -20
+        ],
+        [
+          -31,
+          12
+        ],
+        [
+          -24,
+          43
+        ],
+        [
+          -20,
+          75
+        ],
+        [
+          -23,
+          94
+        ]
+      ]
+    },
+    {
+      "id": "old-city-taxi-access",
+      "width": 5.4,
+      "points": [
+        [
+          -25,
+          -56
+        ],
+        [
+          -14,
+          -52
+        ],
+        [
+          -11,
+          -52
+        ]
+      ]
+    },
+    {
+      "id": "xizhou-village-local-loop",
+      "width": 5.6,
+      "points": [
+        [
+          -26,
+          -20
+        ],
+        [
+          7,
+          -13
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          10,
+          31
+        ],
+        [
+          -24,
+          43
+        ]
+      ]
+    },
+    {
+      "id": "tea-mountain-spur",
+      "width": 5.0,
+      "points": [
+        [
+          -31,
+          12
+        ],
+        [
+          -48,
+          15
+        ],
+        [
+          -52,
+          33
+        ]
+      ]
+    },
+    {
+      "id": "zhoucheng-dye-courtyard-spur",
+      "width": 5.4,
+      "points": [
+        [
+          -20,
+          75
+        ],
+        [
+          3,
+          69
+        ],
+        [
+          20,
+          73
+        ]
+      ]
+    }
+  ],
+  "speed": 3.1,
+  "radius": 1.26,
+  "cameraEye": [
+    0.38,
+    1.67,
+    -0.55
+  ],
+  "bagAnchor": [
+    0,
+    1.37,
+    -0.4
+  ]
+}

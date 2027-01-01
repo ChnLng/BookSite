@@ -1,0 +1,289 @@
+{
+  "city": "yiwu",
+  "zh": "义乌",
+  "pinyin": "Yìwū",
+  "fr": "Clés du métal",
+  "en": "Metal Radicals",
+  "cityFr": "Yiwu",
+  "cityEn": "Yiwu",
+  "spawn": [
+    0,
+    -18
+  ],
+  "heading": [
+    0,
+    1
+  ],
+  "groundSize": [
+    72,
+    52
+  ],
+  "paths": [
+    {
+      "id": "longitudinal-1",
+      "width": 5.6,
+      "points": [
+        [
+          -28,
+          -18
+        ],
+        [
+          -28,
+          0
+        ],
+        [
+          -28,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "longitudinal-2",
+      "width": 5.6,
+      "points": [
+        [
+          -14,
+          -18
+        ],
+        [
+          -14,
+          0
+        ],
+        [
+          -14,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "longitudinal-3",
+      "width": 5.6,
+      "points": [
+        [
+          0,
+          -18
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "longitudinal-4",
+      "width": 5.6,
+      "points": [
+        [
+          14,
+          -18
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          14,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "longitudinal-5",
+      "width": 5.6,
+      "points": [
+        [
+          28,
+          -18
+        ],
+        [
+          28,
+          0
+        ],
+        [
+          28,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "cross-1",
+      "width": 5.0,
+      "points": [
+        [
+          -28,
+          -18
+        ],
+        [
+          -14,
+          -18
+        ],
+        [
+          0,
+          -18
+        ],
+        [
+          14,
+          -18
+        ],
+        [
+          28,
+          -18
+        ]
+      ]
+    },
+    {
+      "id": "cross-2",
+      "width": 5.0,
+      "points": [
+        [
+          -28,
+          0
+        ],
+        [
+          -14,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          14,
+          0
+        ],
+        [
+          28,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "cross-3",
+      "width": 5.0,
+      "points": [
+        [
+          -28,
+          18
+        ],
+        [
+          -14,
+          18
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          14,
+          18
+        ],
+        [
+          28,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "entrance",
+      "width": 6,
+      "points": [
+        [
+          0,
+          -23
+        ],
+        [
+          0,
+          -18
+        ]
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "entry",
+      "label": "入口",
+      "center": [
+        0,
+        -23
+      ]
+    },
+    {
+      "id": "toys",
+      "label": "玩具",
+      "center": [
+        -28,
+        -9
+      ]
+    },
+    {
+      "id": "gift",
+      "label": "礼品包装",
+      "center": [
+        -14,
+        -9
+      ]
+    },
+    {
+      "id": "jewelry",
+      "label": "饰品",
+      "center": [
+        -28,
+        9
+      ]
+    },
+    {
+      "id": "hardware",
+      "label": "五金工具",
+      "center": [
+        28,
+        9
+      ]
+    },
+    {
+      "id": "clocks",
+      "label": "钟表",
+      "center": [
+        0,
+        -9
+      ]
+    },
+    {
+      "id": "stationery",
+      "label": "文具",
+      "center": [
+        0,
+        9
+      ]
+    },
+    {
+      "id": "checkout",
+      "label": "结算称重",
+      "center": [
+        28,
+        -18
+      ]
+    },
+    {
+      "id": "logistics",
+      "label": "货物周转",
+      "center": [
+        28,
+        18
+      ]
+    }
+  ],
+  "lesson": {
+    "radical": "钅",
+    "part": "十",
+    "character": "针",
+    "pinyin": "zhēn",
+    "fr": "aiguille",
+    "en": "needle",
+    "side": "left",
+    "sampleOnly": true
+  }
+}

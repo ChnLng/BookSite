@@ -1,0 +1,135 @@
+{
+  "actor": true,
+  "groundY": 0.015,
+  "notes": "Original two-tier trolley; finger and palm surface grip fit, stable eye and actual wheel rotation.",
+  "pushCart": {
+    "source": "tripo_convert_b2ec53d5-7a71-451f-bf26-29f905dff8af.fbx",
+    "basketBoundsThree": {
+      "min": [
+        -0.2037067860364914,
+        0.5230000019073486,
+        -0.3649999797344208
+      ],
+      "max": [
+        0.2037067711353302,
+        0.8846865892410278,
+        0.2849999666213989
+      ]
+    },
+    "basketAnchorThree": [
+      0,
+      0.8446865892410278,
+      -0.04
+    ],
+    "basketFloorThree": 0.5580000019073487,
+    "handleCenterThree": [
+      0,
+      1.0302516000000002,
+      0.43121650000000006
+    ],
+    "gripsThree": {
+      "Left": [
+        -0.09200000017881393,
+        1.0302516222000122,
+        0.4312165081501007
+      ],
+      "Right": [
+        0.09200000017881393,
+        1.0302516222000122,
+        0.4312165081501007
+      ]
+    },
+    "wheelNames": [
+      "CartWheel0",
+      "CartWheel1",
+      "CartWheel2",
+      "CartWheel3"
+    ],
+    "wheelRadius": 0.044370375000000004,
+    "stride": 1.0,
+    "walkSpeed": 1.0,
+    "qa": {
+      "PushIdle": {
+        "maximumFootTargetError": 3.384893146634265e-07,
+        "maximumGripError": 4.874866546081183e-07
+      },
+      "PushWalk": {
+        "maximumFootTargetError": 7.942472679159897e-07,
+        "maximumGripError": 7.58387129312637e-07
+      }
+    },
+    "eyeThree": [
+      -3.3653761875029886e-06,
+      1.5235556364059448,
+      0.6548007726669312
+    ],
+    "gripVerification": {
+      "samples": 62,
+      "radialContactRanges": {
+        "Left_Hand": {
+          "min": 1.3175,
+          "max": 1.3175
+        },
+        "Left_Thumb": {
+          "min": 0.8485,
+          "max": 0.8485
+        },
+        "Left_Index": {
+          "min": 1.0108,
+          "max": 1.0108
+        },
+        "Left_Middle": {
+          "min": 0.9953,
+          "max": 0.9953
+        },
+        "Left_Ring": {
+          "min": 0.9997,
+          "max": 0.9997
+        },
+        "Left_Pinky": {
+          "min": 1.0303,
+          "max": 1.0303
+        },
+        "Right_Hand": {
+          "min": 1.1668,
+          "max": 1.1669
+        },
+        "Right_Thumb": {
+          "min": 0.9286,
+          "max": 0.9287
+        },
+        "Right_Index": {
+          "min": 1.032,
+          "max": 1.032
+        },
+        "Right_Middle": {
+          "min": 0.9555,
+          "max": 0.9555
+        },
+        "Right_Ring": {
+          "min": 0.9562,
+          "max": 0.9562
+        },
+        "Right_Pinky": {
+          "min": 0.9535,
+          "max": 0.9535
+        }
+      }
+    }
+  },
+  "movement": {
+    "recommendedSpeed": 1.0,
+    "collisionRadius": 0.72,
+    "strideDistance": 1.0
+  },
+  "cameraEye": [
+    -3.3653761875029886e-06,
+    1.5235556364059448,
+    0.6548007726669312
+  ],
+  "bagAnchor": [
+    0,
+    0.8446865892410278,
+    -0.04
+  ]
+}

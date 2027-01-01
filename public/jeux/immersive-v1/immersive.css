@@ -1,0 +1,30 @@
+/* Opt-in clear-screen presentation; deliberately not browser fullscreen. Retains input,
+   scenario state, semantic controls and ephemeral learning/dialogue overlays. */
+:root[data-visd-immersive="on"] body > :is(header,#topbar,#maparea,.mapDock),
+:root[data-visd-immersive="on"] body > :is(header,#topbar,#maparea,.mapDock) *,
+:root[data-visd-immersive="on"] #map.mapDock,
+:root[data-visd-immersive="on"] #map.mapDock *{
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+#visdImmersiveToggle {
+  position:fixed!important; left:calc(env(safe-area-inset-left,0px) + 8px);
+  bottom:calc(env(safe-area-inset-bottom,0px) + var(--visd-immersive-bottom,8px));
+  z-index:32; display:grid;place-items:center; box-sizing:border-box;
+  width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;
+  color:#e7f6f7; border:0; background:none!important;box-shadow:none!important;
+  cursor:pointer; touch-action:manipulation; isolation:isolate;
+}
+#visdImmersiveToggle::before {
+  content:"";position:absolute;inset:5px;border:1px solid #ace9f4ae;
+  background:rgba(22,51,61,.56);border-radius:8px;z-index:-1;
+}
+#visdImmersiveToggle svg{width:21px;height:21px;pointer-events:none;filter:drop-shadow(0 1px 2px #142525)}
+#visdImmersiveToggle[aria-pressed=true]::before{border-color:#f4d18c;background:rgba(22,51,61,.48)}
+#visdImmersiveToggle[aria-pressed=true]{color:#ffe0a2}
+#visdImmersiveToggle[hidden]{display:none!important}
+#visdImmersiveToggle:focus-visible{outline:2px solid #fff0c8;outline-offset:-2px;border-radius:11px}
+/* Restart is not needed while exploring. Original controls reappear on restore. */
+:root[data-visd-immersive="on"] #lowerRight #restart{
+  visibility:hidden!important;pointer-events:none!important;
+}
