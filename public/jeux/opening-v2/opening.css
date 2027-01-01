@@ -1,0 +1,36 @@
+/* Compact bilingual rails sized to the longest localized title and no extra blank panel. */
+:root[data-city-ui] body[data-city] #heading{width:min(var(--visd-heading-fit,var(--city-title-w,260px)),calc(100vw - 106px))!important;max-width:calc(100vw - 106px)!important;min-height:var(--visd-heading-height,0);padding-inline:6px;box-sizing:border-box}
+:root[data-city-ui] body[data-city] #heading[data-opening-measure]{width:max-content!important;max-width:none!important;min-height:0!important;position:fixed!important;visibility:hidden!important;pointer-events:none!important;left:-3000px!important;top:0!important}
+:root[data-city-ui] body[data-city] #heading[data-opening-measure] #titleLine,:root[data-city-ui] body[data-city] #heading[data-opening-measure] .u-subtitle{width:max-content;white-space:nowrap;flex-wrap:nowrap}
+:root[data-city-ui] body[data-city] #heading[data-opening-measure] .u-subtext{white-space:nowrap;flex:none}
+:root[data-city-ui] body[data-city] #heading #titleLine{min-width:0}
+:root[data-city-ui] body[data-city] #heading .u-subtitle{min-width:0}
+:root[data-city-ui] body[data-city] #heading[data-opening-measure="height"]{width:var(--visd-heading-fit)!important;max-width:calc(100vw - 106px)!important}
+:root[data-city-ui] body[data-city] #heading[data-opening-measure="height"] #titleLine,:root[data-city-ui] body[data-city] #heading[data-opening-measure="height"] .u-subtitle{width:auto;white-space:normal}
+:root[data-city-ui] body[data-city] #heading[data-opening-measure="height"] .u-subtext{white-space:normal;flex:0 1 auto}
+/* Same opening-card visual hierarchy as Turpan, keep existing actions and progression. */
+.opening-eyebrow{font:650 clamp(10px,2.4vw,12px)/1.2 system-ui,sans-serif;letter-spacing:.065em;color:#ffe4a3;text-align:left;margin:0 0 8px}
+.opening-title{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px .5em;text-align:left;margin:0 0 10px;color:#fff1cf}
+.opening-hanzi{display:inline-flex;white-space:nowrap;font:500 clamp(26px,6vw,36px)/1.06 CityLevelsKai,NewCityKai,CityKai,serif;gap:1px}
+.opening-hanzi rt{font:600 11px/1.12 system-ui,sans-serif;color:#f5ddb1}
+.opening-topic{font:600 clamp(14px,3vw,19px)/1.25 system-ui,sans-serif;min-width:0}
+.opening-radical{font:600 1.15em/1 CityLevelsKai,NewCityKai,CityKai,serif;color:#f2d07f;white-space:nowrap}
+.opening-meaning{display:grid;gap:4px;padding:9px 11px;margin:9px 0;color:#ffefc3;background:rgba(22,67,56,.85);border:1px solid #e8c981b0;border-left:3px solid #ffd66f;border-radius:8px;text-align:left;line-height:1.35;font:550 13px/1.35 system-ui,sans-serif}
+.opening-meaning strong{font-size:14px;color:#ffe29a;line-height:1.2}
+.opening-meaning div{color:#fff7e2;line-break:strict}
+html[lang=fr] :is(.opening-eyebrow,.opening-topic,.opening-meaning) span[lang=en],html[lang=en] :is(.opening-eyebrow,.opening-topic,.opening-meaning) span[lang=fr]{display:none}
+:root[data-city-ui] #starterGate:not(.veil),:root[data-city-ui] #welcome>.panel{width:min(94vw,560px);padding:14px 18px;max-height:min(80dvh,calc(100dvh - var(--u-safe-top,110px) - 16px));overflow:auto;scrollbar-width:thin;text-align:left}
+:root[data-city-ui] #starterGate:not(.veil){left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%)}
+:root[data-city-ui] #starterGate:not(.veil) #starterTitle{font-size:15px;line-height:1.25;margin:8px 0 4px;color:#ffe4a3;text-align:left}
+#starterIntro,#welcomeText{text-align:justify;text-align-last:left;font:500 14px/1.42 system-ui,sans-serif;margin:0 0 5px}
+#starterGate:not(.veil) #starterHelp{text-align:left}
+#welcome .introImage{display:none}
+#welcome .welcomeActions{margin:10px 0 0;gap:7px}
+#welcome #welcomeTitle[hidden]{display:none!important}
+@media(max-width:520px){.opening-meaning{font-size:12px;padding:7px 9px;margin:7px 0}.opening-meaning strong{font-size:13px}:root[data-city-ui] #starterGate:not(.veil),:root[data-city-ui] #welcome>.panel{padding:10px 12px}#starterIntro,#welcomeText{font-size:13px}}
+@media(max-height:490px) and (orientation:landscape){:root[data-city-ui] #starterGate:not(.veil),:root[data-city-ui] #welcome>.panel{width:min(94vw,560px);max-height:calc(100dvh - 16px);padding:9px 12px}.opening-title{margin-bottom:5px}.opening-eyebrow{margin-bottom:4px}}
+/* Avoid duplicate restart controls behind the initial card. */
+:root[data-city-ui] body:has(#welcome:not([hidden])) #lowerRight #restart,
+:root[data-city-ui] body:has(#starterGate:not([hidden])) #lowerRight #restart{visibility:hidden!important}
+:root[data-city-ui] #starterGate:not(.veil) #starterIntro,:root[data-city-ui] #welcome #welcomeText{font-size:14px;line-height:1.42;text-align:left;text-align-last:auto}
+@media(max-width:520px){:root[data-city-ui] #starterGate:not(.veil) #starterIntro,:root[data-city-ui] #welcome #welcomeText{font-size:13px}}
