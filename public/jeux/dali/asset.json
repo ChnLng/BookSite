@@ -1,0 +1,20 @@
+{
+  "actor": true,
+  "groundY": 0.018,
+  "actorForward": "-Z",
+  "cameraEye": [
+    0.38,
+    1.67,
+    -0.55
+  ],
+  "bagAnchor": [
+    0,
+    1.37,
+    -0.4
+  ],
+  "movement": {
+    "recommendedSpeed": 3.1,
+    "collisionRadius": 1.26
+  },
+  "notes": "Covered taxi interior. Rear passenger viewpoint. Fictional regional composite. Cloth bag anchor."
+}

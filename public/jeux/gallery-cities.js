@@ -2,6 +2,10 @@ const names={
   tulufan:{zh:[['吐','Tǔ'],['鲁','lǔ'],['番','fān']],fr:'Turpan',en:'Turpan'},
   nanjing:{zh:[['南','Nán'],['京','jīng']],fr:'Nankin',en:'Nanjing'},
   chengdu:{zh:[['成','Chéng'],['都','dū']],fr:'Chengdu',en:'Chengdu'},
+  dali:{zh:[['大','Dà'],['理','lǐ']],fr:'Dali',en:'Dali'},
+  yuncheng:{zh:[['运','Yùn'],['城','chéng']],fr:'Yuncheng',en:'Yuncheng'},
+  dunhuang:{zh:[['敦','Dūn'],['煌','huáng']],fr:'Dunhuang',en:'Dunhuang'},
+  yiwu:{zh:[['义','Yì'],['乌','wū']],fr:'Yiwu',en:'Yiwu'},
   eerduosi:{zh:[['鄂','È'],['尔','ěr'],['多','duō'],['斯','sī']],fr:'Ordos',en:'Ordos'}
 };
 const cookieLang=document.cookie.match(/(?:^|;\s*)visdar-language=(fr|en)(?:;|$)/)?.[1];
@@ -31,7 +35,7 @@ setGalleryLang(lang);
 const clamp=(a,b,c)=>Math.max(b,Math.min(c,a));
 const eased=t=>1-Math.pow(1-t,3);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fontReady=document.fonts?.load('400 40px "Visd City Kai"','吐鲁番成都鄂尔多斯南京').catch(()=>{})??Promise.resolve();
+const fontReady=document.fonts?.load('400 40px "Visd City Kai"','吐鲁番成都鄂尔多斯南京义乌敦煌大理运城').catch(()=>{})??Promise.resolve();
 function mountGold(card,city){
   const c=document.createElement('canvas');
   c.className='gold-name';c.setAttribute('aria-hidden','true');card.append(c);

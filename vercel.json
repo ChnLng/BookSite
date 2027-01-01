@@ -265,6 +265,22 @@
       "destination": "/jeux/eerduosi/index.html"
     },
     {
+      "source": "/jeux/dali",
+      "destination": "/jeux/dali/index.html"
+    },
+    {
+      "source": "/jeux/dunhuang",
+      "destination": "/jeux/dunhuang/index.html"
+    },
+    {
+      "source": "/jeux/yiwu",
+      "destination": "/jeux/yiwu/index.html"
+    },
+    {
+      "source": "/jeux/yuncheng",
+      "destination": "/jeux/yuncheng/index.html"
+    },
+    {
       "source": "/boards",
       "destination": "https://ink-gallery.prsg-ai-3422.chatgpt.site/"
     },

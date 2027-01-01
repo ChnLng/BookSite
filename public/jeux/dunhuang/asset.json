@@ -1,0 +1,68 @@
+{
+  "actor": true,
+  "groundY": 0.018,
+  "actorForward": "-Z",
+  "actorDimensionsMetres": {
+    "width": 1.233,
+    "length": 2.45,
+    "height": 2.35
+  },
+  "mountedCamera": {
+    "eye": [
+      0,
+      2.84,
+      0.22
+    ],
+    "lookAt": [
+      0,
+      2.3,
+      -4
+    ],
+    "orbitPivot": [
+      0,
+      2.8,
+      0.22
+    ],
+    "eyeAnchor": "EyeAnchor",
+    "seatAnchor": "RiderAnchor"
+  },
+  "collectionBag": {
+    "asset": "collection-bag.glb",
+    "actorMounted": true,
+    "position": [
+      -0.43,
+      1.13,
+      0.58
+    ],
+    "clickCenter": [
+      -0.43,
+      1.48,
+      0.58
+    ],
+    "note": "Bag mesh already in actor; extra GLB is independent for reuse, do not duplicate on actor.",
+    "anchor": "BagAnchor"
+  },
+  "movement": {
+    "recommendedSpeed": 0.8454545454545455,
+    "collisionRadius": 0.8,
+    "flatPlayableTrail": true,
+    "strideDistance": 1.55
+  },
+  "notes": "Original fictional scenic interpretation, not archaeological reconstruction. Rigged retextured camel with in-place lateral walking sequence and sequential front-first kneeling, saddle and bag anchors; real seated female avatar with true eye midpoint. Local browser version.",
+  "animation": {
+    "clips": [
+      "Idle",
+      "Walk",
+      "LieDown",
+      "Rise"
+    ],
+    "strideDistance": 1.55,
+    "idleSeconds": 28,
+    "durations": {
+      "Idle": 2.4,
+      "Walk": 1.833333,
+      "LieDown": 5,
+      "Rise": 5
+    }
+  }
+}

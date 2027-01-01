@@ -93,3 +93,45 @@ body[data-city=nanjing] #starterCards .starter-caption{font-size:.76rem}
 @media(max-height:500px){.nj-learning-card{width:min(390px,calc(100vw - 16px));max-height:calc(100dvh - 16px);padding:6px 8px;font-size:12px}.nj-cell .level-component-graphic,.nj-cell .level-assembly-diagram,.nj-cell .nj-radical-glyph{height:2.4rem}.nj-cardbody{grid-template-columns:64px minmax(0,1fr)}.nj-pixel{width:64px;height:48px}.nj-close{min-height:25px}.nj-example-hanzi{font-size:18px}}
 /* One opening guide only; the player's contextual thought is not overlaid by a second control tip. */
 body[data-city=nanjing] .u-motion-help{display:none!important}
+/* V10: pixel vignette belongs to the world-side teaching moment, not the text box. */
+body[data-city=nanjing] .nj-cardbody{display:block;padding-top:6px}
+body[data-city=nanjing] .nj-pixel-external{position:fixed;z-index:90;width:112px;height:84px;image-rendering:pixelated;background:transparent;pointer-events:none;filter:drop-shadow(0 1px 2px #17261d66);}
+body[data-city=nanjing] .nj-pixel-external[hidden]{display:none!important}
+@media (max-width:500px){body[data-city=nanjing] .nj-pixel-external{width:88px;height:66px}}
+@media (max-height:440px){body[data-city=nanjing] .nj-pixel-external{width:88px;height:66px}}
+body[data-city=nanjing] .nj-note-hanzi{font-family:NanjingLessonKai,CityLevelsKai,serif;font-size:1.13em;line-height:1;white-space:nowrap}
+body[data-city=nanjing] .nj-note{line-break:strict;word-break:normal;overflow-wrap:normal}
+/* Tapered, sculpted golden divider rather than a flat hairline. */
+body[data-city=nanjing] .nj-cardbody{border-top:0;position:relative;padding-top:8px}
+body[data-city=nanjing] .nj-cardbody::before{content:'';position:absolute;top:0;left:1%;width:98%;height:4px;background:linear-gradient(90deg,rgba(218,180,102,.14),rgba(240,202,124,.68) 50%,rgba(218,180,102,.14));clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);pointer-events:none}
+/* Match Turpan's fold glyph, using the existing aria-expanded state. */
+:root[data-city-ui] body[data-city=nanjing] #maparea #maptoggle{gap:5px;padding-inline:5px}
+body[data-city=nanjing] #maptoggle::after{content:'−';font:600 1.04em/1 system-ui,sans-serif;display:inline-block;width:10px;text-align:center;flex:0 0 10px}
+body[data-city=nanjing] #maptoggle[aria-expanded=false]::after{content:'+'}
+/* Compact Nanjing header plates: fit the widest localized title/label, keep font size, fixed across FR/EN. */
+:root[data-city-ui] body[data-city=nanjing] #heading{width:min(280px,calc(100vw - 124px));padding:4px 7px;column-gap:6px;row-gap:1px}
+:root[data-city-ui] body[data-city=nanjing] #heading .u-subtitle{min-height:18px}
+:root[data-city-ui] body[data-city=nanjing] .u-tools .level-select{inline-size:134px;width:134px;min-width:134px;max-width:134px;padding:3px 12px 3px 4px;gap:1px}
+:root[data-city-ui] body[data-city=nanjing] .u-tools .u-objective{width:80px;min-width:80px;max-width:80px;padding-inline:5px}
+:root[data-city-ui] body[data-city=nanjing] .u-tools :is(.level-select,.u-objective){height:54px;min-height:54px;padding-block:3px}
+@media(max-width:700px){:root[data-city-ui] body[data-city=nanjing] #heading{width:min(251px,calc(100vw - 110px));padding:4px 5px;column-gap:5px}:root[data-city-ui] body[data-city=nanjing] .u-tools .level-select{inline-size:122px;width:122px;min-width:122px;max-width:122px}:root[data-city-ui] body[data-city=nanjing] .u-tools .u-objective{width:76px;min-width:76px;max-width:76px}}
+@media(max-width:350px){:root[data-city-ui] body[data-city=nanjing] #heading{width:min(214px,calc(100vw - 106px));column-gap:4px}:root[data-city-ui] body[data-city=nanjing] #heading .u-subtitle{min-height:24px}:root[data-city-ui] body[data-city=nanjing] .u-tools .level-select{inline-size:121px;width:121px;min-width:121px;max-width:121px}}
+@media(max-height:490px) and (orientation:landscape){:root[data-city-ui] body[data-city=nanjing] #heading{width:min(251px,calc(100vw - 110px));padding:3px 5px}:root[data-city-ui] body[data-city=nanjing] .u-tools :is(.level-select,.u-objective){height:48px;min-height:48px}}
+/* Radical-only basket: no redundant key labels, no broken à gauche/à droite. */
+body[data-city=nanjing] #nanjingBag{width:min(270px,calc(100vw - 20px));padding:8px;gap:6px;border-radius:12px}
+body[data-city=nanjing] #nanjingBag[data-keys='1']{width:min(230px,calc(100vw - 20px))}
+body[data-city=nanjing] #nanjingBag header{gap:4px;flex-wrap:nowrap}
+body[data-city=nanjing] #nanjingBag h2{font-size:.92rem;line-height:1.16}
+body[data-city=nanjing] #nanjingBag header button{min-height:26px;padding:3px 6px;flex:none}
+body[data-city=nanjing] #nanjingBag .bag-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+body[data-city=nanjing] #nanjingBag[data-keys='1'] .bag-grid{grid-template-columns:minmax(0,1fr)}
+body[data-city=nanjing] #nanjingBag .bag-part{height:auto;min-height:0;padding:5px 4px;gap:3px}
+body[data-city=nanjing] #nanjingBag .bag-key-label{white-space:nowrap;line-height:1.2;font-size:.73rem}
+body[data-city=nanjing] #nanjingBag .bag-paragraph{font-size:.79rem;line-height:1.32;text-align:justify;text-align-last:left;hyphens:none;overflow-wrap:normal}
+body[data-city=nanjing] #nanjingBag .bag-key-name,body[data-city=nanjing] .nj-key-name{font:500 15px/1.05 NanjingLessonKai,CityLevelsKai,serif;color:#f8e2ad;white-space:nowrap;letter-spacing:0}
+body[data-city=nanjing] #nanjingBag .bag-origin{margin-top:0;font-size:.73rem;color:#f3e7c7;line-break:strict}
+body[data-city=nanjing] .nj-key-name{font-size:13px}
+body[data-city=nanjing] :is(#starterDistinct,#nanjingBag .bag-origin){font-family:NanjingLessonKai,system-ui,sans-serif;line-break:strict}
+body[data-city=nanjing] :is(.bag-key-literal,.nj-key-literal){font:500 10px/1.16 system-ui,sans-serif;color:#f5dc9e;text-align:center;line-break:strict}
+body[data-city=nanjing] .bag-key-literal{white-space:nowrap;font-size:10px}
+body[data-city=nanjing] .nj-key-literal{max-width:100%;overflow-wrap:normal}

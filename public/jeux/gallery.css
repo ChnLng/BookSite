@@ -33,7 +33,7 @@ h1 { flex:1 1 auto; min-width:0; font-family: Georgia, "Times New Roman", serif;
 .playable:focus-visible, .brand:focus-visible { outline: 3px solid #287457; }
 @media (max-width: 840px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 
-@font-face { font-family: "Visd City Kai"; src: url("/jeux/city-preview/fonts/cities-kai.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Visd City Kai"; src: url("/jeux/city-preview/fonts/eight-cities-kai.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
 .tile .gold-name { z-index: 3; position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; opacity: 1; }
 .tile.playable { touch-action: pan-y; -webkit-tap-highlight-color: transparent; user-select: none; }
 .tile.playable img { -webkit-user-drag: none; }
@@ -49,3 +49,5 @@ h1 { flex:1 1 auto; min-width:0; font-family: Georgia, "Times New Roman", serif;
 
 /* Match the homepage cat at its native aspect and padding. */
 @media (max-width:720px){.brand{flex-basis:37px;width:37px;height:37px;}}
+
+

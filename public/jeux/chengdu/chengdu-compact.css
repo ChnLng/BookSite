@@ -1,0 +1,8 @@
+/* Content-sized bilingual title and compact stage list; maintain type size. */
+:root[data-city-ui] body[data-city=chengdu] #heading{width:min(224px,calc(100vw - 106px));max-width:calc(100vw - 106px)}
+:root[data-city-ui] body[data-city=chengdu] .u-tools .level-select{inline-size:132px;width:132px;min-width:132px;max-width:132px;padding-inline:5px 12px}
+:root[data-city-ui] body[data-city=chengdu] .u-tools .u-objective{inline-size:86px;width:86px;min-width:86px;max-width:86px;padding-inline:4px}
+:root[data-city-ui] body[data-city=chengdu] .level-panel{padding:6px;gap:4px}
+:root[data-city-ui] body[data-city=chengdu] .level-option{padding-inline:7px;column-gap:5px}
+@media(max-width:700px){:root[data-city-ui] body[data-city=chengdu] #heading{width:min(212px,calc(100vw - 106px))}:root[data-city-ui] body[data-city=chengdu] .u-tools .level-select{inline-size:124px;width:124px;min-width:124px;max-width:124px}:root[data-city-ui] body[data-city=chengdu] .u-tools .u-objective{inline-size:84px;width:84px;min-width:84px;max-width:84px}}
+@media(max-width:350px){:root[data-city-ui] body[data-city=chengdu] #heading{width:min(212px,calc(100vw - 106px))}}
