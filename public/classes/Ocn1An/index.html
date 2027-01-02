@@ -88,6 +88,22 @@ body.readOnly .editorOnly{display:none!important}
  .classBody nav button,.keywordBox .term,.legend .term{font-size:1rem}
  .projector .classBody{font-size:1.25rem}
 }
+/* Scratch answers inherit the class colors and are not an extra panel. */
+.scratchAnswer{display:flex;align-items:center;gap:.45rem;margin:.45rem 0 1.15rem;max-width:100%}
+.scratchSurface{display:inline-block;position:relative;max-width:100%;width:min(100%,36rem);min-height:3.2rem;border-radius:.5rem;overflow:hidden;background:var(--white,#fffdf9);border:1px solid #d5c7a6}
+.scratchText{padding:.45rem .7rem;min-height:3.15rem;display:block;overflow-wrap:anywhere;line-height:1.75;color:var(--ink,#221c2a);user-select:none;text-align:left}
+.scratchText[aria-hidden=true]{pointer-events:none}
+.scratchCover,.scratchFallback{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none;border:0;border-radius:0;background:#d9c99d;outline-offset:-3px}
+.scratchCover.scratchReady{background:transparent}
+.scratchCover:focus-visible,.scratchFallback:focus-visible{outline:2px solid #684b24}
+.scratchFallback{font:600 .85rem system-ui;color:#594b31}
+.scratchRevealed .scratchText{user-select:text}
+.scratchReset{background:none;border:0;color:var(--accent,#622854);font-size:1.15rem;cursor:pointer;flex:none;padding:.2rem .3rem}
+/* Grammar explanation gets more horizontal space than example text. */
+.classBody .tableWrap table.grammarCompare th:first-child{width:50%}
+.classBody .tableWrap table.grammarCompare th:nth-child(2){width:50%}
+.classBody .tableWrap table.grammarCompare td .cellFrench{text-align:justify;text-align-last:left}
+
 </style>
 </head>
 <body>
@@ -114,7 +130,7 @@ body.readOnly .editorOnly{display:none!important}
     <div class="formline"><label for="subText">法语标题（可选）</label><input id="subText" maxlength="200" placeholder="Titre en français"></div>
     <details class="typingPreview"><summary>拼音纠正 <span lang="fr">Corriger le pinyin</span></summary><div class="formline"><label for="pinyinCorrections">每行一个词，按「汉字 = 拼音」填写，每个字的拼音用空格分开。</label><textarea id="pinyinCorrections" rows="3" maxlength="4000" placeholder="银行 = yín háng"></textarea><p id="correctionStatus" class="status" role="status"></p></div></details>
     <div class="bodyCompose">
-      <div class="formline"><label for="bodyText">教案正文</label><textarea id="bodyText" maxlength="90000" placeholder="粘贴或撰写中法内容。不同段落之间留一空行。"></textarea></div>
+      <div class="formline"><label for="bodyText">教案正文</label><textarea id="bodyText" maxlength="90000" title="Coller un texte Word ou HTML : les paragraphes, tableaux et styles sont conservés dans l’aperçu." placeholder="粘贴或撰写中法内容。不同段落之间留一空行。"></textarea></div>
       <details class="typingPreview" open><summary>拼音实时预览 <span lang="fr">Aperçu du pinyin</span></summary><div id="typingPreview" class="classBody"></div></details>
     </div>
     <div class="formline"><span>课堂要问的重点</span><p class="instructions">每行一个词，或写「显示的词 | 更具体的搜索词」。未填的词不会加颜色。</p><div class="twocol keywordFields" id="keywordFields"></div></div>
@@ -2594,13 +2610,113 @@ function attachTerms(el,s,index,seen,rules){const str=plain(s);if(!index.re){el.
  }
  el.append(makeText(end,str.length));
 }
+/* Formatted clipboard input is translated into readable, inert lesson markup. */
+const pasteBreak='<br-paste>';
+function clipboardLessonMarkup(html){
+ const doc=document.createElement('template');doc.innerHTML=html;
+ const ignored=new Set(['SCRIPT','STYLE','META','LINK','OBJECT','EMBED','IFRAME','SVG','MATH','TEMPLATE','IMG','VIDEO','AUDIO','INPUT','BUTTON','FORM','RT','RP']);
+ function walk(n,cell=false){
+  if(n.nodeType===3)return n.data.replace(/\u00a0/g,' ').replace(/[\r\n\t]+/g,' ').replace(/&/g,'&amp;').replace(/\|/g,'&#124;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(n.nodeType!==1||ignored.has(n.tagName))return '';
+  const t=n.tagName, kids=()=>[...n.childNodes].map(x=>walk(x,cell)).join('');
+  if(t==='BR')return pasteBreak;
+  if(t==='TABLE'){
+   const rows=[...n.rows].map(tr=>[...tr.cells].map(td=>{const span=td.colSpan>1||td.rowSpan>1?'[span:'+Math.min(td.colSpan,20)+','+Math.min(td.rowSpan,100)+']':'';return span+walk(td,true).trim().replace(/\s*<br-paste>\s*$/,'').replace(/\n+/g,pasteBreak)}));
+   return cell?rows.map(row=>row.join('  ')).join(pasteBreak):'\n\n'+rows.map(row=>'| '+row.join(' | ')+' |').join('\n')+'\n\n';
+  }
+  let s=kids();if(!s.trim())return s;
+  if(/^H[1-6]$/.test(t))return cell?s+pasteBreak:'\n\n# '+s.trim()+'\n\n';
+  if(t==='P'||t==='DIV'||t==='SECTION'||t==='ARTICLE'||t==='BLOCKQUOTE')return cell?s+pasteBreak:'\n\n'+s.trim()+'\n\n';
+  if(t==='LI')return cell?'• '+s.trim()+pasteBreak:'\n\n• '+s.trim()+'\n\n';
+  if(t==='UL'||t==='OL')return s;
+  // Word often uses span style rather than semantic markup; allow format properties only.
+  const fontWeight=n.style?.fontWeight||'',fontStyle=n.style?.fontStyle||'',decoration=n.style?.textDecorationLine||n.style?.textDecoration||'';
+  if(t==='B'||t==='STRONG'||fontWeight==='bold'||Number(fontWeight)>=600)s='<b-paste>'+s+'</b-paste>';
+  if(t==='I'||t==='EM'||fontStyle==='italic')s='<i-paste>'+s+'</i-paste>';
+  if(t==='U'||decoration.includes('underline'))s='<u-paste>'+s+'</u-paste>';
+  return s;
+ }
+ return [...doc.content.childNodes].map(n=>walk(n)).join('').replace(/\n[ \t]+\n/g,'\n\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function renderPastedInline(el,s,index,seen,rules){
+ // Never assign HTML to DOM. The only recognized tokens map to fixed, inert nodes.
+ const re=/(<\/?[biu]-paste>|<br-paste>|&#124;|&lt;|&gt;|&amp;)/g, stack=[el], tags={b:'strong',i:'em',u:'u'};
+ let end=0;
+ const append=v=>{if(!v)return;const target=stack.at(-1);if(index){const part=by('span');attachTerms(part,v,index,seen,rules);target.append(...part.childNodes)}else target.append(document.createTextNode(plain(v)))};
+ for(const m of s.matchAll(re)){
+  append(s.slice(end,m.index));const tok=m[0];end=m.index+tok.length;
+  if(tok===pasteBreak){stack.at(-1).append(by('br'));continue}
+  if(tok.startsWith('&')){append({'&#124;':'|','&lt;':'<','&gt;':'>','&amp;':'&'}[tok]);continue}
+  if(tok.startsWith('</')){if(stack.length>1&&stack.at(-1).tagName.toLowerCase()===tags[tok[2]])stack.pop();continue}
+  const child=by(tags[tok[1]]);stack.at(-1).append(child);stack.push(child);
+ }
+ append(s.slice(end));
+}
+$('bodyText').addEventListener('paste',event=>{
+ const clipboard=event.clipboardData;if(!clipboard)return;
+ const html=clipboard.getData('text/html'),plainText=clipboard.getData('text/plain').replace(/\r\n?/g,'\n');
+ const markup=html?clipboardLessonMarkup(html):plainText.includes('\n')&&!/^\s*(?:\||#|\[\[VISDAR-PINYIN)/m.test(plainText)?plainText.replace(/([^\n])\n(?=[^\n])/g,'$1'+pasteBreak):'';
+ if(!markup)return;
+ const field=event.currentTarget, start=field.selectionStart,end=field.selectionEnd;
+ if(field.value.length-(end-start)+markup.length>field.maxLength){event.preventDefault();field.setCustomValidity('Le texte mis en forme dépasse la limite de 90 000 caractères.');field.reportValidity();return}
+ event.preventDefault();field.setCustomValidity('');field.setRangeText(markup,start,end,'end');field.dispatchEvent(new Event('input',{bubbles:true}));
+});
+$('bodyText').addEventListener('input',event=>event.currentTarget.setCustomValidity(''));
+
+/* One independent scratch-to-reveal surface per exercise, only for explicit markers. */
+const scratchMarker=/^\[\[VISDAR-SCRATCH-ANSWER:([^\]]{1,12000})\]\]$/;
+function makeScratchAnswer(answer,rules){
+ const box=by('div',null,'scratchAnswer');
+ const surface=by('div',null,'scratchSurface');
+ const content=by('div',answer,'scratchText');
+ content.setAttribute('aria-hidden','true');scopedReading(content,rules);
+ const cover=by('canvas',null,'scratchCover');cover.setAttribute('role','button');cover.tabIndex=0;
+ cover.setAttribute('aria-label','Gratter pour découvrir la réponse. Appuyer sur Entrée pour révéler entièrement.');cover.title='Gratter pour découvrir la réponse';
+ const fallback=by('button','Gratter pour découvrir la réponse','scratchFallback');fallback.type='button';fallback.hidden=true;
+ surface.append(content,cover,fallback);box.append(surface);
+ let ctx=null,done=false,active=null,last=null,strokes=[],size={w:0,h:0},observer;
+ try{ctx=cover.getContext('2d',{alpha:true})}catch{}
+ function reveal(){
+  done=true;active=null;last=null;strokes=[];observer?.disconnect();
+  cover.hidden=true;fallback.hidden=true;content.removeAttribute('aria-hidden');surface.classList.add('scratchRevealed');cover.removeAttribute('tabindex');
+  const btn=by('button','↻','scratchReset');btn.type='button';btn.setAttribute('aria-label','Masquer à nouveau la réponse');btn.title='Masquer à nouveau la réponse';box.append(btn);
+  btn.onclick=()=>{btn.remove();done=false;surface.classList.remove('scratchRevealed');content.setAttribute('aria-hidden','true');cover.tabIndex=0;if(ctx){cover.hidden=false;resize();observer?.observe(surface)}else{fallback.hidden=false} };
+ }
+ function stroke(a,b){
+  ctx.globalCompositeOperation='destination-out';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=Math.max(22,Math.min(40,size.h*.62));ctx.beginPath();
+  ctx.moveTo(a.x*size.w,a.y*size.h);ctx.lineTo(b.x*size.w+.01,b.y*size.h+.01);ctx.stroke();ctx.globalCompositeOperation='source-over';
+ }
+ function resize(){
+  if(done||!ctx)return;const rect=surface.getBoundingClientRect();const w=rect.width,h=rect.height;if(w<1||h<1)return;
+  size={w,h};const scale=Math.min(2,window.devicePixelRatio||1);cover.width=Math.round(w*scale);cover.height=Math.round(h*scale);ctx.setTransform(scale,0,0,scale,0,0);
+  const grad=ctx.createLinearGradient(0,0,w,h);grad.addColorStop(0,'#ede2c5');grad.addColorStop(.5,'#c7af78');grad.addColorStop(1,'#eee4c9');ctx.fillStyle=grad;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='#ffffff33';ctx.lineWidth=1;for(let x=-h;x<w+h;x+=9){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke()}
+  ctx.fillStyle='#594b31';ctx.font='600 13px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Gratter pour découvrir la réponse',w/2,h/2);
+  for(const [a,b] of strokes)stroke(a,b);cover.classList.add('scratchReady');
+ }
+ function point(e){const r=cover.getBoundingClientRect();return {x:Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y:Math.min(1,Math.max(0,(e.clientY-r.top)/r.height))}}
+ function draw(a,b){if(strokes.length>=2048){reveal();return}strokes.push([a,b]);stroke(a,b)}
+ if(ctx){
+  cover.addEventListener('pointerdown',e=>{if(done||active!==null||e.button!==0)return;e.preventDefault();active=e.pointerId;cover.setPointerCapture?.(active);last=point(e);draw(last,last)});
+  cover.addEventListener('pointermove',e=>{if(done||active!==e.pointerId||!last)return;e.preventDefault();const p=point(e);draw(last,p);last=p});
+  const stop=e=>{if(active===e.pointerId){active=null;last=null}};for(const ev of ['pointerup','pointercancel','lostpointercapture'])cover.addEventListener(ev,stop);
+  cover.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();reveal()}});
+  if(typeof ResizeObserver==='function'){observer=new ResizeObserver(()=>{if(!box.isConnected){observer.disconnect();return}resize()});observer.observe(surface)}
+  requestAnimationFrame(resize); document.fonts?.ready.then(resize,()=>{});
+ }else{cover.hidden=true;fallback.hidden=false;fallback.onclick=reveal}
+ return box;
+}
+
 function formatBody(text,items,rules=[]){const root=document.createDocumentFragment(),rows=text.split('\n'),index=termIndex(items),seen=new Set();let spot=root, para=[];
  const anchors=by('nav',null,'pills');anchors.setAttribute('aria-label','章节快捷导航');let topics=0;
- const write=()=>{if(!para.length)return;const line=para.join(' ');const p=by('p',null,/^[^\p{Script=Han}\p{Script=Latin}]*\p{Script=Han}/u.test(plain(line))?'hanParagraph':null);attachTerms(p,line,index,seen,rules);spot.append(p);para=[]};
+ const write=()=>{if(!para.length)return;const line=para.join(' ');const p=by('p',null,/^[^\p{Script=Han}\p{Script=Latin}]*\p{Script=Han}/u.test(plain(line))?'hanParagraph':null);renderPastedInline(p,line,index,seen,rules);spot.append(p);para=[]};
  for(let i=0;i<rows.length;i++){const raw=rows[i].trim();if(!raw){write();continue}
+  const scratch=raw.match(scratchMarker);
+  if(scratch){write();try{const answer=decodeURIComponent(scratch[1]);if(answer.length>500)throw Error();spot.append(makeScratchAnswer(answer,rules));}catch{spot.append(by('p','Réponse indisponible.','muted'))}continue}
+ 
   if(/^\d+\.\s+\d{4}\s*年/.test(raw)){write();const d=by('details');const sum=by('summary',plain(raw));d.append(sum);root.append(d);spot=d;topics++;const jump=by('button',String(topics)+'　'+plain(raw).split(/[,，]/)[0].replace(/^\d+\.\s*/,''));jump.type='button';jump.onclick=()=>{d.open=true;d.scrollIntoView({block:'start'});sum.focus({preventScroll:true})};anchors.append(jump);if(topics===1)d.open=true;continue}
-  if(raw.startsWith('|')&&raw.endsWith('|')){write();const block=[];while(i<rows.length&&rows[i].trim().startsWith('|')){const cells=rows[i].trim().split('|').slice(1,-1).map(s=>s.trim());if(!cells.every(c=>/^:?-{2,}:?$/.test(c)))block.push(cells);i++}i--;const wrap=by('div',null,'tableWrap'),tab=by('table');for(const [n,list] of block.entries()){const tr=by('tr');for(const val of list){const cell=by(n?'td':'th');const parts=val.split(/<br\s*\/?\s*>/i);if(parts.length===2){tab.classList.add('bilingualCompare');cell.textContent=plain(parts[0]);const translated=by('span',plain(parts[1]),'cellFrench');translated.lang='fr';cell.append(translated);}else cell.textContent=plain(val);tr.append(cell)}tab.append(tr)}wrap.append(tab);spot.append(wrap);continue}
-  if(raw.startsWith('#')){write();const h=by('h3');h.textContent=plain(raw.replace(/^#+\s*/,''));spot.append(h);continue}
+  if(raw.startsWith('|')&&raw.endsWith('|')){write();const block=[];while(i<rows.length&&rows[i].trim().startsWith('|')){const cells=rows[i].trim().split('|').slice(1,-1).map(s=>s.trim());if(!cells.every(c=>/^:?-{2,}:?$/.test(c)))block.push(cells);i++}i--;const wrap=by('div',null,'tableWrap'),tab=by('table');for(const [n,list] of block.entries()){const tr=by('tr');for(const val of list){const cell=by(n?'td':'th');const parts=val.split(/<br\s*\/?\s*>/i);if(parts.length===2){tab.classList.add('bilingualCompare');cell.textContent=plain(parts[0]);const translated=by('span',plain(parts[1]),'cellFrench');translated.lang='fr';cell.append(translated);}else {const m=val.match(/^\[span:(\d+),(\d+)\]/);if(m){cell.colSpan=Math.min(20,Math.max(1,+m[1]));cell.rowSpan=Math.min(100,Math.max(1,+m[2]));}renderPastedInline(cell,m?val.slice(m[0].length):val,null,seen,rules);}tr.append(cell)}tab.append(tr)}if(block[0]?.[0]==='Structure et emploi'&&block[0]?.[1]==='Exemple et traduction')tab.classList.add('grammarCompare');wrap.append(tab);spot.append(wrap);continue}
+  if(raw.startsWith('#')){write();const h=by('h3');renderPastedInline(h,raw.replace(/^#+\s*/,''),null,seen,rules);spot.append(h);continue}
   para.push(raw);
  }write();if(topics>1)root.prepend(anchors);return root}
 function fitLessonTitle(){
