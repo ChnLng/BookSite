@@ -87,7 +87,7 @@ body.readOnly .editorOnly{display:none!important}
     <div class="formline"><label for="subText">フランス語タイトル（任意）</label><input id="subText" maxlength="200" placeholder="Titre en français"></div>
     <details class="typingPreview"><summary>読み仮名の修正 <span lang="fr">Corriger les lectures</span></summary><div class="formline"><label for="pinyinCorrections">一行に一語、「漢字 = かな」の形式で入力します。</label><textarea id="pinyinCorrections" rows="3" maxlength="4000" placeholder="銀行 = ぎんこう"></textarea><p id="correctionStatus" class="status" role="status"></p></div></details>
     <div class="bodyCompose">
-      <div class="formline"><label for="bodyText">教材本文</label><textarea id="bodyText" maxlength="90000" placeholder="日本語とフランス語の内容を入力します。段落間には空行を入れます。"></textarea></div>
+      <div class="formline"><label for="bodyText">教材本文</label><textarea id="bodyText" maxlength="90000" title="Coller un texte Word ou HTML : les paragraphes, tableaux et styles sont conservés dans l’aperçu." placeholder="日本語とフランス語の内容を入力します。段落間には空行を入れます。"></textarea></div>
       <details class="typingPreview" open><summary>読み仮名のプレビュー <span lang="fr">Aperçu des lectures</span></summary><div id="typingPreview" class="classBody"></div></details>
     </div>
     <div class="formline"><span>授業で扱うキーワード</span><p class="instructions">一行に一語、または「表示する語 | 検索する語」の形式で入力します。入力した語が色付きになります。</p><div class="twocol keywordFields" id="keywordFields"></div></div>
@@ -2515,13 +2515,66 @@ function attachTerms(el,s,index,seen,rules){const str=plain(s);if(!index.re){el.
  }
  el.append(makeText(end,str.length));
 }
+/* Formatted clipboard input is translated into readable, inert lesson markup. */
+const pasteBreak='<br-paste>';
+function clipboardLessonMarkup(html){
+ const doc=document.createElement('template');doc.innerHTML=html;
+ const ignored=new Set(['SCRIPT','STYLE','META','LINK','OBJECT','EMBED','IFRAME','SVG','MATH','TEMPLATE','IMG','VIDEO','AUDIO','INPUT','BUTTON','FORM','RT','RP']);
+ function walk(n,cell=false){
+  if(n.nodeType===3)return n.data.replace(/\u00a0/g,' ').replace(/[\r\n\t]+/g,' ').replace(/&/g,'&amp;').replace(/\|/g,'&#124;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(n.nodeType!==1||ignored.has(n.tagName))return '';
+  const t=n.tagName, kids=()=>[...n.childNodes].map(x=>walk(x,cell)).join('');
+  if(t==='BR')return pasteBreak;
+  if(t==='TABLE'){
+   const rows=[...n.rows].map(tr=>[...tr.cells].map(td=>{const span=td.colSpan>1||td.rowSpan>1?'[span:'+Math.min(td.colSpan,20)+','+Math.min(td.rowSpan,100)+']':'';return span+walk(td,true).trim().replace(/\s*<br-paste>\s*$/,'').replace(/\n+/g,pasteBreak)}));
+   return cell?rows.map(row=>row.join('  ')).join(pasteBreak):'\n\n'+rows.map(row=>'| '+row.join(' | ')+' |').join('\n')+'\n\n';
+  }
+  let s=kids();if(!s.trim())return s;
+  if(/^H[1-6]$/.test(t))return cell?s+pasteBreak:'\n\n# '+s.trim()+'\n\n';
+  if(t==='P'||t==='DIV'||t==='SECTION'||t==='ARTICLE'||t==='BLOCKQUOTE')return cell?s+pasteBreak:'\n\n'+s.trim()+'\n\n';
+  if(t==='LI')return cell?'• '+s.trim()+pasteBreak:'\n\n• '+s.trim()+'\n\n';
+  if(t==='UL'||t==='OL')return s;
+  // Word often uses span style rather than semantic markup; allow format properties only.
+  const fontWeight=n.style?.fontWeight||'',fontStyle=n.style?.fontStyle||'',decoration=n.style?.textDecorationLine||n.style?.textDecoration||'';
+  if(t==='B'||t==='STRONG'||fontWeight==='bold'||Number(fontWeight)>=600)s='<b-paste>'+s+'</b-paste>';
+  if(t==='I'||t==='EM'||fontStyle==='italic')s='<i-paste>'+s+'</i-paste>';
+  if(t==='U'||decoration.includes('underline'))s='<u-paste>'+s+'</u-paste>';
+  return s;
+ }
+ return [...doc.content.childNodes].map(n=>walk(n)).join('').replace(/\n[ \t]+\n/g,'\n\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function renderPastedInline(el,s,index,seen,rules){
+ // Never assign HTML to DOM. The only recognized tokens map to fixed, inert nodes.
+ const re=/(<\/?[biu]-paste>|<br-paste>|&#124;|&lt;|&gt;|&amp;)/g, stack=[el], tags={b:'strong',i:'em',u:'u'};
+ let end=0;
+ const append=v=>{if(!v)return;const target=stack.at(-1);if(index){const part=by('span');attachTerms(part,v,index,seen,rules);target.append(...part.childNodes)}else target.append(document.createTextNode(plain(v)))};
+ for(const m of s.matchAll(re)){
+  append(s.slice(end,m.index));const tok=m[0];end=m.index+tok.length;
+  if(tok===pasteBreak){stack.at(-1).append(by('br'));continue}
+  if(tok.startsWith('&')){append({'&#124;':'|','&lt;':'<','&gt;':'>','&amp;':'&'}[tok]);continue}
+  if(tok.startsWith('</')){if(stack.length>1&&stack.at(-1).tagName.toLowerCase()===tags[tok[2]])stack.pop();continue}
+  const child=by(tags[tok[1]]);stack.at(-1).append(child);stack.push(child);
+ }
+ append(s.slice(end));
+}
+$('bodyText').addEventListener('paste',event=>{
+ const clipboard=event.clipboardData;if(!clipboard)return;
+ const html=clipboard.getData('text/html'),plainText=clipboard.getData('text/plain').replace(/\r\n?/g,'\n');
+ const markup=html?clipboardLessonMarkup(html):plainText.includes('\n')&&!/^\s*(?:\||#|\[\[VISDAR-PINYIN)/m.test(plainText)?plainText.replace(/([^\n])\n(?=[^\n])/g,'$1'+pasteBreak):'';
+ if(!markup)return;
+ const field=event.currentTarget, start=field.selectionStart,end=field.selectionEnd;
+ if(field.value.length-(end-start)+markup.length>field.maxLength){event.preventDefault();field.setCustomValidity('Le texte mis en forme dépasse la limite de 90 000 caractères.');field.reportValidity();return}
+ event.preventDefault();field.setCustomValidity('');field.setRangeText(markup,start,end,'end');field.dispatchEvent(new Event('input',{bubbles:true}));
+});
+$('bodyText').addEventListener('input',event=>event.currentTarget.setCustomValidity(''));
+
 function formatBody(text,items,rules=[]){const root=document.createDocumentFragment(),rows=text.split('\n'),index=termIndex(items),seen=new Set();let spot=root, para=[];
  const anchors=by('nav',null,'pills');anchors.setAttribute('aria-label','目次');let topics=0;
- const write=()=>{if(!para.length)return;const p=by('p');attachTerms(p,para.join(' '),index,seen,rules);spot.append(p);para=[]};
+ const write=()=>{if(!para.length)return;const p=by('p');renderPastedInline(p,para.join(' '),index,seen,rules);spot.append(p);para=[]};
  for(let i=0;i<rows.length;i++){const raw=rows[i].trim();if(!raw){write();continue}
   if(/^\d+\.\s+\d{4}\s*年/.test(raw)){write();const d=by('details');const sum=by('summary',plain(raw));d.append(sum);root.append(d);spot=d;topics++;const jump=by('button',String(topics)+'　'+plain(raw).split(/[,，]/)[0].replace(/^\d+\.\s*/,''));jump.type='button';jump.onclick=()=>{d.open=true;d.scrollIntoView({block:'start'});sum.focus({preventScroll:true})};anchors.append(jump);if(topics===1)d.open=true;continue}
-  if(raw.startsWith('|')&&raw.endsWith('|')){write();const block=[];while(i<rows.length&&rows[i].trim().startsWith('|')){const cells=rows[i].trim().split('|').slice(1,-1).map(s=>s.trim());if(!cells.every(c=>/^:?-{2,}:?$/.test(c)))block.push(cells);i++}i--;const wrap=by('div',null,'tableWrap'),tab=by('table');for(const [n,list] of block.entries()){const tr=by('tr');for(const val of list){const cell=by(n?'td':'th');const parts=val.split(/<br\s*\/?\s*>/i);if(parts.length===2){tab.classList.add('bilingualCompare');cell.textContent=plain(parts[0]);const translated=by('span',plain(parts[1]),'cellFrench');translated.lang='fr';cell.append(translated);}else cell.textContent=plain(val);tr.append(cell)}tab.append(tr)}wrap.append(tab);spot.append(wrap);continue}
-  if(raw.startsWith('#')){write();const h=by('h3');h.textContent=plain(raw.replace(/^#+\s*/,''));spot.append(h);continue}
+  if(raw.startsWith('|')&&raw.endsWith('|')){write();const block=[];while(i<rows.length&&rows[i].trim().startsWith('|')){const cells=rows[i].trim().split('|').slice(1,-1).map(s=>s.trim());if(!cells.every(c=>/^:?-{2,}:?$/.test(c)))block.push(cells);i++}i--;const wrap=by('div',null,'tableWrap'),tab=by('table');for(const [n,list] of block.entries()){const tr=by('tr');for(const val of list){const cell=by(n?'td':'th');const parts=val.split(/<br\s*\/?\s*>/i);if(parts.length===2){tab.classList.add('bilingualCompare');cell.textContent=plain(parts[0]);const translated=by('span',plain(parts[1]),'cellFrench');translated.lang='fr';cell.append(translated);}else {const m=val.match(/^\[span:(\d+),(\d+)\]/);if(m){cell.colSpan=Math.min(20,Math.max(1,+m[1]));cell.rowSpan=Math.min(100,Math.max(1,+m[2]));}renderPastedInline(cell,m?val.slice(m[0].length):val,null,seen,rules);}tr.append(cell)}tab.append(tr)}wrap.append(tab);spot.append(wrap);continue}
+  if(raw.startsWith('#')){write();const h=by('h3');renderPastedInline(h,raw.replace(/^#+\s*/,''),null,seen,rules);spot.append(h);continue}
   para.push(raw);
  }write();if(topics>1)root.prepend(anchors);return root}
 function fitLessonTitle(){
